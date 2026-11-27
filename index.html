@@ -275,12 +275,30 @@
                 <div id="ro-filters" class="flex flex-col gap-1">
                     <!-- Généré dynamiquement -->
                 </div>
-                <!-- Interrupteur pour afficher les groupes masqués directement en grisé dans le line-up -->
-                <button type="button" id="show-trash-inline-wrapper" role="switch" aria-checked="false" class="hidden mt-1.5 w-full flex items-center justify-between gap-2 px-2.5 py-2 lg:py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-900 border border-zinc-800 cursor-pointer select-none transition">
+                <!-- Interrupteur toujours affiché pour éviter tout saut vertical du menu Scènes -->
+                <button type="button" id="show-trash-inline-wrapper" role="switch" aria-checked="false" class="mt-1.5 w-full flex items-center justify-between gap-2 px-2.5 py-2 lg:py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-900 border border-zinc-800 cursor-pointer select-none transition">
                     <span class="text-xs lg:text-[11px] font-medium text-zinc-300 leading-tight text-left">Afficher masqués (grisé)</span>
                     <span id="show-trash-inline-track" class="relative inline-flex items-center w-9 h-5 rounded-full bg-zinc-700 border border-zinc-600/80 transition-colors shrink-0">
                         <span id="show-trash-inline-thumb" class="inline-block w-3.5 h-3.5 rounded-full bg-white shadow-sm transform translate-x-0.5 transition-transform"></span>
                     </span>
+                </button>
+            </div>
+
+            <!-- Sélecteur de Scènes (sélection multiple) -->
+            <div class="space-y-1.5 pt-2 border-t border-zinc-900">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Scènes</span>
+                    <span id="stage-selection-hint" class="text-[11px] text-zinc-500 font-normal whitespace-nowrap">(multi)</span>
+                </div>
+                <div id="stage-filters" class="grid grid-cols-2 gap-1" role="group" aria-label="Filtrer par scène">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Bouton de validation rapide dans le tiroir mobile -->
+            <div class="pt-2 lg:hidden sticky bottom-0 bg-zinc-950 pb-1">
+                <button type="button" id="apply-mobile-filters" class="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition cursor-pointer shadow-lg shadow-red-950/50">
+                    Voir les groupes
                 </button>
             </div>
 
@@ -1214,14 +1232,17 @@
                 myTrashCountEl.classList.toggle("hidden", myTrashTotal === 0);
             }
             if (showTrashInlineWrapperEl && showTrashInlineTrackEl && showTrashInlineThumbEl) {
-                showTrashInlineWrapperEl.classList.toggle("hidden", myTrashTotal === 0 || state.roFilter === "trash");
+                const isDisabled = myTrashTotal === 0 || state.roFilter === "trash";
+                showTrashInlineWrapperEl.disabled = isDisabled;
+                showTrashInlineWrapperEl.classList.toggle("opacity-45", isDisabled);
+                showTrashInlineWrapperEl.classList.toggle("pointer-events-none", isDisabled);
                 showTrashInlineWrapperEl.setAttribute("aria-checked", String(state.showTrashInline));
-                showTrashInlineTrackEl.classList.toggle("bg-red-600", state.showTrashInline);
-                showTrashInlineTrackEl.classList.toggle("border-red-500", state.showTrashInline);
-                showTrashInlineTrackEl.classList.toggle("bg-zinc-700", !state.showTrashInline);
-                showTrashInlineTrackEl.classList.toggle("border-zinc-600/80", !state.showTrashInline);
-                showTrashInlineThumbEl.classList.toggle("translate-x-4", state.showTrashInline);
-                showTrashInlineThumbEl.classList.toggle("translate-x-0.5", !state.showTrashInline);
+                showTrashInlineTrackEl.classList.toggle("bg-red-600", state.showTrashInline && !isDisabled);
+                showTrashInlineTrackEl.classList.toggle("border-red-500", state.showTrashInline && !isDisabled);
+                showTrashInlineTrackEl.classList.toggle("bg-zinc-700", !state.showTrashInline || isDisabled);
+                showTrashInlineTrackEl.classList.toggle("border-zinc-600/80", !state.showTrashInline || isDisabled);
+                showTrashInlineThumbEl.classList.toggle("translate-x-4", state.showTrashInline && !isDisabled);
+                showTrashInlineThumbEl.classList.toggle("translate-x-0.5", !state.showTrashInline || isDisabled);
             }
 
             roFiltersEl.innerHTML = RO_FILTERS_LIST.map(f => {
