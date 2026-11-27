@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HELLFEST 2027 — Line-Up Complet - Ultime</title>
+    <title>Hellfest 2027 - Line-Up</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,27 +49,46 @@
 
     <!-- EN-TÊTE HERO -->
     <header class="border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-800/50 text-red-400 text-xs font-bold tracking-widest uppercase mb-3">
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                        Clisson • 17 — 20 Juin 2027
-                    </div>
-                    <h1 class="font-metal text-3xl sm:text-5xl font-black tracking-wider text-white uppercase drop-shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-800/50 text-red-400 text-xs font-bold tracking-widest uppercase mb-3">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                Clisson • 17 — 20 Juin 2027
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <h1 class="font-metal text-3xl sm:text-5xl font-black tracking-wider text-white uppercase drop-shadow leading-none">
                         HELLFEST <span class="text-red-600">2027</span>
                     </h1>
-                    <p class="mt-2 text-sm sm:text-base text-zinc-400 max-w-2xl">
-                        Explore l'intégralité de l'affiche par jour et par scène, découvre le style musical de chaque formation et écoute immédiatement un titre phare sur YouTube.
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-4 py-2.5 text-right">
-                        <div class="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Groupes affichés</div>
-                        <div class="text-2xl font-extrabold text-white">
-                            <span id="visible-count" class="text-red-500">0</span>
-                            <span class="text-zinc-600 text-base font-normal">/ <span id="total-count">0</span></span>
+
+                    <!-- Compteur Jours / Heures / Min / Sec -->
+                    <div id="countdown-box" class="inline-flex items-center gap-2 sm:gap-3 bg-zinc-900/90 border border-zinc-800 rounded-xl px-3.5 py-2">
+                        <div class="text-center min-w-[2.5rem]">
+                            <div id="cd-days" class="text-lg sm:text-xl font-extrabold text-white tabular-nums leading-none">---</div>
+                            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold mt-1">Jours</div>
                         </div>
+                        <span class="text-zinc-700 font-bold text-base pb-3">:</span>
+                        <div class="text-center min-w-[2.1rem]">
+                            <div id="cd-hours" class="text-lg sm:text-xl font-extrabold text-red-500 tabular-nums leading-none">--</div>
+                            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold mt-1">Heures</div>
+                        </div>
+                        <span class="text-zinc-700 font-bold text-base pb-3">:</span>
+                        <div class="text-center min-w-[2.1rem]">
+                            <div id="cd-mins" class="text-lg sm:text-xl font-extrabold text-zinc-200 tabular-nums leading-none">--</div>
+                            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold mt-1">Min</div>
+                        </div>
+                        <span class="text-zinc-700 font-bold text-base pb-3">:</span>
+                        <div class="text-center min-w-[2.1rem]">
+                            <div id="cd-secs" class="text-lg sm:text-xl font-extrabold text-zinc-400 tabular-nums leading-none">--</div>
+                            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold mt-1">Sec</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-4 py-2 text-right">
+                    <div class="text-[10px] text-zinc-400 uppercase tracking-wider font-semibold">Groupes affichés</div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-white leading-tight">
+                        <span id="visible-count" class="text-red-500">0</span>
+                        <span class="text-zinc-600 text-sm font-normal">/ <span id="total-count">0</span></span>
                     </div>
                 </div>
             </div>
@@ -852,29 +871,31 @@
                         const dzUrl = buildDeezerSearchUrl(item.band);
                         const wikiUrl = buildWikipediaSearchUrl(item.band);
                         const headlinerRing = item.headliner
-                            ? "border-zinc-700/90 bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-800/70"
+                            ? "border-zinc-700/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800/70"
                             : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
 
                         return `
-                            <article class="group rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex items-center justify-between gap-2 transition-colors hover:border-zinc-600">
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-1.5">
-                                        <h4 class="font-bold text-sm text-white truncate group-hover:text-red-400 transition" title="${escapeHtml(item.band)}">
+                            <article class="group rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between gap-2 transition-colors hover:border-zinc-600">
+                                <!-- Ligne 1 : Nom du groupe complet + style -->
+                                <div class="min-w-0">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <h4 class="font-bold text-sm text-white leading-snug group-hover:text-red-400 transition">
                                             ${escapeHtml(item.band)}
                                         </h4>
-                                        ${item.headliner ? `<span class="shrink-0 px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30">TA</span>` : ""}
+                                        ${item.headliner ? `<span class="shrink-0 mt-0.5 px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30">TA</span>` : ""}
                                     </div>
                                     <p class="text-[11px] text-zinc-400 truncate mt-0.5" title="${escapeHtml(item.style)} • ♪ ${escapeHtml(item.song)}">
                                         ${escapeHtml(item.style)}
                                     </p>
                                 </div>
-                                <div class="shrink-0 flex items-center gap-1">
+                                <!-- Ligne 2 : Boutons d'action -->
+                                <div class="flex items-center gap-1.5 pt-1.5 border-t border-zinc-800/70">
                                     <a 
                                         href="${wikiUrl}" 
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         title="Rechercher ${escapeHtml(item.band)} sur Wikipédia"
-                                        class="inline-flex items-center justify-center px-2 py-1 rounded-md bg-zinc-700/30 hover:bg-zinc-200 text-zinc-300 hover:text-zinc-950 border border-zinc-600/40 hover:border-white text-[11px] font-bold transition"
+                                        class="flex-1 inline-flex items-center justify-center px-2 py-1 rounded-md bg-zinc-700/30 hover:bg-zinc-200 text-zinc-300 hover:text-zinc-950 border border-zinc-600/40 hover:border-white text-[11px] font-bold transition"
                                     >
                                         <span>Wikipédia</span>
                                     </a>
@@ -883,9 +904,9 @@
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         title="Rechercher ${escapeHtml(item.band)} sur Deezer"
-                                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-purple-600/15 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-500 text-[11px] font-semibold transition"
+                                        class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-purple-600/15 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-500 text-[11px] font-semibold transition"
                                     >
-                                        <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                                        <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24">
                                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                                         </svg>
                                         <span>Deezer</span>
@@ -895,9 +916,9 @@
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         title="Rechercher ${escapeHtml(item.band)} live sur YouTube (Titre phare : ${escapeHtml(item.song)})"
-                                        class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 text-[11px] font-semibold transition"
+                                        class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 text-[11px] font-semibold transition"
                                     >
-                                        <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                                        <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24">
                                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                                         </svg>
                                         <span>Live</span>
@@ -1004,6 +1025,36 @@
         scrollTopBtn.addEventListener("click", () => {
             window.scrollTo({ top: 0, behavior: "smooth" });
         });
+
+        // Compte à rebours jusqu'à l'ouverture des portes (Jeudi 17 juin 2027 à 16h00)
+        const HELLFEST_START = new Date("2027-06-17T16:00:00+02:00").getTime();
+        const cdDaysEl = document.getElementById("cd-days");
+        const cdHoursEl = document.getElementById("cd-hours");
+        const cdMinsEl = document.getElementById("cd-mins");
+        const cdSecsEl = document.getElementById("cd-secs");
+
+        function updateCountdown() {
+            const diff = HELLFEST_START - Date.now();
+            if (diff <= 0) {
+                cdDaysEl.textContent = "00";
+                cdHoursEl.textContent = "00";
+                cdMinsEl.textContent = "00";
+                cdSecsEl.textContent = "00";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            cdDaysEl.textContent = String(days).padStart(2, "0");
+            cdHoursEl.textContent = String(hours).padStart(2, "0");
+            cdMinsEl.textContent = String(mins).padStart(2, "0");
+            cdSecsEl.textContent = String(secs).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
 
         // Initialisation au chargement
         totalCountEl.textContent = LINEUP_DATA.length;
