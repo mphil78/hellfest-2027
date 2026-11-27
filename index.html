@@ -842,32 +842,7 @@
                 ? DAYS_LIST.slice(1) 
                 : [state.selectedDay];
 
-            const activeStagesList = STAGE_ORDER.filter(s => state.selectedStages.has(s));
-
             let htmlOutput = "";
-
-            if (activeStagesList.length > 0) {
-                htmlOutput += `
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/70 border border-zinc-800 rounded-xl px-4 py-3 text-xs">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-zinc-400 font-semibold uppercase tracking-wider">Scènes filtrées (${activeStagesList.length}) :</span>
-                            ${activeStagesList.map(stageName => {
-                                const cfg = STAGES_CONFIG[stageName];
-                                return `
-                                    <button type="button" data-remove-stage="${escapeHtml(stageName)}" title="Retirer ${escapeHtml(stageName)}" class="remove-stage-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-bold uppercase tracking-wider transition hover:opacity-80 cursor-pointer ${cfg.badge}">
-                                        <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
-                                        <span>${escapeHtml(stageName)}</span>
-                                        <span class="ml-0.5 text-[11px] opacity-75">✕</span>
-                                    </button>
-                                `;
-                            }).join("")}
-                        </div>
-                        <button type="button" id="clear-stages-inline" class="text-zinc-400 hover:text-white underline underline-offset-4 font-medium cursor-pointer">
-                            Afficher toutes les scènes
-                        </button>
-                    </div>
-                `;
-            }
 
             daysToRender.forEach(dayName => {
                 const dayBands = filtered.filter(b => b.day === dayName);
@@ -976,23 +951,6 @@
             });
 
             lineupContainerEl.innerHTML = htmlOutput;
-
-            // Écouteurs pour retirer rapidement une scène depuis le bandeau récapitulatif
-            document.querySelectorAll(".remove-stage-chip").forEach(chip => {
-                chip.addEventListener("click", () => {
-                    const stageToRemove = chip.getAttribute("data-remove-stage");
-                    state.selectedStages.delete(stageToRemove);
-                    updateUI();
-                });
-            });
-
-            const clearStagesInlineBtn = document.getElementById("clear-stages-inline");
-            if (clearStagesInlineBtn) {
-                clearStagesInlineBtn.addEventListener("click", () => {
-                    state.selectedStages.clear();
-                    updateUI();
-                });
-            }
         }
 
         // Mise à jour globale de l'interface
