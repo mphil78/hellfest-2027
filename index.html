@@ -62,13 +62,14 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
 
-    <!-- EN-TÊTE COMPACT -->
+    <!-- EN-TÊTE RESPONSIVE (OPTIMISÉ SMARTPHONE & DESKTOP) -->
     <header class="border-b border-zinc-800/80 bg-zinc-950/95 backdrop-blur-md">
-        <div class="w-full mx-auto px-2.5 sm:px-3 lg:px-0 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 lg:pr-3">
-            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                <!-- Conteneur de la largeur exacte de la colonne de filtres pour centrer le logo -->
-                <div class="lg:w-56 xl:w-60 shrink-0 flex items-center justify-center lg:px-3">
-                    <a href="https://hellfest.fr" target="_blank" rel="noopener noreferrer" class="block w-36 sm:w-40 shrink-0 group" title="Site officiel Hellfest">
+        <div class="w-full mx-auto px-2.5 sm:px-3 lg:px-0 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3 lg:pr-3">
+            <!-- Bloc Gauche : Logo + Compte à rebours -->
+            <div class="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-2 sm:gap-4 shrink-0">
+                <!-- Conteneur de la largeur exacte de la colonne de filtres sur desktop -->
+                <div class="lg:w-56 xl:w-60 shrink-0 flex items-center justify-start lg:justify-center lg:px-3">
+                    <a href="https://hellfest.fr" target="_blank" rel="noopener noreferrer" class="block w-28 sm:w-36 lg:w-40 shrink-0 group" title="Site officiel Hellfest">
                         <img 
                             src="https://imgs.search.brave.com/ja_6lUAgnWgCDrbcQUBWYCbCSYtWbaTxbcwe9E3bN14/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oZWxs/ZmVzdC5mci9pbWFn/ZXMvbG9nb19fc21h/bGwucG5n" 
                             alt="Hellfest" 
@@ -79,57 +80,74 @@
                 </div>
 
                 <!-- Compte à rebours compact -->
-                <div class="flex items-center gap-1.5 sm:gap-2 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 sm:px-3 py-1.5 text-center shrink-0" title="Compte à rebours avant l'ouverture des portes">
-                    <div class="flex flex-col items-center min-w-[28px] sm:min-w-[32px]">
-                        <span id="cd-days" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
-                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Jours</span>
+                <div class="flex items-center gap-1 sm:gap-2 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 text-center shrink-0" title="Compte à rebours avant l'ouverture des portes">
+                    <div class="flex flex-col items-center min-w-[24px] sm:min-w-[32px]">
+                        <span id="cd-days" class="text-[11px] sm:text-sm font-black text-white tabular-nums leading-none">--</span>
+                        <span class="text-[7px] sm:text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Jours</span>
                     </div>
-                    <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
-                    <div class="flex flex-col items-center min-w-[22px] sm:min-w-[26px]">
-                        <span id="cd-hours" class="text-xs sm:text-sm font-black text-red-500 tabular-nums leading-none">--</span>
-                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Hrs</span>
+                    <span class="text-zinc-600 font-bold text-[10px] sm:text-xs pb-1.5 sm:pb-2">:</span>
+                    <div class="flex flex-col items-center min-w-[20px] sm:min-w-[26px]">
+                        <span id="cd-hours" class="text-[11px] sm:text-sm font-black text-red-500 tabular-nums leading-none">--</span>
+                        <span class="text-[7px] sm:text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Hrs</span>
                     </div>
-                    <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
-                    <div class="flex flex-col items-center min-w-[22px] sm:min-w-[26px]">
-                        <span id="cd-mins" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
-                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Min</span>
+                    <span class="text-zinc-600 font-bold text-[10px] sm:text-xs pb-1.5 sm:pb-2">:</span>
+                    <div class="flex flex-col items-center min-w-[20px] sm:min-w-[26px]">
+                        <span id="cd-mins" class="text-[11px] sm:text-sm font-black text-white tabular-nums leading-none">--</span>
+                        <span class="text-[7px] sm:text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Min</span>
                     </div>
-                    <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
-                    <div class="flex flex-col items-center min-w-[22px] sm:min-w-[26px]">
-                        <span id="cd-secs" class="text-xs sm:text-sm font-black text-zinc-400 tabular-nums leading-none">--</span>
-                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Sec</span>
+                    <span class="text-zinc-600 font-bold text-[10px] sm:text-xs pb-1.5 sm:pb-2">:</span>
+                    <div class="flex flex-col items-center min-w-[20px] sm:min-w-[26px]">
+                        <span id="cd-secs" class="text-[11px] sm:text-sm font-black text-zinc-400 tabular-nums leading-none">--</span>
+                        <span class="text-[7px] sm:text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Sec</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Recherche centrée tout en haut -->
-            <div class="relative order-3 lg:order-none w-full lg:flex-1 lg:max-w-md xl:max-w-lg mx-auto">
-                <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <input 
-                    type="text" 
-                    id="search-input" 
-                    placeholder="Rechercher un groupe, un style, un titre..." 
-                    class="w-full bg-zinc-900/95 border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-lg pl-9 pr-8 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none transition"
+            <!-- Recherche centrée + Bouton Filtres Mobile -->
+            <div class="order-3 lg:order-none w-full lg:flex-1 lg:max-w-md xl:max-w-lg mx-auto flex items-center gap-2">
+                <div class="relative flex-1 min-w-0">
+                    <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Rechercher un groupe, un style..." 
+                        class="w-full bg-zinc-900/95 border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-lg pl-9 pr-8 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none transition"
+                    >
+                    <button id="clear-search" title="Effacer la recherche" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-0.5 cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Bouton ouverture tiroir Filtres sur mobile/tablette -->
+                <button 
+                    type="button" 
+                    id="mobile-filters-toggle"
+                    aria-expanded="false"
+                    class="lg:hidden shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-white transition cursor-pointer"
                 >
-                <button id="clear-search" title="Effacer la recherche" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-0.5 cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    <svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                    </svg>
+                    <span>Filtres</span>
+                    <span id="mobile-active-filters-badge" class="hidden px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px] font-extrabold">0</span>
                 </button>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <!-- Bloc Droite : Profil + Compteur -->
+            <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2 sm:gap-3 shrink-0">
                 <!-- Profil / Pseudo Multi-Utilisateurs -->
-                <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-red-500/60 text-xs font-semibold text-zinc-200 transition cursor-pointer">
-                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse" title="Connexion temps réel"></span>
+                <button id="profile-btn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center sm:justify-start gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-red-500/60 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" title="Connexion temps réel"></span>
                     <span class="text-zinc-400 hidden sm:inline">Festivalier :</span>
-                    <span id="current-user-label" class="font-bold text-white">Choisir un pseudo</span>
-                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    <span id="current-user-label" class="font-bold text-white truncate max-w-[130px] sm:max-w-none">Choisir un pseudo</span>
+                    <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                 </button>
 
-                <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-1.5 text-right flex items-center gap-2.5">
-                    <span class="text-[10px] text-zinc-400 uppercase tracking-wider font-semibold hidden sm:inline">Groupes affichés</span>
-                    <div class="text-base sm:text-lg font-extrabold text-white leading-none">
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 sm:px-3 py-1.5 text-right flex items-center gap-2 shrink-0">
+                    <span class="text-[10px] text-zinc-400 uppercase tracking-wider font-semibold hidden md:inline">Groupes affichés</span>
+                    <div class="text-sm sm:text-base font-extrabold text-white leading-none tabular-nums">
                         <span id="visible-count" class="text-red-500">0</span>
                         <span class="text-zinc-600 text-xs font-normal">/ <span id="total-count">0</span></span>
                     </div>
@@ -177,28 +195,36 @@
     </div>
 
     <!-- CONTENEUR PRINCIPAL : SIDEBAR FILTRES À GAUCHE + LINE-UP À DROITE -->
-    <div class="flex-1 w-full flex flex-col lg:flex-row items-start">
+    <div class="flex-1 w-full flex flex-col lg:flex-row items-start relative">
 
-        <!-- BARRE LATÉRALE DE FILTRES VERTICALE -->
-        <aside class="w-full lg:w-56 xl:w-60 shrink-0 lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto bg-zinc-950/95 border-b lg:border-b-0 lg:border-r border-zinc-800/90 p-2.5 sm:p-3 space-y-3 z-20">
+        <!-- FOND ASSOMBRI MOBILE QUAND LE TIROIR DE FILTRES EST OUVERT -->
+        <div id="mobile-filters-backdrop" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-xs lg:hidden"></div>
+
+        <!-- BARRE LATÉRALE DE FILTRES (TIROIR COULISSANT SUR MOBILE, COLONNE FIXE SUR DESKTOP) -->
+        <aside id="filters-sidebar" class="fixed inset-y-0 left-0 z-50 w-[84vw] max-w-xs -translate-x-full transition-transform duration-300 ease-out lg:translate-x-0 lg:static lg:z-20 lg:w-56 xl:w-60 shrink-0 lg:sticky lg:top-0 lg:max-h-screen overflow-y-auto bg-zinc-950 border-r border-zinc-800/90 p-3.5 lg:p-3 space-y-3.5 lg:space-y-3 shadow-2xl lg:shadow-none">
             
-            <!-- Titre & Reset -->
-            <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+            <!-- Titre, Reset & Bouton Fermer Mobile -->
+            <div class="flex items-center justify-between gap-2 pb-1 lg:pb-0">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-300 lg:text-zinc-400 flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
                     </svg>
                     Filtres
                 </span>
-                <button id="reset-filters" class="hidden px-2 py-0.5 rounded bg-zinc-800 hover:bg-red-600 text-[11px] font-semibold text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 transition cursor-pointer">
-                    Réinitialiser
-                </button>
+                <div class="flex items-center gap-1.5">
+                    <button id="reset-filters" class="hidden px-2 py-1 lg:py-0.5 rounded bg-zinc-800 hover:bg-red-600 text-[11px] font-semibold text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 transition cursor-pointer">
+                        Réinitialiser
+                    </button>
+                    <button id="close-mobile-filters" type="button" title="Fermer les filtres" class="lg:hidden p-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
             </div>
 
-            <!-- Sélecteur de Jours (Vertical sur desktop, horizontal sur mobile) -->
+            <!-- Sélecteur de Jours -->
             <div class="space-y-1.5 pt-2 border-t border-zinc-900">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Jours</div>
-                <div id="day-filters" class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-1 lg:pb-0" role="group" aria-label="Filtrer par jour">
+                <div id="day-filters" class="flex flex-col gap-1" role="group" aria-label="Filtrer par jour">
                     <!-- Généré dynamiquement -->
                 </div>
             </div>
@@ -212,20 +238,27 @@
                         <span id="my-trash-count" title="Groupes masqués dans ma poubelle" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">🗑 0</span>
                     </div>
                 </div>
-                <div id="ro-filters" class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-1 lg:pb-0">
+                <div id="ro-filters" class="flex flex-col gap-1">
                     <!-- Généré dynamiquement -->
                 </div>
             </div>
 
-            <!-- Filtres Scènes (Grille compacte à gauche) -->
+            <!-- Filtres Scènes (Grille 2 colonnes) -->
             <div class="space-y-1.5 pt-2 border-t border-zinc-900">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Scènes</span>
                     <span id="stage-selection-hint" class="text-[11px] text-zinc-500 font-normal whitespace-nowrap">(multi)</span>
                 </div>
-                <div id="stage-filters" class="flex flex-wrap lg:grid lg:grid-cols-2 gap-1.5" role="group" aria-label="Filtrer par scène (choix multiple)">
+                <div id="stage-filters" class="grid grid-cols-2 gap-1.5" role="group" aria-label="Filtrer par scène (choix multiple)">
                     <!-- Généré dynamiquement -->
                 </div>
+            </div>
+
+            <!-- Bouton Voir les résultats (Mobile uniquement) -->
+            <div class="pt-3 border-t border-zinc-900 lg:hidden sticky bottom-0 bg-zinc-950 pb-1">
+                <button id="apply-mobile-filters" type="button" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-red-950/60 cursor-pointer">
+                    Voir les groupes
+                </button>
             </div>
 
         </aside>
@@ -837,6 +870,12 @@
         const clearSearchBtn = document.getElementById("clear-search");
         const resetFiltersBtn = document.getElementById("reset-filters");
         const emptyResetBtn = document.getElementById("empty-reset-btn");
+        const mobileFiltersToggle = document.getElementById("mobile-filters-toggle");
+        const mobileFiltersBackdrop = document.getElementById("mobile-filters-backdrop");
+        const filtersSidebarEl = document.getElementById("filters-sidebar");
+        const closeMobileFiltersBtn = document.getElementById("close-mobile-filters");
+        const applyMobileFiltersBtn = document.getElementById("apply-mobile-filters");
+        const mobileActiveFiltersBadge = document.getElementById("mobile-active-filters-badge");
         const lineupContainerEl = document.getElementById("lineup-container");
         const emptyStateEl = document.getElementById("empty-state");
         const emptyTitleEl = document.getElementById("empty-title");
@@ -914,6 +953,23 @@
 
         function closeUserModal() {
             userModalEl.classList.add("hidden");
+        }
+
+        // Ouverture / Fermeture du tiroir de filtres sur smartphone
+        function openMobileFilters() {
+            if (!filtersSidebarEl) return;
+            filtersSidebarEl.classList.remove("-translate-x-full");
+            if (mobileFiltersBackdrop) mobileFiltersBackdrop.classList.remove("hidden");
+            if (mobileFiltersToggle) mobileFiltersToggle.setAttribute("aria-expanded", "true");
+            document.body.classList.add("overflow-hidden", "lg:overflow-auto");
+        }
+
+        function closeMobileFilters() {
+            if (!filtersSidebarEl) return;
+            filtersSidebarEl.classList.add("-translate-x-full");
+            if (mobileFiltersBackdrop) mobileFiltersBackdrop.classList.add("hidden");
+            if (mobileFiltersToggle) mobileFiltersToggle.setAttribute("aria-expanded", "false");
+            document.body.classList.remove("overflow-hidden", "lg:overflow-auto");
         }
 
         function renderExistingUsersInModal() {
@@ -1100,10 +1156,10 @@
                         type="button"
                         data-day="${escapeHtml(day)}"
                         aria-pressed="${isActive}"
-                        class="day-btn shrink-0 lg:w-full text-left px-3 py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer flex items-center justify-between ${btnClasses}"
+                        class="day-btn w-full text-left px-3 py-2 lg:py-1.5 rounded-lg border text-xs font-medium transition cursor-pointer flex items-center justify-between ${btnClasses}"
                     >
                         <span>${escapeHtml(label)}</span>
-                        ${isActive ? `<span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-white"></span>` : ""}
+                        ${isActive ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-white"></span>` : ""}
                     </button>
                 `;
             }).join("");
@@ -1112,6 +1168,7 @@
                 btn.addEventListener("click", () => {
                     state.selectedDay = btn.getAttribute("data-day");
                     updateUI();
+                    if (window.innerWidth < 1024) closeMobileFilters();
                 });
             });
         }
@@ -1141,7 +1198,7 @@
                     <button 
                         type="button"
                         data-ro-filter="${f.id}"
-                        class="ro-filter-btn shrink-0 lg:w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition cursor-pointer flex items-center justify-between ${btnClasses}"
+                        class="ro-filter-btn w-full text-left px-2.5 py-2 lg:py-1.5 rounded-lg border text-xs lg:text-[11px] font-medium transition cursor-pointer flex items-center justify-between ${btnClasses}"
                     >
                         <span class="truncate">${escapeHtml(labelText)}</span>
                     </button>
@@ -1156,6 +1213,7 @@
                     }
                     state.roFilter = chosen;
                     updateUI();
+                    if (window.innerWidth < 1024) closeMobileFilters();
                 });
             });
         }
@@ -1183,8 +1241,8 @@
 
                 if (isAllBtn) {
                     btnClasses = isActive
-                        ? "lg:col-span-2 bg-zinc-100 text-zinc-950 border-white font-bold shadow-sm justify-center"
-                        : "lg:col-span-2 bg-zinc-900 text-zinc-400 border-zinc-800 font-semibold hover:text-white hover:bg-zinc-800 justify-center";
+                        ? "col-span-2 bg-zinc-100 text-zinc-950 border-white font-bold shadow-sm justify-center"
+                        : "col-span-2 bg-zinc-900 text-zinc-400 border-zinc-800 font-semibold hover:text-white hover:bg-zinc-800 justify-center";
                 } else {
                     btnClasses = isActive
                         ? `${cfg.pillActive} font-semibold shadow-sm`
@@ -1199,7 +1257,7 @@
                         type="button"
                         data-stage="${escapeHtml(stage)}"
                         aria-pressed="${isActive}"
-                        class="stage-btn inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border text-[10px] transition-colors cursor-pointer truncate ${btnClasses}"
+                        class="stage-btn inline-flex items-center gap-1 px-2 py-2 lg:py-1.5 rounded-lg border text-[11px] lg:text-[10px] transition-colors cursor-pointer truncate ${btnClasses}"
                     >
                         ${indicatorHtml}
                         <span class="truncate">${escapeHtml(isAllBtn ? "Toutes les scènes" : stage)}</span>
@@ -1266,8 +1324,21 @@
             });
 
             visibleCountEl.textContent = filtered.length;
+            if (applyMobileFiltersBtn) {
+                applyMobileFiltersBtn.textContent = `Voir les ${filtered.length} groupe${filtered.length > 1 ? "s" : ""}`;
+            }
 
-            const hasActiveFilter = state.selectedDay !== "Tous" || state.selectedStages.size > 0 || state.roFilter !== "all" || state.searchQuery.trim() !== "";
+            const activeFilterCount =
+                (state.selectedDay !== "Tous" ? 1 : 0) +
+                state.selectedStages.size +
+                (state.roFilter !== "all" ? 1 : 0);
+
+            if (mobileActiveFiltersBadge) {
+                mobileActiveFiltersBadge.textContent = activeFilterCount;
+                mobileActiveFiltersBadge.classList.toggle("hidden", activeFilterCount === 0);
+            }
+
+            const hasActiveFilter = activeFilterCount > 0 || state.searchQuery.trim() !== "";
             resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
             clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
 
@@ -1461,7 +1532,7 @@
                     }).join("");
 
                     stagesHtml += `
-                        <div data-stage-col="${escapeHtml(stageName)}" class="stage-column w-60 sm:w-64 shrink-0 flex flex-col rounded-xl bg-zinc-950/60 border border-zinc-800/80 p-2 space-y-2">
+                        <div data-stage-col="${escapeHtml(stageName)}" class="stage-column snap-start w-[82vw] sm:w-64 shrink-0 flex flex-col rounded-xl bg-zinc-950/60 border border-zinc-800/80 p-2 space-y-2">
                             <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-800/80">
                                 <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-extrabold uppercase tracking-wider ${cfg.badge}">
                                     <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
@@ -1488,8 +1559,8 @@
                             </span>
                         </div>
 
-                        <!-- Rail de scènes navigable via la barre sticky du haut ou Cliquer-Glisser souris -->
-                        <div class="stages-track flex items-stretch gap-2.5 overflow-x-auto no-scrollbar scroll-smooth pb-1">
+                        <!-- Rail de scènes navigable via la barre sticky du haut, swipe tactile ou Cliquer-Glisser souris -->
+                        <div class="stages-track snap-x snap-mandatory sm:snap-none flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1">
                             ${stagesHtml}
                         </div>
                     </section>
@@ -1523,11 +1594,15 @@
 
         // Solution 1 + 2 : Barre sticky d'accès rapide aux scènes + Cliquer-Glisser souris synchronisé
         let isSyncingTracks = false;
+        let activeTouchTrack = null;
+        let syncUnlockTimer = null;
 
         function syncAllTracksScroll(targetLeft, smooth = false, sourceTrack = null) {
             const tracks = Array.from(document.querySelectorAll(".stages-track"));
             if (tracks.length === 0) return;
             isSyncingTracks = true;
+            if (syncUnlockTimer) clearTimeout(syncUnlockTimer);
+
             tracks.forEach(t => {
                 if (t === sourceTrack) return;
                 if (smooth) {
@@ -1536,17 +1611,18 @@
                     t.scrollLeft = targetLeft;
                 }
             });
-            setTimeout(() => {
+
+            syncUnlockTimer = setTimeout(() => {
                 isSyncingTracks = false;
                 updateJumpBarState();
-            }, smooth ? 350 : 20);
+            }, smooth ? 360 : 40);
         }
 
         function updateJumpBarState() {
             const tracks = Array.from(document.querySelectorAll(".stages-track"));
             if (tracks.length === 0 || !stageJumpBarEl) return;
 
-            const refTrack = tracks[0];
+            const refTrack = activeTouchTrack && tracks.includes(activeTouchTrack) ? activeTouchTrack : tracks[0];
             const maxScroll = refTrack.scrollWidth - refTrack.clientWidth;
             const hasOverflow = maxScroll > 4;
 
@@ -1611,8 +1687,24 @@
 
             // Synchronisation du scroll + Cliquer-Glisser à la souris (Drag-to-scroll) sur chaque rail
             tracks.forEach(track => {
+                // Sur tactile : on laisse le navigateur gérer le swipe natif sans le brider
+                track.addEventListener("touchstart", () => {
+                    activeTouchTrack = track;
+                }, { passive: true });
+
+                track.addEventListener("touchend", () => {
+                    setTimeout(() => {
+                        if (activeTouchTrack === track) {
+                            syncAllTracksScroll(track.scrollLeft, false, track);
+                            activeTouchTrack = null;
+                        }
+                    }, 120);
+                }, { passive: true });
+
                 track.addEventListener("scroll", () => {
                     if (isSyncingTracks) return;
+                    // Si un swipe tactile est en cours sur un autre rail, on ne le perturbe pas
+                    if (activeTouchTrack && activeTouchTrack !== track) return;
                     syncAllTracksScroll(track.scrollLeft, false, track);
                     updateJumpBarState();
                 }, { passive: true });
@@ -1724,6 +1816,10 @@
         profileBtn.addEventListener("click", openUserModal);
         closeModalBtn.addEventListener("click", closeUserModal);
         restoreAllBtn.addEventListener("click", handleRestoreAllTrash);
+        if (mobileFiltersToggle) mobileFiltersToggle.addEventListener("click", openMobileFilters);
+        if (mobileFiltersBackdrop) mobileFiltersBackdrop.addEventListener("click", closeMobileFilters);
+        if (closeMobileFiltersBtn) closeMobileFiltersBtn.addEventListener("click", closeMobileFilters);
+        if (applyMobileFiltersBtn) applyMobileFiltersBtn.addEventListener("click", closeMobileFilters);
         userModalEl.addEventListener("click", (e) => {
             if (e.target === userModalEl) closeUserModal();
         });
