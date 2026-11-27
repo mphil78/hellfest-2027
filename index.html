@@ -186,11 +186,14 @@
                 </div>
             </div>
 
-            <!-- Filtres Running Order & Notes -->
+            <!-- Filtres Running Order, Notes & Poubelle -->
             <div class="space-y-1.5 pt-2 border-t border-zinc-900">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Running Order &amp; Notes</span>
-                    <span id="my-ro-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-red-600/20 text-red-400 border border-red-500/30">0</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Running Order &amp; Tri</span>
+                    <div class="flex items-center gap-1">
+                        <span id="my-ro-count" title="Groupes dans mon Running Order" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-red-600/20 text-red-400 border border-red-500/30">0</span>
+                        <span id="my-trash-count" title="Groupes masqués dans ma poubelle" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">🗑 0</span>
+                    </div>
                 </div>
                 <div id="ro-filters" class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-1 lg:pb-0">
                     <!-- Généré dynamiquement -->
@@ -212,6 +215,17 @@
 
         <!-- CONTENU PRINCIPAL : AFFICHE DU LINE-UP -->
         <div class="flex-1 min-w-0 w-full">
+            <!-- Bandeau d'information en mode Poubelle -->
+            <div id="trash-banner" class="hidden mx-3 sm:mx-5 mt-3.5 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 text-zinc-300">
+                    <span class="text-base">🗑️</span>
+                    <span>Tu consultes ta <strong>poubelle personnelle</strong>. Clique sur <strong>Restaurer</strong> sur un groupe pour le réafficher dans le line-up.</span>
+                </div>
+                <button id="restore-all-btn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 font-bold text-[11px] transition cursor-pointer">
+                    Tout restaurer
+                </button>
+            </div>
+
             <main id="lineup-container" class="w-full px-3 sm:px-5 py-3.5 space-y-6">
                 <!-- Généré dynamiquement par JavaScript -->
             </main>
@@ -223,8 +237,8 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-2">Aucun groupe ne correspond à ta recherche</h3>
-                <p class="text-zinc-400 text-sm mb-6">Essaie un autre mot-clé, un autre style musical ou réinitialise les filtres actifs.</p>
+                <h3 id="empty-title" class="text-xl font-bold text-white mb-2">Aucun groupe ne correspond à ta recherche</h3>
+                <p id="empty-desc" class="text-zinc-400 text-sm mb-6">Essaie un autre mot-clé, un autre style musical ou réinitialise les filtres actifs.</p>
                 <button id="empty-reset-btn" class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition shadow-lg shadow-red-950/50 cursor-pointer">
                     Afficher tout le line-up
                 </button>
@@ -742,7 +756,8 @@
             { id: "my-ro", label: "★ Mon Running Order" },
             { id: "group-ro", label: "👥 Choix de la bande" },
             { id: "top-rated", label: "🔥 Mes notes ≥ 4★" },
-            { id: "unrated", label: "❓ Pas encore notés" }
+            { id: "unrated", label: "❓ Pas encore notés" },
+            { id: "trash", label: "🗑️ Ma poubelle" }
         ];
 
         // État des filtres et données multi-utilisateurs
@@ -753,13 +768,16 @@
             searchQuery: "",
             currentUser: null, // Pseudo actif (ex: "Alex")
             firebaseReady: false,
-            allUsersData: {} // { "Alex": { nickname: "Alex", ratings: { bandId: 5 }, runningOrder: { bandId: true } } }
+            allUsersData: {} // { "alex": { nickname: "Alex", ratings: { bandId: 5 }, runningOrder: { bandId: true }, hiddenBands: { bandId: true } } }
         };
 
         // Références DOM
         const dayFiltersEl = document.getElementById("day-filters");
         const roFiltersEl = document.getElementById("ro-filters");
         const myRoCountEl = document.getElementById("my-ro-count");
+        const myTrashCountEl = document.getElementById("my-trash-count");
+        const trashBannerEl = document.getElementById("trash-banner");
+        const restoreAllBtn = document.getElementById("restore-all-btn");
         const stageFiltersEl = document.getElementById("stage-filters");
         const stageSelectionHintEl = document.getElementById("stage-selection-hint");
         const searchInputEl = document.getElementById("search-input");
@@ -768,6 +786,8 @@
         const emptyResetBtn = document.getElementById("empty-reset-btn");
         const lineupContainerEl = document.getElementById("lineup-container");
         const emptyStateEl = document.getElementById("empty-state");
+        const emptyTitleEl = document.getElementById("empty-title");
+        const emptyDescEl = document.getElementById("empty-desc");
         const visibleCountEl = document.getElementById("visible-count");
         const totalCountEl = document.getElementById("total-count");
         const scrollTopBtn = document.getElementById("scroll-top-btn");
@@ -876,7 +896,7 @@
             currentUserLabelEl.textContent = cleanName;
             const docId = getUserDocId(cleanName);
             if (!state.allUsersData[docId]) {
-                state.allUsersData[docId] = { nickname: cleanName, ratings: {}, runningOrder: {} };
+                state.allUsersData[docId] = { nickname: cleanName, ratings: {}, runningOrder: {}, hiddenBands: {} };
                 await saveCurrentUserData();
             }
             updateUI();
@@ -888,16 +908,19 @@
             const userPayload = state.allUsersData[docId] || {
                 nickname: state.currentUser,
                 ratings: {},
-                runningOrder: {}
+                runningOrder: {},
+                hiddenBands: {}
             };
             try {
                 const ref = doc(db, "artifacts", appId, "public", "data", "festivaliers", docId);
+                // Remplacement complet du document (sans merge: true) pour que la suppression d'une clé (restaurer, retirer note/RO) soit bien prise en compte
                 await setDoc(ref, {
                     nickname: userPayload.nickname,
                     ratings: userPayload.ratings || {},
                     runningOrder: userPayload.runningOrder || {},
+                    hiddenBands: userPayload.hiddenBands || {},
                     updatedAt: Date.now()
-                }, { merge: true });
+                });
             } catch (err) {
                 console.error("Erreur sauvegarde Firestore:", err);
             }
@@ -910,9 +933,10 @@
             }
             const docId = getUserDocId(state.currentUser);
             if (!state.allUsersData[docId]) {
-                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {} };
+                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {}, hiddenBands: {} };
             }
-            const currentRating = state.allUsersData[docId].ratings?.[bandKey] || 0;
+            if (!state.allUsersData[docId].ratings) state.allUsersData[docId].ratings = {};
+            const currentRating = state.allUsersData[docId].ratings[bandKey] || 0;
             // Cliquer sur la même étoile retire la note
             if (currentRating === starValue) {
                 delete state.allUsersData[docId].ratings[bandKey];
@@ -930,14 +954,51 @@
             }
             const docId = getUserDocId(state.currentUser);
             if (!state.allUsersData[docId]) {
-                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {} };
+                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {}, hiddenBands: {} };
             }
-            const currentVal = Boolean(state.allUsersData[docId].runningOrder?.[bandKey]);
+            if (!state.allUsersData[docId].runningOrder) state.allUsersData[docId].runningOrder = {};
+            const currentVal = Boolean(state.allUsersData[docId].runningOrder[bandKey]);
             if (currentVal) {
                 delete state.allUsersData[docId].runningOrder[bandKey];
             } else {
                 state.allUsersData[docId].runningOrder[bandKey] = true;
             }
+            updateUI();
+            await saveCurrentUserData();
+        }
+
+        async function handleToggleTrash(bandKey) {
+            if (!state.currentUser) {
+                openUserModal();
+                return;
+            }
+            const docId = getUserDocId(state.currentUser);
+            if (!state.allUsersData[docId]) {
+                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {}, hiddenBands: {} };
+            }
+            if (!state.allUsersData[docId].hiddenBands) state.allUsersData[docId].hiddenBands = {};
+
+            const isCurrentlyHidden = Boolean(state.allUsersData[docId].hiddenBands[bandKey]);
+            if (isCurrentlyHidden) {
+                // Restaurer le groupe
+                delete state.allUsersData[docId].hiddenBands[bandKey];
+            } else {
+                // Envoyer à la poubelle (et le retirer de son Running Order s'il y était)
+                state.allUsersData[docId].hiddenBands[bandKey] = true;
+                if (state.allUsersData[docId].runningOrder?.[bandKey]) {
+                    delete state.allUsersData[docId].runningOrder[bandKey];
+                }
+            }
+            updateUI();
+            await saveCurrentUserData();
+        }
+
+        async function handleRestoreAllTrash() {
+            if (!state.currentUser) return;
+            const docId = getUserDocId(state.currentUser);
+            if (!state.allUsersData[docId]) return;
+            state.allUsersData[docId].hiddenBands = {};
+            state.roFilter = "all";
             updateUI();
             await saveCurrentUserData();
         }
@@ -1006,17 +1067,26 @@
             });
         }
 
-        // Rendu des filtres Running Order & Notes
+        // Rendu des filtres Running Order, Notes & Poubelle
         function renderRoFilters() {
             const myDocId = state.currentUser ? getUserDocId(state.currentUser) : null;
             const myRoObj = myDocId && state.allUsersData[myDocId]?.runningOrder ? state.allUsersData[myDocId].runningOrder : {};
             const myRoTotal = Object.keys(myRoObj).filter(k => myRoObj[k]).length;
             if (myRoCountEl) myRoCountEl.textContent = myRoTotal;
 
+            const myTrashObj = myDocId && state.allUsersData[myDocId]?.hiddenBands ? state.allUsersData[myDocId].hiddenBands : {};
+            const myTrashTotal = Object.keys(myTrashObj).filter(k => myTrashObj[k]).length;
+            if (myTrashCountEl) {
+                myTrashCountEl.textContent = `🗑 ${myTrashTotal}`;
+                myTrashCountEl.classList.toggle("hidden", myTrashTotal === 0);
+            }
+
             roFiltersEl.innerHTML = RO_FILTERS_LIST.map(f => {
                 const isActive = state.roFilter === f.id;
+                const isTrashBtn = f.id === "trash";
+                const labelText = isTrashBtn && myTrashTotal > 0 ? `${f.label} (${myTrashTotal})` : f.label;
                 const btnClasses = isActive
-                    ? "bg-red-600 text-white border-red-500 font-bold shadow-md shadow-red-950/50"
+                    ? (isTrashBtn ? "bg-zinc-700 text-white border-zinc-500 font-bold shadow-md" : "bg-red-600 text-white border-red-500 font-bold shadow-md shadow-red-950/50")
                     : "bg-zinc-900/90 text-zinc-300 border-zinc-800 hover:bg-zinc-800 hover:text-white";
                 return `
                     <button 
@@ -1024,7 +1094,7 @@
                         data-ro-filter="${f.id}"
                         class="ro-filter-btn shrink-0 lg:w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition cursor-pointer flex items-center justify-between ${btnClasses}"
                     >
-                        <span class="truncate">${escapeHtml(f.label)}</span>
+                        <span class="truncate">${escapeHtml(labelText)}</span>
                     </button>
                 `;
             }).join("");
@@ -1032,7 +1102,7 @@
             document.querySelectorAll(".ro-filter-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const chosen = btn.getAttribute("data-ro-filter");
-                    if ((chosen === "my-ro" || chosen === "top-rated" || chosen === "unrated") && !state.currentUser) {
+                    if ((chosen === "my-ro" || chosen === "top-rated" || chosen === "unrated" || chosen === "trash") && !state.currentUser) {
                         openUserModal();
                     }
                     state.roFilter = chosen;
@@ -1110,9 +1180,24 @@
             const myDocId = state.currentUser ? getUserDocId(state.currentUser) : null;
             const myUserObj = myDocId ? state.allUsersData[myDocId] : null;
             const allUsersList = Object.values(state.allUsersData);
+            const isTrashView = state.roFilter === "trash";
+
+            // Afficher/masquer le bandeau d'aide de la poubelle
+            if (trashBannerEl) {
+                trashBannerEl.classList.toggle("hidden", !isTrashView);
+            }
 
             const filtered = LINEUP_DATA.filter(item => {
                 const bKey = getBandKey(item);
+                const isHiddenByMe = Boolean(myUserObj?.hiddenBands?.[bKey]);
+
+                // En mode poubelle : afficher uniquement les groupes masqués ; sinon les exclure
+                if (isTrashView) {
+                    if (!isHiddenByMe) return false;
+                } else {
+                    if (isHiddenByMe) return false;
+                }
+
                 const matchDay = state.selectedDay === "Tous" || item.day === state.selectedDay;
                 const matchStage = state.selectedStages.size === 0 || state.selectedStages.has(item.stage);
                 const matchQuery = !normQuery || 
@@ -1145,6 +1230,13 @@
                 lineupContainerEl.innerHTML = "";
                 lineupContainerEl.classList.add("hidden");
                 emptyStateEl.classList.remove("hidden");
+                if (isTrashView) {
+                    emptyTitleEl.textContent = "Ta poubelle est vide";
+                    emptyDescEl.textContent = "Aucun groupe masqué pour le moment. Clique sur l'icône poubelle d'une carte pour masquer un groupe.";
+                } else {
+                    emptyTitleEl.textContent = "Aucun groupe ne correspond à ta recherche";
+                    emptyDescEl.textContent = "Essaie un autre mot-clé, un autre style musical ou réinitialise les filtres actifs.";
+                }
                 return;
             }
 
@@ -1177,6 +1269,7 @@
                         // Données multi-utilisateurs pour ce groupe
                         const myRating = myUserObj?.ratings?.[bKey] || 0;
                         const isInMyRo = Boolean(myUserObj?.runningOrder?.[bKey]);
+                        const isHiddenByMe = Boolean(myUserObj?.hiddenBands?.[bKey]);
                         const roFans = allUsersList
                             .filter(u => Boolean(u.runningOrder?.[bKey]))
                             .map(u => u.nickname);
@@ -1211,21 +1304,45 @@
                                </div>`
                             : "";
 
-                        const headlinerRing = isInMyRo
-                            ? "border-red-500/70 bg-gradient-to-br from-red-950/30 via-zinc-900 to-zinc-900 shadow-sm shadow-red-950/30"
-                            : item.headliner
-                                ? "border-zinc-700/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800/70"
-                                : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
+                        const headlinerRing = isHiddenByMe
+                            ? "border-zinc-800 bg-zinc-950/80 opacity-85"
+                            : isInMyRo
+                                ? "border-red-500/70 bg-gradient-to-br from-red-950/30 via-zinc-900 to-zinc-900 shadow-sm shadow-red-950/30"
+                                : item.headliner
+                                    ? "border-zinc-700/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800/70"
+                                    : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
+
+                        const trashActionHtml = isHiddenByMe
+                            ? `<button 
+                                type="button"
+                                data-trash-key="${bKey}"
+                                title="Restaurer ce groupe dans le line-up"
+                                class="toggle-trash-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/40 transition cursor-pointer"
+                               >
+                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                                <span>Restaurer</span>
+                               </button>`
+                            : `<button 
+                                type="button"
+                                data-trash-key="${bKey}"
+                                title="Masquer ce groupe (envoyer à ma poubelle)"
+                                class="toggle-trash-btn p-1 rounded text-zinc-500 hover:text-red-400 hover:bg-zinc-800 border border-transparent hover:border-zinc-700 transition cursor-pointer"
+                               >
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                               </button>`;
 
                         return `
                             <article class="group rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between gap-2 transition-colors hover:border-zinc-600">
-                                <!-- Ligne 1 : Nom du groupe complet + style -->
+                                <!-- Ligne 1 : Nom du groupe complet + badge TA + Poubelle -->
                                 <div class="min-w-0">
-                                    <div class="flex items-start justify-between gap-2">
+                                    <div class="flex items-start justify-between gap-1.5">
                                         <h4 class="font-bold text-sm text-white leading-snug group-hover:text-red-400 transition">
                                             ${escapeHtml(item.band)}
                                         </h4>
-                                        ${item.headliner ? `<span class="shrink-0 mt-0.5 px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30">TA</span>` : ""}
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            ${item.headliner ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30">TA</span>` : ""}
+                                            ${trashActionHtml}
+                                        </div>
                                     </div>
                                     <p class="text-[11px] text-zinc-400 truncate mt-0.5" title="${escapeHtml(item.style)} • ♪ ${escapeHtml(item.song)}">
                                         ${escapeHtml(item.style)}
@@ -1239,6 +1356,7 @@
                                             ${starsHtml}
                                             ${avgRating ? `<span class="ml-1 text-[10px] font-bold text-amber-400/90 tabular-nums" title="Moyenne de la bande (${ratingsValues.length} vote${ratingsValues.length > 1 ? "s" : ""})">${avgRating}★</span>` : ""}
                                         </div>
+                                        ${!isHiddenByMe ? `
                                         <button 
                                             type="button"
                                             data-ro-key="${bKey}"
@@ -1246,7 +1364,7 @@
                                             class="toggle-ro-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500 shadow-sm" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}"
                                         >
                                             <span>${isInMyRo ? "✓ Mon RO" : "+ RO"}</span>
-                                        </button>
+                                        </button>` : ""}
                                     </div>
                                     ${fansBadgesHtml}
                                 </div>
@@ -1333,7 +1451,7 @@
 
             lineupContainerEl.innerHTML = htmlOutput;
 
-            // Attacher les événements étoiles & Running Order après rendu
+            // Attacher les événements étoiles, Running Order & Poubelle après rendu
             document.querySelectorAll(".rate-star-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     handleRateBand(btn.getAttribute("data-rate-key"), Number(btn.getAttribute("data-rate-val")));
@@ -1343,6 +1461,12 @@
             document.querySelectorAll(".toggle-ro-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     handleToggleRunningOrder(btn.getAttribute("data-ro-key"));
+                });
+            });
+
+            document.querySelectorAll(".toggle-trash-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    handleToggleTrash(btn.getAttribute("data-trash-key"));
                 });
             });
         }
@@ -1368,6 +1492,7 @@
         // Écouteurs d'événements
         profileBtn.addEventListener("click", openUserModal);
         closeModalBtn.addEventListener("click", closeUserModal);
+        restoreAllBtn.addEventListener("click", handleRestoreAllTrash);
         userModalEl.addEventListener("click", (e) => {
             if (e.target === userModalEl) closeUserModal();
         });
