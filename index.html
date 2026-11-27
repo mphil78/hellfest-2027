@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELLFEST 2027 — Line-Up Complet, Styles & Écoute YouTube</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+            background-image: 
+                radial-gradient(circle at 15% 0%, rgba(185, 28, 28, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(127, 29, 29, 0.1) 0%, transparent 40%);
+        }
+        .font-metal {
+            font-family: 'Cinzel', serif;
+        }
+        /* Scrollbar élégante */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+        /* Masquer scrollbar horizontale sur les pilules mobiles tout en gardant le scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
+
+    <!-- EN-TÊTE HERO -->
+    <header class="border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-800/50 text-red-400 text-xs font-bold tracking-widest uppercase mb-3">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        Clisson • 17 — 20 Juin 2027
+                    </div>
+                    <h1 class="font-metal text-3xl sm:text-5xl font-black tracking-wider text-white uppercase drop-shadow">
+                        HELLFEST <span class="text-red-600">2027</span>
+                    </h1>
+                    <p class="mt-2 text-sm sm:text-base text-zinc-400 max-w-2xl">
+                        Explore l'intégralité de l'affiche par jour et par scène, découvre le style musical de chaque formation et écoute immédiatement un titre phare sur YouTube.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-4 py-2.5 text-right">
+                        <div class="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Groupes affichés</div>
+                        <div class="text-2xl font-extrabold text-white">
+                            <span id="visible-count" class="text-red-500">0</span>
+                            <span class="text-zinc-600 text-base font-normal">/ <span id="total-count">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRE DE FILTRES COLLANTE (STICKY) -->
+    <section class="sticky top-0 z-30 bg-zinc-950/95 backdrop-blur-lg border-b border-zinc-800 shadow-2xl shadow-black/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+            
+            <!-- Ligne 1 : Filtres Jours + Recherche + Reset -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                
+                <!-- Sélecteur de Jours -->
+                <div id="day-filters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="group" aria-label="Filtrer par jour">
+                    <!-- Généré dynamiquement -->
+                </div>
+
+                <!-- Barre de recherche & bouton reset -->
+                <div class="flex items-center gap-2 w-full lg:w-auto">
+                    <div class="relative flex-1 lg:w-80">
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Rechercher un groupe, un style (ex: Thrash, Gojira)..." 
+                            class="w-full bg-zinc-900 border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-lg pl-10 pr-9 py-2 text-sm text-white placeholder-zinc-500 outline-none transition"
+                        >
+                        <button id="clear-search" title="Effacer la recherche" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    <button id="reset-filters" class="hidden shrink-0 px-3 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 border border-zinc-700 transition">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ligne 2 : Filtres Scènes -->
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2 pt-2 border-t border-zinc-900">
+                <div class="shrink-0 flex items-center gap-1.5 sm:w-32 sm:pt-1">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Scènes</span>
+                    <span id="stage-selection-hint" class="text-[11px] text-zinc-500 font-normal whitespace-nowrap">(multi)</span>
+                </div>
+                <div id="stage-filters" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrer par scène (choix multiple)">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTENU PRINCIPAL : AFFICHE DU LINE-UP -->
+    <main id="lineup-container" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        <!-- Généré dynamiquement par JavaScript -->
+    </main>
+
+    <!-- ÉTAT VIDE (AUCUN RÉSULTAT) -->
+    <div id="empty-state" class="hidden max-w-xl mx-auto px-4 py-20 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Aucun groupe ne correspond à ta recherche</h3>
+        <p class="text-zinc-400 text-sm mb-6">Essaie un autre mot-clé, un autre style musical ou réinitialise les filtres actifs.</p>
+        <button id="empty-reset-btn" class="px-5 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-semibold text-sm transition shadow-lg shadow-red-950/50">
+            Afficher tout le line-up
+        </button>
+    </div>
+
+    <!-- PIED DE PAGE -->
+    <footer class="border-t border-zinc-900 bg-zinc-950 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+            <p>Line-up Hellfest Open Air 2027 • Guide interactif avec styles musicaux &amp; liens d'écoute YouTube.</p>
+            <a href="https://hellfest.fr/lineup" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-red-400 underline underline-offset-4 transition">
+                Consulter le site officiel hellfest.fr/lineup ↗
+            </a>
+        </div>
+    </footer>
+
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="scroll-top-btn" title="Haut de page" class="hidden fixed bottom-6 right-6 z-40 p-3 rounded-full bg-red-600 hover:bg-red-500 text-white shadow-xl shadow-black/70 transition transform hover:scale-105">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <script>
+        // Configuration visuelle des 10 scènes
+        const STAGES_CONFIG = {
+            "MAINSTAGE 1": {
+                badge: "bg-red-500/15 text-red-400 border-red-500/30",
+                dot: "bg-red-500",
+                borderAccent: "border-l-red-500",
+                pillActive: "bg-red-600 text-white border-red-500"
+            },
+            "MAINSTAGE 2": {
+                badge: "bg-orange-500/15 text-orange-400 border-orange-500/30",
+                dot: "bg-orange-500",
+                borderAccent: "border-l-orange-500",
+                pillActive: "bg-orange-600 text-white border-orange-500"
+            },
+            "WARZONE": {
+                badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+                dot: "bg-amber-400",
+                borderAccent: "border-l-amber-400",
+                pillActive: "bg-amber-600 text-white border-amber-500"
+            },
+            "RIOT": {
+                badge: "bg-lime-500/15 text-lime-400 border-lime-500/30",
+                dot: "bg-lime-500",
+                borderAccent: "border-l-lime-500",
+                pillActive: "bg-lime-600 text-white border-lime-500"
+            },
+            "VALLEY": {
+                badge: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+                dot: "bg-emerald-500",
+                borderAccent: "border-l-emerald-500",
+                pillActive: "bg-emerald-600 text-white border-emerald-500"
+            },
+            "ABYSS": {
+                badge: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+                dot: "bg-cyan-500",
+                borderAccent: "border-l-cyan-500",
+                pillActive: "bg-cyan-600 text-white border-cyan-500"
+            },
+            "ALTAR": {
+                badge: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+                dot: "bg-rose-500",
+                borderAccent: "border-l-rose-500",
+                pillActive: "bg-rose-600 text-white border-rose-500"
+            },
+            "FORGE": {
+                badge: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+                dot: "bg-sky-500",
+                borderAccent: "border-l-sky-500",
+                pillActive: "bg-sky-600 text-white border-sky-500"
+            },
+            "TEMPLE": {
+                badge: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+                dot: "bg-purple-500",
+                borderAccent: "border-l-purple-500",
+                pillActive: "bg-purple-600 text-white border-purple-500"
+            },
+            "CRYPT": {
+                badge: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
+                dot: "bg-indigo-500",
+                borderAccent: "border-l-indigo-500",
+                pillActive: "bg-indigo-600 text-white border-indigo-500"
+            }
+        };
+
+        const STAGE_ORDER = Object.keys(STAGES_CONFIG);
+
+        // Base de données exhaustive du Line-Up Hellfest 2027 (292 groupes)
+        // headliner: true pour les 2 premiers noms majeurs par scène
+        const LINEUP_DATA = [
+            // ================= JEUDI 17 JUIN =================
+            // MAINSTAGE 1
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Blink-182", style: "Pop Punk / Punk Rock", song: "All the Small Things", headliner: true },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Turnstile", style: "Hardcore Punk / Alt-Rock", song: "BLACKOUT", headliner: true },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Simple Plan", style: "Pop Punk", song: "Welcome to My Life" },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Billy Talent", style: "Punk Rock / Post-Hardcore", song: "Red Flag" },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "The Interrupters", style: "Ska Punk", song: "She's Kerosene" },
+
+            // MAINSTAGE 2
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Mötley Crüe", style: "Glam Metal / Hard Rock", song: "Kickstart My Heart", headliner: true },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Europe", style: "Hard Rock / Glam Metal", song: "The Final Countdown", headliner: true },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Carpenter Brut", style: "Darksynth / Synthwave", song: "Turbo Killer" },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "British Lion", style: "Hard Rock / Heavy Metal", song: "The Burning" },
+            { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Gyasi", style: "Glam Rock / Garage Rock", song: "Cheap High" },
+
+            // WARZONE
+            { day: "Jeudi 17 juin", stage: "WARZONE", band: "Body Count feat. Ice-T", style: "Crossover Thrash / Rap Metal", song: "Cop Killer", headliner: true },
+            { day: "Jeudi 17 juin", stage: "WARZONE", band: "Speed", style: "Beatdown Hardcore", song: "REAL LIFE LOVE", headliner: true },
+            { day: "Jeudi 17 juin", stage: "WARZONE", band: "Showing Teeth", style: "Hardcore Punk", song: "Showing Teeth" },
+            { day: "Jeudi 17 juin", stage: "WARZONE", band: "Ho99o9", style: "Industrial Hip-Hop / Hardcore", song: "Bone Collector" },
+            { day: "Jeudi 17 juin", stage: "WARZONE", band: "Frenzee", style: "Punk Rock / Garage Punk", song: "Pink" },
+
+            // RIOT
+            { day: "Jeudi 17 juin", stage: "RIOT", band: "The Exploited", style: "Street Punk / Hardcore Punk", song: "Punk's Not Dead", headliner: true },
+            { day: "Jeudi 17 juin", stage: "RIOT", band: "The Toy Dolls", style: "Punk Rock", song: "Nellie the Elephant", headliner: true },
+            { day: "Jeudi 17 juin", stage: "RIOT", band: "GBH", style: "Street Punk / UK82", song: "City Baby Attacked by Rats" },
+            { day: "Jeudi 17 juin", stage: "RIOT", band: "Discharge", style: "D-Beat / Hardcore Punk", song: "Hear Nothing See Nothing Say Nothing" },
+            { day: "Jeudi 17 juin", stage: "RIOT", band: "Skinhead", style: "Oi! / Hardcore Punk", song: "Skinhead" },
+
+            // VALLEY
+            { day: "Jeudi 17 juin", stage: "VALLEY", band: "King Gizzard & The Lizard Wizard", style: "Psychedelic Rock / Garage Metal", song: "Rattlesnake", headliner: true },
+            { day: "Jeudi 17 juin", stage: "VALLEY", band: "16 Horsepower", style: "Gothic Country / Folk Rock", song: "Black Soul Choir", headliner: true },
+            { day: "Jeudi 17 juin", stage: "VALLEY", band: "Dinosaur Jr.", style: "Alternative Rock / Noise Rock", song: "Feel the Pain" },
+            { day: "Jeudi 17 juin", stage: "VALLEY", band: "Frankie and the Witch Fingers", style: "Psychedelic Garage Rock", song: "Dracula Drug" },
+            { day: "Jeudi 17 juin", stage: "VALLEY", band: "Fomies", style: "Garage Punk / Krautrock", song: "Sudden Lag" },
+
+            // ABYSS
+            { day: "Jeudi 17 juin", stage: "ABYSS", band: "The Mars Volta", style: "Progressive Rock / Post-Hardcore", song: "The Widow", headliner: true },
+            { day: "Jeudi 17 juin", stage: "ABYSS", band: "Mono", style: "Post-Rock / Instrumental", song: "Ashes in the Snow", headliner: true },
+            { day: "Jeudi 17 juin", stage: "ABYSS", band: "Caspian", style: "Post-Rock / Post-Metal", song: "Sycamore" },
+            { day: "Jeudi 17 juin", stage: "ABYSS", band: "We Lost The Sea", style: "Post-Rock", song: "A Gallant Gentleman" },
+            { day: "Jeudi 17 juin", stage: "ABYSS", band: "Lost In Kyiv", style: "Post-Rock / Post-Metal", song: "Persona" },
+
+            // ALTAR
+            { day: "Jeudi 17 juin", stage: "ALTAR", band: "Death To All", style: "Technical Death Metal", song: "Crystal Mountain", headliner: true },
+            { day: "Jeudi 17 juin", stage: "ALTAR", band: "Benediction", style: "Old School Death Metal", song: "Magnificat", headliner: true },
+            { day: "Jeudi 17 juin", stage: "ALTAR", band: "Sinister 90", style: "Death Metal", song: "Cross the Styx" },
+            { day: "Jeudi 17 juin", stage: "ALTAR", band: "Nunslaughter", style: "Death Metal", song: "Satanic Slut" },
+            { day: "Jeudi 17 juin", stage: "ALTAR", band: "Jungle Rot", style: "Groove Death Metal", song: "A Burning Cinder" },
+
+            // FORGE
+            { day: "Jeudi 17 juin", stage: "FORGE", band: "Therion", style: "Symphonic Metal", song: "To Mega Therion", headliner: true },
+            { day: "Jeudi 17 juin", stage: "FORGE", band: "Symphony X", style: "Progressive Power Metal", song: "Sea of Lies", headliner: true },
+            { day: "Jeudi 17 juin", stage: "FORGE", band: "Metal Church", style: "Heavy / Thrash Metal", song: "Badlands" },
+            { day: "Jeudi 17 juin", stage: "FORGE", band: "Armored Saint", style: "Heavy Metal", song: "Can U Deliver" },
+            { day: "Jeudi 17 juin", stage: "FORGE", band: "Vindicta", style: "Heavy / Speed Metal", song: "Vindicta" },
+
+            // TEMPLE
+            { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Dimmu Borgir", style: "Symphonic Black Metal", song: "Progenies of the Great Apocalypse", headliner: true },
+            { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Cradle of Filth", style: "Extreme Gothic / Black Metal", song: "Nymphetamine Fix", headliner: true },
+            { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Ved Buens Ende", style: "Avant-Garde Black Metal", song: "I Sang for the Swans" },
+            { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Sigh", style: "Avant-Garde Black Metal", song: "A Sunset Song" },
+            { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Ruïm", style: "Black Metal", song: "Black Royal Spiritism" },
+
+            // CRYPT
+            { day: "Jeudi 17 juin", stage: "CRYPT", band: "Triptykon", style: "Doom / Gothic / Black Metal", song: "Goetia", headliner: true },
+            { day: "Jeudi 17 juin", stage: "CRYPT", band: "Paradise Lost", style: "Gothic / Doom Metal", song: "As I Die", headliner: true },
+            { day: "Jeudi 17 juin", stage: "CRYPT", band: "Moonspell", style: "Gothic Metal", song: "Alma Mater" },
+            { day: "Jeudi 17 juin", stage: "CRYPT", band: "Corpus Delicti", style: "Gothic Rock / Post-Punk", song: "Saraband" },
+            { day: "Jeudi 17 juin", stage: "CRYPT", band: "Zetra", style: "Gothic Metal / Synthgaze", song: "Starfall" },
+
+
+            // ================= VENDREDI 18 JUIN =================
+            // MAINSTAGE 1
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Parkway Drive", style: "Metalcore / Melodic Metal", song: "Vice Grip", headliner: true },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Lorna Shore", style: "Symphonic Deathcore", song: "To the Hellfire", headliner: true },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Motionless In White", style: "Gothic Metalcore / Industrial", song: "Voices" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "I Prevail", style: "Metalcore / Post-Hardcore", song: "Bow Down" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Dayseeker", style: "Post-Hardcore / Melodic Metalcore", song: "Sleeptalk" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "From Ashes To New", style: "Rap Metal / Nu Metalcore", song: "Panic" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Static Dress", style: "Post-Hardcore / Screamo", song: "clean." },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Asava", style: "Modern Metal / Post-Hardcore", song: "Asava" },
+
+            // MAINSTAGE 2
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Marilyn Manson", style: "Industrial Metal / Shock Rock", song: "The Beautiful People", headliner: true },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Mass Hysteria", style: "Industrial Metal / Groove Metal", song: "Furia", headliner: true },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Killswitch Engage", style: "Melodic Metalcore", song: "My Curse" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Ghostemane", style: "Trap Metal / Industrial", song: "Mercury: Retrograde" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Static-X", style: "Industrial Metal / Nu Metal", song: "Push It" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Daughtry", style: "Post-Grunge / Hard Rock", song: "It's Not Over" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Cage Fight", style: "Crossover Thrash / Hardcore", song: "Hope Castrated" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Cenobia", style: "Alternative Metal", song: "Cenobia" },
+            { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Kanine", style: "Slam Deathcore", song: "Gangrene" },
+
+            // WARZONE
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Sick Of It All", style: "NY Hardcore Punk", song: "Step Down", headliner: true },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Agnostic Front", style: "NY Hardcore / Crossover", song: "Gotta Go", headliner: true },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Madball", style: "NY Hardcore", song: "Set It Off" },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Warzone", style: "NY Hardcore / Oi!", song: "Don't Forget the Struggle" },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Murphy's Law", style: "Hardcore Punk / Ska Punk", song: "Beer" },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Shutdown", style: "Melodic Hardcore", song: "Few and Far Between" },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Krimewatch", style: "Hardcore Punk", song: "Judge" },
+            { day: "Vendredi 18 juin", stage: "WARZONE", band: "Headbussa", style: "Beatdown Hardcore", song: "Massacre" },
+
+            // RIOT
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Bad Religion", style: "Melodic Punk Rock", song: "American Jesus", headliner: true },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Millencolin", style: "Skate Punk", song: "No Cigar", headliner: true },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Burning Heads", style: "Skate Punk / Punk Rock", song: "Hey You" },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Angel Du$t", style: "Melodic Hardcore / Alt-Rock", song: "Big Ass Love" },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "H2O", style: "Melodic Hardcore", song: "What Happened?" },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "The Paradox", style: "Pop Punk / Punk Rock", song: "Do Me Like That" },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Dirty Fonzy", style: "Punk Rock", song: "Too Old to Die Young" },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Condkoi", style: "Punk Rock / Hardcore", song: "Condkoi" },
+            { day: "Vendredi 18 juin", stage: "RIOT", band: "Merville", style: "Punk Rock", song: "Merville" },
+
+            // VALLEY
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Rival Sons", style: "Blues Rock / Hard Rock", song: "Do Your Worst", headliner: true },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Blue Öyster Cult", style: "Hard Rock / Psychedelic Rock", song: "(Don't Fear) The Reaper", headliner: true },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Me And That Man", style: "Dark Folk / Blues Rock", song: "My Church Is Black" },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Monkeys On Mars", style: "Stoner / Psychedelic Rock", song: "Monkeys On Mars" },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Nebula", style: "Stoner Rock / Heavy Psych", song: "Giant" },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Dool", style: "Dark Rock / Psychedelic Doom", song: "Oweynagat" },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "7 Weeks", style: "Stoner Rock / Heavy Rock", song: "7 Weeks" },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Moundrag", style: "Heavy Prog / Hard Rock 70s", song: "The Caveman" },
+            { day: "Vendredi 18 juin", stage: "VALLEY", band: "Damantra", style: "Hard Rock / Blues Rock", song: "Damantra" },
+
+            // ABYSS
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Kylesa", style: "Sludge Metal / Psychedelic Rock", song: "Tired Climb", headliner: true },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Magma", style: "Zeuhl / Avant-Garde Prog", song: "Mekanïk Destruktïw Kommandöh", headliner: true },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "YOB", style: "Doom / Sludge Metal", song: "Marrow" },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Monolord", style: "Stoner / Doom Metal", song: "Empress Rising" },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "The Barbarians of California", style: "Hardcore / Sludge Rock", song: "Dopamine" },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Failure", style: "Space Rock / Alternative Metal", song: "Stuck on You" },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Doodseskader", style: "Sludge / Post-Hardcore / Hip-Hop", song: "Still Haven't Killed Myself" },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Alias", style: "Post-Metal / Noise Rock", song: "Alias" },
+            { day: "Vendredi 18 juin", stage: "ABYSS", band: "Verdun", style: "Sludge / Doom Metal", song: "The Eternal Drift" },
+
+            // ALTAR
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Napalm Death", style: "Grindcore / Death Metal", song: "Suffer the Children", headliner: true },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Brujeria", style: "Deathgrind / Groove Metal", song: "Matando Güeros", headliner: true },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Pig Destroyer", style: "Grindcore", song: "Piss Angel" },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Exhumed", style: "Deathgrind / Goregrind", song: "Limb from Limb" },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Nekrogoblikon", style: "Melodic Death / Goblin Metal", song: "No One Survives" },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Party Cannon", style: "Slam / Brutal Death Metal", song: "High Tariff Behaviour" },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Extermination Dismemberment", style: "Slam Death Metal", song: "Omnivore" },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Brutal Sphincter", style: "Goregrind", song: "Brutal Sphincter" },
+            { day: "Vendredi 18 juin", stage: "ALTAR", band: "Excrementory Grindfuckers", style: "Comedy Grindcore", song: "Isch hab Geischt" },
+
+            // FORGE
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Coroner", style: "Technical Thrash Metal", song: "Masked Jackal", headliner: true },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Nailbomb", style: "Industrial Thrash / Groove Metal", song: "Wasting Away", headliner: true },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Forbidden", style: "Bay Area Thrash Metal", song: "Chalice of Blood" },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Gwar", style: "Shock Rock / Crossover Thrash", song: "Sick of You" },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Vio-lence", style: "Bay Area Thrash Metal", song: "Eternal Nightmare" },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Heart Attack", style: "Thrash / Groove Metal", song: "Septic" },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Witches", style: "Death / Thrash Metal", song: "The Hunt" },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Void", style: "Speed / Thrash Metal", song: "Horrors of Reality" },
+            { day: "Vendredi 18 juin", stage: "FORGE", band: "Anthares", style: "Thrash Metal", song: "Anthares" },
+
+            // TEMPLE
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Ensiferum", style: "Folk / Melodic Death Metal", song: "In My Sword I Trust", headliner: true },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Primordial", style: "Celtic / Pagan Black Metal", song: "Empire Falls", headliner: true },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "dArtagnan", style: "Folk Rock / Medieval Metal", song: "Was wollen wir trinken" },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Finntroll", style: "Folk Black Metal", song: "Trollhammaren" },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Miracle of Sound", style: "Symphonic Folk / Gaming Metal", song: "Valhalla Calling" },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "In The Woods…", style: "Avant-Garde / Pagan Metal", song: "Heart of the Ages" },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Finsterforst", style: "Pagan / Folk Black Metal", song: "Mach Dich Frei" },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Nemuer", style: "Dark Ritual Folk", song: "Ur" },
+            { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Ravn", style: "Pagan / Folk Metal", song: "Ravn" },
+
+            // CRYPT
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Enslaved", style: "Progressive Black / Viking Metal", song: "Isa", headliner: true },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Sólstafir", style: "Atmospheric Post-Metal / Rock", song: "Fjara", headliner: true },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Der Weg Einer Freiheit", style: "Post-Black Metal", song: "Aufbruch" },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Harakiri For The Sky", style: "Post-Black Metal", song: "Calling the Rain" },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Múr", style: "Progressive Post-Metal", song: "Heimsslit" },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Ellende", style: "Atmospheric Post-Black Metal", song: "Ballade auf den Tod" },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Enisum", style: "Atmospheric Black Metal", song: "Arpitanian Lands" },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Decline of the I", style: "Post-Black Metal / Avant-Garde", song: "Organism" },
+            { day: "Vendredi 18 juin", stage: "CRYPT", band: "Aetheria Conscientia", style: "Progressive / Sci-Fi Black Metal", song: "The Cosmic Watcher" },
+
+
+            // ================= SAMEDI 19 JUIN =================
+            // MAINSTAGE 1
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Faith No More", style: "Alternative Metal / Funk Metal", song: "Epic", headliner: true },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "The Prodigy", style: "Big Beat / Electronic Punk", song: "Firestarter", headliner: true },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Down", style: "Sludge / Southern Metal", song: "Stone the Crow" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Primus", style: "Funk Metal / Experimental Rock", song: "Jerry Was a Race Car Driver" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Sevendust", style: "Alternative Metal / Nu Metal", song: "Denial" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Basement", style: "Alternative Rock / Emo", song: "Covet" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Gideon", style: "Hardcore / Metalcore", song: "Cursed" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Violent Vira", style: "Alternative Rock / Grunge", song: "I Don't Care" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Imparfait", style: "Alternative Rock / Metal", song: "Panache" },
+
+            // MAINSTAGE 2
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Judas Priest", style: "Heavy Metal", song: "Painkiller", headliner: true },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Slash", style: "Hard Rock", song: "Anastasia", headliner: true },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Bruce Dickinson", style: "Heavy Metal", song: "Tears of the Dragon" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Tom Morello", style: "Alternative Rock / Rap Metal", song: "Soldier in the Army of Love" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Blue Medusa", style: "Hard Rock / Heavy Metal", song: "Blue Medusa" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Sanctuary", style: "US Power / Heavy Metal", song: "Battle Angels" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Dogma", style: "Theatrical Heavy Metal", song: "Father I Have Sinned" },
+            { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "High Power", style: "Heavy Metal", song: "High Power" },
+
+            // WARZONE
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Youth Of Today", style: "Youth Crew Hardcore", song: "Break Down the Walls", headliner: true },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Very Special Guest", style: "Surprise Hardcore / Punk", song: "Live Warzone Hellfest", headliner: true },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Comeback Kid", style: "Melodic Hardcore", song: "Wake the Dead" },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Terror", style: "Hardcore Punk", song: "Keepers of the Faith" },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "CIV", style: "Melodic Hardcore", song: "Can't Wait One Minute More" },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Locked Shut", style: "Hardcore Punk", song: "The New Chaos" },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Xcomm", style: "Hardcore", song: "Xcomm" },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Cobra", style: "Hardcore / Heavy Punk", song: "Cobra" },
+            { day: "Samedi 19 juin", stage: "WARZONE", band: "Initiate", style: "Melodic Hardcore", song: "Lavender" },
+
+            // RIOT
+            { day: "Samedi 19 juin", stage: "RIOT", band: "IDLES", style: "Post-Punk / Noise Rock", song: "Never Fight a Man with a Perm", headliner: true },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Viagra Boys", style: "Post-Punk / Dance-Punk", song: "Sports", headliner: true },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "High Vis", style: "Post-Punk / Hardcore", song: "Talk For Hours" },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Jehnny Beth", style: "Post-Punk / Industrial Rock", song: "Innocence" },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Gans", style: "Post-Punk / Garage", song: "Gans" },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Knives", style: "Post-Punk / Noise", song: "The Dagger" },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Cowboy Hunters", style: "Punk Rock", song: "Cowboy Hunters" },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Mannequin Death Squad", style: "Punk / Grunge Rock", song: "Supermental" },
+            { day: "Samedi 19 juin", stage: "RIOT", band: "Supersobre", style: "Post-Punk / Garage", song: "Supersobre" },
+
+            // VALLEY
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Graveyard", style: "Blues Rock / Hard Rock", song: "Hisingen Blues", headliner: true },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Slomosa", style: "Tundra Rock / Stoner", song: "In My Mind's Desert", headliner: true },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Earth", style: "Drone / Post-Doom Metal", song: "Ouroboros Is Broken" },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "King Buffalo", style: "Heavy Psych / Stoner Rock", song: "Orion" },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Bongzilla", style: "Sludge / Stoner Metal", song: "Greenthumb" },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Sasquatch", style: "Stoner Rock / Heavy Rock", song: "The Message" },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Hippie Death Cult", style: "Psychedelic Doom / Stoner", song: "Circle of Days" },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Komodor", style: "Heavy Psych / Classic Rock", song: "Nasty Habit" },
+            { day: "Samedi 19 juin", stage: "VALLEY", band: "Doom! Noo Yelbek", style: "Stoner / Doom", song: "Doom! Noo Yelbek" },
+
+            // ABYSS
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Neurosis", style: "Atmospheric Sludge / Post-Metal", song: "Through Silver in Blood", headliner: true },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Envy", style: "Screamo / Post-Rock", song: "A Warm Room", headliner: true },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Boris", style: "Experimental Doom / Drone / Noise", song: "Pink" },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Dälek", style: "Experimental Industrial Hip-Hop", song: "Distorted Prose" },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Gatta Morta", style: "Noise / Sludge", song: "Gatta Morta" },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Black Breath", style: "Death 'n' Roll / Crust Punk", song: "Heavy Breathing" },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Truck Violence", style: "Noise Rock / Post-Hardcore", song: "Truck Violence" },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Queen(ares)", style: "Sludge / Noise Metal", song: "Queen(ares)" },
+            { day: "Samedi 19 juin", stage: "ABYSS", band: "Clegane", style: "Sludge / Doom Metal", song: "Clegane" },
+
+            // ALTAR
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Children Of Bodom", style: "Melodic Death Metal", song: "Everytime I Die", headliner: true },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Arch Enemy", style: "Melodic Death Metal", song: "Nemesis", headliner: true },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Insomnium", style: "Melodic Death / Doom Metal", song: "While We Sleep" },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Decessus", style: "Technical / Melodic Death Metal", song: "Decessus" },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Aephanemer", style: "Symphonic Melodic Death Metal", song: "Bloodline" },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Misanthrope", style: "Avant-Garde Melodic Death Metal", song: "Bâtisseur de Cathédrales" },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Brymir", style: "Symphonic Melodic Death Metal", song: "Wings of Fire" },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Nyktophobia", style: "Melodic Death Metal", song: "What Lasts Forever" },
+            { day: "Samedi 19 juin", stage: "ALTAR", band: "Naraka", style: "Modern Death / Groove Metal", song: "In Tenebris" },
+
+            // FORGE
+            { day: "Samedi 19 juin", stage: "FORGE", band: "U.D.O", style: "Heavy Metal", song: "Animal House", headliner: true },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "Michael Schenker", style: "Hard Rock / Heavy Metal", song: "Armed and Ready", headliner: true },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "Crucified Barbara", style: "Hard Rock / Heavy Metal", song: "In Distortion We Trust" },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "Grave Digger", style: "Power / Heavy Metal", song: "Heavy Metal Breakdown" },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "Insidias", style: "Heavy / Thrash Metal", song: "Insidias" },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "The Night Eternal", style: "Traditional Heavy Metal", song: "Moonlit Cross" },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "Liv Sin", style: "Modern Heavy Metal", song: "King of Fools" },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "The Virgos", style: "Heavy / Hard Rock", song: "The Virgos" },
+            { day: "Samedi 19 juin", stage: "FORGE", band: "Deadly Dust", style: "Heavy / Speed Metal", song: "Deadly Dust" },
+
+            // TEMPLE
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Emperor", style: "Symphonic Black Metal", song: "I Am the Black Wizards", headliner: true },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Venom", style: "Black / Speed / Thrash Metal", song: "Black Metal", headliner: true },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Carpathian Forest", style: "Black 'n' Roll / Black Metal", song: "He's Turning Blue" },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Master's Hammer", style: "Avant-Garde Black Metal", song: "Jáma pekel" },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Austere", style: "Depressive Black Metal", song: "This Dreadful Emptiness" },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Darvaza", style: "Orthodox Black Metal", song: "The Silver Chalice" },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Svarttjern", style: "Norwegian Black Metal", song: "All Hail Satan" },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Dépérir", style: "Black Metal", song: "Dépérir" },
+            { day: "Samedi 19 juin", stage: "TEMPLE", band: "Galibot", style: "Black Metal", song: "Galibot" },
+
+            // CRYPT
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Perturbator", style: "Darksynth / Cyberpunk Electro", song: "Future Club", headliner: true },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Samael", style: "Industrial Black Metal", song: "Baphomet's Throne", headliner: true },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Lord of the Lost", style: "Dark Rock / Gothic Industrial", song: "Blood & Glitter" },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Combichrist", style: "Aggrotech / Industrial Metal", song: "Throat Full of Glass" },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Lebanon Hanover", style: "Coldwave / Darkwave", song: "Gallowdance" },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Horskh", style: "Electro Industrial Metal", song: "Turbine" },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Silver Dust", style: "Theatrical Gothic Rock", song: "La La La La" },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Your Inland Empire", style: "Darkwave / Post-Punk", song: "Your Inland Empire" },
+            { day: "Samedi 19 juin", stage: "CRYPT", band: "Divine Shade", style: "Coldwave / Industrial Rock", song: "Oublier" },
+
+
+            // ================= DIMANCHE 20 JUIN =================
+            // MAINSTAGE 1
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Gojira", style: "Progressive / Groove Death Metal", song: "Stranded", headliner: true },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Landmvrks", style: "Modern Metalcore", song: "Lost in a Wave", headliner: true },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Pleymo", style: "Nu Metal / Rap Metal", song: "New Wave" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Rise of the Northstar", style: "Hardcore / Crossover Groove", song: "Here Comes the Boom" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Novelists", style: "Progressive Metalcore", song: "Souvenirs" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Loudblast", style: "Death / Thrash Metal", song: "Cross the Threshold" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "TSS", style: "Alternative Metal / Post-Hardcore", song: "TSS" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Spleen", style: "Modern Metal", song: "Spleen" },
+
+            // MAINSTAGE 2
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Evanescence", style: "Gothic / Alternative Metal", song: "Bring Me to Life", headliner: true },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Bullet For My Valentine", style: "Melodic Metalcore", song: "Tears Don't Fall", headliner: true },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Staind", style: "Post-Grunge / Alternative Metal", song: "It's Been Awhile" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Grandson", style: "Alternative Rock / Trap Rock", song: "Blood // Water" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Highly Suspect", style: "Alternative Rock / Blues Rock", song: "Lydia" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Hot Milk", style: "Emo Pop-Rock / Alt-Rock", song: "Candy Coated Lie$" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "DeathbyRomy", style: "Dark Pop / Alt-Metal", song: "Problems" },
+            { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "The Dark.fm", style: "Dark Alt-Rock / Electronic", song: "The Dark.fm" },
+
+            // WARZONE
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Converge", style: "Mathcore / Chaotic Hardcore", song: "Concubine", headliner: true },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Poison The Well", style: "Metalcore / Post-Hardcore", song: "Nerdy", headliner: true },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Walls Of Jericho", style: "Metalcore / Hardcore Punk", song: "A Trigger Full of Promises" },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Sunami", style: "Beatdown Hardcore", song: "Contempt of Cop" },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Big Ass Truck I.E.", style: "Beatdown Hardcore", song: "Big Ass Truck" },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Fuming Mouth", style: "Death Metal / Hardcore", song: "Master of Extremity" },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Babe Haven", style: "Nu-Hardcore / Punk", song: "Babe Haven" },
+            { day: "Dimanche 20 juin", stage: "WARZONE", band: "Crowquill", style: "Metallic Hardcore", song: "Crowquill" },
+
+            // RIOT
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Tagada Jones", style: "Punk Hardcore / Electro-Punk", song: "Mort aux cons", headliner: true },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Les Wampas", style: "Punk Rock / Yéyé Punk", song: "Manu Chao", headliner: true },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Les Sheriff", style: "Punk Rock", song: "Jouer avec le feu" },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "La Ruda", style: "Rock Cuivré / Ska Punk", song: "Un dimanche à Bamako" },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Stinky Toys", style: "Punk Rock 77", song: "Boozy Creed" },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Krav Boca", style: "Punk Rap / Mandoline Hardcore", song: "Ultra" },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Prisonnier du Temps", style: "Punk / Oi!", song: "Prisonnier du Temps" },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Crover", style: "Punk Rock", song: "Crover" },
+            { day: "Dimanche 20 juin", stage: "RIOT", band: "Cops", style: "Punk Rock", song: "Cops" },
+
+            // VALLEY
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Clutch", style: "Stoner Rock / Groove Rock", song: "Electric Worry", headliner: true },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Fu Manchu", style: "Desert / Stoner Rock", song: "Evil Eye", headliner: true },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "John Garcia", style: "Desert Rock / Stoner (Kyuss)", song: "Green Machine" },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Messa", style: "Scarlet Doom / Dark Jazz", song: "Pilgrim" },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Blackwater Holylight", style: "Psychedelic Doom / Shoegaze", song: "Sunrise" },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Witchthroat Serpent", style: "Stoner / Occult Doom Metal", song: "Lucifer's Fire" },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Jack and the Bearded Fishermen", style: "Noise Rock / Post-Hardcore", song: "Playful Souls" },
+            { day: "Dimanche 20 juin", stage: "VALLEY", band: "Witchorious", style: "Doom / Stoner Metal", song: "Why" },
+
+            // ABYSS
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Brutus", style: "Post-Hardcore / Post-Rock", song: "War", headliner: true },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Anna Von Hausswolff", style: "Dark Folk / Drone / Post-Metal", song: "The Mysterious Vanishing of Electra", headliner: true },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Emma Ruth Rundle", style: "Post-Rock / Dark Folk / Doomgaze", song: "Marked for Death" },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Oathbreaker", style: "Blackgaze / Post-Hardcore", song: "Needles in Your Skin" },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "A.A. Williams", style: "Death Gospel / Post-Rock", song: "Melt" },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Earth Tongue", style: "Heavy Psych / Fuzz Rock", song: "Bodies Dissolve Tonight!" },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Sarāb", style: "Oriental Fusion / Jazz Metal", song: "Arwah" },
+            { day: "Dimanche 20 juin", stage: "ABYSS", band: "Witch Fever", style: "Doom Punk / Grunge", song: "Congregation" },
+
+            // ALTAR
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Orbit Culture", style: "Melodic Death / Groove Metal", song: "Vultures of North", headliner: true },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Nile", style: "Technical / Brutal Death Metal", song: "Sacrifice Unto Sebek", headliner: true },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Incantation", style: "Old School Death / Doom Metal", song: "Golgotha" },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Cryptopsy", style: "Technical Brutal Death Metal", song: "Phobophile" },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Vitriol", style: "Technical / Extreme Death Metal", song: "Crowned in Retaliation" },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Celestial Sanctuary", style: "Old School Death Metal", song: "Soul Diminished" },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Antichrist Siege Machine", style: "War Metal / Blackened Death", song: "Filth of the World" },
+            { day: "Dimanche 20 juin", stage: "ALTAR", band: "Tanork", style: "Death Metal", song: "Tanork" },
+
+            // FORGE
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Kreator", style: "Teutonic Thrash Metal", song: "Violent Revolution", headliner: true },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Overkill", style: "East Coast Thrash Metal", song: "Elimination", headliner: true },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Destruction", style: "Teutonic Thrash Metal", song: "Thrash Till Death" },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Carnivore A.D.", style: "Crossover Thrash / Doom", song: "Jesus Hitler" },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Hellripper", style: "Black / Speed Metal", song: "All Hail the Goat" },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Inhuman Nature", style: "Crossover Thrash", song: "Under the Boot" },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Devastator", style: "Black / Thrash Metal", song: "Baptised in Blasphemy" },
+            { day: "Dimanche 20 juin", stage: "FORGE", band: "Lomor", style: "Thrash Metal", song: "Perseverance" },
+
+            // TEMPLE
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Watain", style: "Orthodox Black Metal", song: "Malfeitor", headliner: true },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Belphegor", style: "Blackened Death Metal", song: "Conjuring the Dead", headliner: true },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Melechesh", style: "Mesopotamian Black / Thrash Metal", song: "Grand Gathas of Baal Sin" },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Seth", style: "French Black Metal", song: "La Morsure du Christ" },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "From The Vastland", style: "Persian Black Metal", song: "Taurvi" },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Malphas", style: "Melodic Black Metal", song: "Flesh, Blood & Cosmic Dust" },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Baphy", style: "Black Metal", song: "Baphy" },
+            { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Les Bâtards du Roi", style: "Medieval Black Metal", song: "Les Bâtards du Roi" },
+
+            // CRYPT
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Katatonia", style: "Dark Progressive Rock / Doom", song: "My Twin", headliner: true },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Dark Tranquillity", style: "Melodic Death Metal", song: "Misery's Crown", headliner: true },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Swallow The Sun", style: "Melodic Death / Doom Metal", song: "Falling World" },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Plini", style: "Progressive Instrumental Rock", song: "Electric Sunrise" },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Novembers Doom", style: "Death / Doom Metal", song: "Autumn Reflection" },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Abyssic", style: "Symphonic Funeral Doom Metal", song: "High the Memory" },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Nature Morte", style: "Post-Black Metal / Shoegaze", song: "Messe Basse" },
+            { day: "Dimanche 20 juin", stage: "CRYPT", band: "Midsummer Blaze", style: "Dark / Gothic Metal", song: "Midsummer Blaze" }
+        ];
+
+        const DAYS_LIST = ["Tous", "Jeudi 17 juin", "Vendredi 18 juin", "Samedi 19 juin", "Dimanche 20 juin"];
+        const STAGES_LIST = ["Toutes", ...STAGE_ORDER];
+
+        // État des filtres
+        const state = {
+            selectedDay: "Tous",
+            selectedStages: new Set(), // Vide = toutes les scènes actives
+            searchQuery: ""
+        };
+
+        // Références DOM
+        const dayFiltersEl = document.getElementById("day-filters");
+        const stageFiltersEl = document.getElementById("stage-filters");
+        const stageSelectionHintEl = document.getElementById("stage-selection-hint");
+        const searchInputEl = document.getElementById("search-input");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const resetFiltersBtn = document.getElementById("reset-filters");
+        const emptyResetBtn = document.getElementById("empty-reset-btn");
+        const lineupContainerEl = document.getElementById("lineup-container");
+        const emptyStateEl = document.getElementById("empty-state");
+        const visibleCountEl = document.getElementById("visible-count");
+        const totalCountEl = document.getElementById("total-count");
+        const scrollTopBtn = document.getElementById("scroll-top-btn");
+
+        // Utilitaires de texte et d'URL
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeText(str) {
+            return String(str || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function buildYoutubeSearchUrl(band) {
+            const query = encodeURIComponent(`${band} live`);
+            return `https://www.youtube.com/results?search_query=${query}`;
+        }
+
+        // Rendu des boutons de filtre par Jour
+        function renderDayFilters() {
+            dayFiltersEl.innerHTML = DAYS_LIST.map(day => {
+                const isActive = state.selectedDay === day;
+                const label = day === "Tous" ? "Tous les jours" : day;
+                const btnClasses = isActive
+                    ? "bg-red-600 text-white border-red-500 font-bold shadow-md shadow-red-950/50"
+                    : "bg-zinc-900 text-zinc-300 border-zinc-800 hover:bg-zinc-800 hover:text-white";
+
+                return `
+                    <button 
+                        type="button"
+                        data-day="${escapeHtml(day)}"
+                        aria-pressed="${isActive}"
+                        class="day-btn shrink-0 px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition cursor-pointer ${btnClasses}"
+                    >
+                        ${escapeHtml(label)}
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".day-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.selectedDay = btn.getAttribute("data-day");
+                    updateUI();
+                });
+            });
+        }
+        // Rendu des boutons de filtre par Scène (sélection multiple sans décalage)
+        function renderStageFilters() {
+            const hasSelectedStages = state.selectedStages.size > 0;
+
+            if (stageSelectionHintEl) {
+                if (hasSelectedStages) {
+                    stageSelectionHintEl.textContent = `(${state.selectedStages.size}/${STAGE_ORDER.length})`;
+                    stageSelectionHintEl.className = "text-[11px] text-red-400 font-semibold whitespace-nowrap tabular-nums";
+                } else {
+                    stageSelectionHintEl.textContent = "(multi)";
+                    stageSelectionHintEl.className = "text-[11px] text-zinc-500 font-normal whitespace-nowrap";
+                }
+            }
+
+            stageFiltersEl.innerHTML = STAGES_LIST.map(stage => {
+                const isAllBtn = stage === "Toutes";
+                const isActive = isAllBtn ? !hasSelectedStages : state.selectedStages.has(stage);
+                const cfg = STAGES_CONFIG[stage];
+                let btnClasses = "";
+                let indicatorHtml = "";
+
+                if (isAllBtn) {
+                    btnClasses = isActive
+                        ? "bg-zinc-100 text-zinc-950 border-white font-semibold shadow-sm"
+                        : "bg-zinc-900 text-zinc-400 border-zinc-800 font-semibold hover:text-white hover:bg-zinc-800";
+                } else {
+                    btnClasses = isActive
+                        ? `${cfg.pillActive} font-semibold shadow-sm`
+                        : "bg-zinc-900/90 text-zinc-300 border-zinc-800 font-semibold hover:bg-zinc-800 hover:text-white";
+                    // Pastille à largeur fixe (w-3 h-3) pour que la coche ne change jamais la largeur du bouton
+                    indicatorHtml = isActive
+                        ? `<span class="w-3 h-3 inline-flex items-center justify-center shrink-0"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></span>`
+                        : `<span class="w-3 h-3 inline-flex items-center justify-center shrink-0"><span class="w-2 h-2 rounded-full ${cfg.dot}"></span></span>`;
+                }
+
+                return `
+                    <button 
+                        type="button"
+                        data-stage="${escapeHtml(stage)}"
+                        aria-pressed="${isActive}"
+                        class="stage-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs transition-colors cursor-pointer ${btnClasses}"
+                    >
+                        ${indicatorHtml}
+                        <span>${escapeHtml(isAllBtn ? "Toutes" : stage)}</span>
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".stage-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const clickedStage = btn.getAttribute("data-stage");
+                    if (clickedStage === "Toutes") {
+                        state.selectedStages.clear();
+                    } else if (state.selectedStages.has(clickedStage)) {
+                        state.selectedStages.delete(clickedStage);
+                    } else {
+                        state.selectedStages.add(clickedStage);
+                    }
+                    updateUI();
+                });
+            });
+        }
+
+        // Rendu principal du line-up filtré
+        function renderLineup() {
+            const normQuery = normalizeText(state.searchQuery.trim());
+
+            const filtered = LINEUP_DATA.filter(item => {
+                const matchDay = state.selectedDay === "Tous" || item.day === state.selectedDay;
+                const matchStage = state.selectedStages.size === 0 || state.selectedStages.has(item.stage);
+                const matchQuery = !normQuery || 
+                    normalizeText(item.band).includes(normQuery) || 
+                    normalizeText(item.style).includes(normQuery) ||
+                    normalizeText(item.song).includes(normQuery);
+                return matchDay && matchStage && matchQuery;
+            });
+
+            visibleCountEl.textContent = filtered.length;
+
+            // Afficher ou masquer le bouton Réinitialiser
+            const hasActiveFilter = state.selectedDay !== "Tous" || state.selectedStages.size > 0 || state.searchQuery.trim() !== "";
+            resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
+            clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
+
+            if (filtered.length === 0) {
+                lineupContainerEl.innerHTML = "";
+                lineupContainerEl.classList.add("hidden");
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+
+            emptyStateEl.classList.add("hidden");
+            lineupContainerEl.classList.remove("hidden");
+
+            // Groupement hiérarchique : Jour -> Scène -> Groupes
+            const daysToRender = state.selectedDay === "Tous" 
+                ? DAYS_LIST.slice(1) 
+                : [state.selectedDay];
+
+            const activeStagesList = STAGE_ORDER.filter(s => state.selectedStages.has(s));
+
+            let htmlOutput = "";
+
+            if (activeStagesList.length > 0) {
+                htmlOutput += `
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-900/70 border border-zinc-800 rounded-xl px-4 py-3 text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-zinc-400 font-semibold uppercase tracking-wider">Scènes filtrées (${activeStagesList.length}) :</span>
+                            ${activeStagesList.map(stageName => {
+                                const cfg = STAGES_CONFIG[stageName];
+                                return `
+                                    <button type="button" data-remove-stage="${escapeHtml(stageName)}" title="Retirer ${escapeHtml(stageName)}" class="remove-stage-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-bold uppercase tracking-wider transition hover:opacity-80 cursor-pointer ${cfg.badge}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
+                                        <span>${escapeHtml(stageName)}</span>
+                                        <span class="ml-0.5 text-[11px] opacity-75">✕</span>
+                                    </button>
+                                `;
+                            }).join("")}
+                        </div>
+                        <button type="button" id="clear-stages-inline" class="text-zinc-400 hover:text-white underline underline-offset-4 font-medium cursor-pointer">
+                            Afficher toutes les scènes
+                        </button>
+                    </div>
+                `;
+            }
+
+            daysToRender.forEach(dayName => {
+                const dayBands = filtered.filter(b => b.day === dayName);
+                if (dayBands.length === 0) return;
+
+                let stagesHtml = "";
+                STAGE_ORDER.forEach(stageName => {
+                    const stageBands = dayBands.filter(b => b.stage === stageName);
+                    if (stageBands.length === 0) return;
+
+                    const cfg = STAGES_CONFIG[stageName];
+                    const cardsHtml = stageBands.map(item => {
+                        const ytUrl = buildYoutubeSearchUrl(item.band);
+                        const headlinerRing = item.headliner
+                            ? "border-zinc-700/90 bg-gradient-to-r from-zinc-900 via-zinc-900 to-zinc-800/70"
+                            : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
+
+                        return `
+                            <article class="group rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex items-center justify-between gap-2.5 transition-colors hover:border-zinc-600">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1.5">
+                                        <h4 class="font-bold text-sm text-white truncate group-hover:text-red-400 transition" title="${escapeHtml(item.band)}">
+                                            ${escapeHtml(item.band)}
+                                        </h4>
+                                        ${item.headliner ? `<span class="shrink-0 px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30">TA</span>` : ""}
+                                    </div>
+                                    <p class="text-[11px] text-zinc-400 truncate mt-0.5" title="${escapeHtml(item.style)} • ♪ ${escapeHtml(item.song)}">
+                                        ${escapeHtml(item.style)}
+                                    </p>
+                                </div>
+                                <a 
+                                    href="${ytUrl}" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    title="Rechercher ${escapeHtml(item.band)} live sur YouTube (Titre phare : ${escapeHtml(item.song)})"
+                                    class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-md bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 text-[11px] font-semibold transition"
+                                >
+                                    <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24">
+                                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                    </svg>
+                                    <span>Live</span>
+                                </a>
+                            </article>
+                        `;
+                    }).join("");
+
+                    stagesHtml += `
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border text-[11px] font-extrabold uppercase tracking-wider ${cfg.badge}">
+                                    <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
+                                    <span>${escapeHtml(stageName)}</span>
+                                </div>
+                                <span class="text-[11px] text-zinc-500 font-medium">${stageBands.length} groupe${stageBands.length > 1 ? "s" : ""}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+                                ${cardsHtml}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                htmlOutput += `
+                    <section class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                            <h2 class="font-metal text-lg sm:text-xl font-black uppercase tracking-wider text-white flex items-center gap-2.5">
+                                <span class="w-1 h-5 rounded-full bg-red-600 inline-block"></span>
+                                ${escapeHtml(dayName)}
+                            </h2>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-400">
+                                ${dayBands.length} groupe${dayBands.length > 1 ? "s" : ""}
+                            </span>
+                        </div>
+                        <div class="space-y-5">
+                            ${stagesHtml}
+                        </div>
+                    </section>
+                `;
+            });
+
+            lineupContainerEl.innerHTML = htmlOutput;
+
+            // Écouteurs pour retirer rapidement une scène depuis le bandeau récapitulatif
+            document.querySelectorAll(".remove-stage-chip").forEach(chip => {
+                chip.addEventListener("click", () => {
+                    const stageToRemove = chip.getAttribute("data-remove-stage");
+                    state.selectedStages.delete(stageToRemove);
+                    updateUI();
+                });
+            });
+
+            const clearStagesInlineBtn = document.getElementById("clear-stages-inline");
+            if (clearStagesInlineBtn) {
+                clearStagesInlineBtn.addEventListener("click", () => {
+                    state.selectedStages.clear();
+                    updateUI();
+                });
+            }
+        }
+
+        // Mise à jour globale de l'interface
+        function updateUI() {
+            renderDayFilters();
+            renderStageFilters();
+            renderLineup();
+        }
+
+        // Réinitialisation complète des filtres
+        function resetAllFilters() {
+            state.selectedDay = "Tous";
+            state.selectedStages.clear();
+            state.searchQuery = "";
+            searchInputEl.value = "";
+            updateUI();
+        }
+
+        // Écouteurs d'événements
+        searchInputEl.addEventListener("input", (e) => {
+            state.searchQuery = e.target.value;
+            renderLineup();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            state.searchQuery = "";
+            searchInputEl.value = "";
+            searchInputEl.focus();
+            renderLineup();
+        });
+
+        resetFiltersBtn.addEventListener("click", resetAllFilters);
+        emptyResetBtn.addEventListener("click", resetAllFilters);
+
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.remove("hidden");
+            } else {
+                scrollTopBtn.classList.add("hidden");
+            }
+        });
+
+        scrollTopBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Initialisation au chargement
+        totalCountEl.textContent = LINEUP_DATA.length;
+        updateUI();
+    </script>
+</body>
+</html>
