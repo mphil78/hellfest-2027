@@ -204,7 +204,7 @@
         <aside id="filters-sidebar" class="fixed inset-y-0 left-0 z-50 w-[84vw] max-w-xs -translate-x-full transition-transform duration-300 ease-out lg:translate-x-0 lg:static lg:z-20 lg:w-56 xl:w-60 shrink-0 lg:sticky lg:top-0 lg:max-h-screen overflow-y-auto bg-zinc-950 border-r border-zinc-800/90 p-3.5 lg:p-3 space-y-3.5 lg:space-y-3 shadow-2xl lg:shadow-none">
             
             <!-- Titre, Reset & Bouton Fermer Mobile -->
-            <div class="flex items-center justify-between gap-2 pb-1 lg:pb-0">
+            <div class="h-7 flex items-center justify-between gap-2 pb-1 lg:pb-0">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-300 lg:text-zinc-400 flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
@@ -212,7 +212,7 @@
                     Filtres
                 </span>
                 <div class="flex items-center gap-1.5">
-                    <button id="reset-filters" class="hidden px-2 py-1 lg:py-0.5 rounded bg-zinc-800 hover:bg-red-600 text-[11px] font-semibold text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 transition cursor-pointer">
+                    <button id="reset-filters" class="invisible opacity-0 pointer-events-none px-2 py-1 lg:py-0.5 rounded bg-zinc-800 hover:bg-red-600 text-[11px] font-semibold text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 transition cursor-pointer">
                         Réinitialiser
                     </button>
                     <button id="close-mobile-filters" type="button" title="Fermer les filtres" class="lg:hidden p-1.5 rounded-lg bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 cursor-pointer">
@@ -241,23 +241,12 @@
                 <div id="ro-filters" class="flex flex-col gap-1">
                     <!-- Généré dynamiquement -->
                 </div>
-            </div>
-
-            <!-- Filtres Scènes (Grille 2 colonnes) -->
-            <div class="space-y-1.5 pt-2 border-t border-zinc-900">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Scènes</span>
-                    <span id="stage-selection-hint" class="text-[11px] text-zinc-500 font-normal whitespace-nowrap">(multi)</span>
-                </div>
-                <div id="stage-filters" class="grid grid-cols-2 gap-1.5" role="group" aria-label="Filtrer par scène (choix multiple)">
-                    <!-- Généré dynamiquement -->
-                </div>
-            </div>
-
-            <!-- Bouton Voir les résultats (Mobile uniquement) -->
-            <div class="pt-3 border-t border-zinc-900 lg:hidden sticky bottom-0 bg-zinc-950 pb-1">
-                <button id="apply-mobile-filters" type="button" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-red-950/60 cursor-pointer">
-                    Voir les groupes
+                <!-- Interrupteur pour afficher les groupes masqués directement en grisé dans le line-up -->
+                <button type="button" id="show-trash-inline-wrapper" role="switch" aria-checked="false" class="hidden mt-1.5 w-full flex items-center justify-between gap-2 px-2.5 py-2 lg:py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-900 border border-zinc-800 cursor-pointer select-none transition">
+                    <span class="text-xs lg:text-[11px] font-medium text-zinc-300 leading-tight text-left">Afficher masqués (grisé)</span>
+                    <span id="show-trash-inline-track" class="relative inline-flex items-center w-9 h-5 rounded-full bg-zinc-700 border border-zinc-600/80 transition-colors shrink-0">
+                        <span id="show-trash-inline-thumb" class="inline-block w-3.5 h-3.5 rounded-full bg-white shadow-sm transform translate-x-0.5 transition-transform"></span>
+                    </span>
                 </button>
             </div>
 
@@ -847,6 +836,7 @@
             selectedDay: "Tous",
             selectedStages: new Set(), // Vide = toutes les scènes actives
             roFilter: "all",
+            showTrashInline: false, // Afficher les groupes de la poubelle en grisé directement dans la grille
             searchQuery: "",
             currentUser: null, // Pseudo actif (ex: "Alex")
             firebaseReady: false,
@@ -858,6 +848,9 @@
         const roFiltersEl = document.getElementById("ro-filters");
         const myRoCountEl = document.getElementById("my-ro-count");
         const myTrashCountEl = document.getElementById("my-trash-count");
+        const showTrashInlineWrapperEl = document.getElementById("show-trash-inline-wrapper");
+        const showTrashInlineTrackEl = document.getElementById("show-trash-inline-track");
+        const showTrashInlineThumbEl = document.getElementById("show-trash-inline-thumb");
         const trashBannerEl = document.getElementById("trash-banner");
         const restoreAllBtn = document.getElementById("restore-all-btn");
         const stageFiltersEl = document.getElementById("stage-filters");
@@ -1186,6 +1179,16 @@
                 myTrashCountEl.textContent = `🗑 ${myTrashTotal}`;
                 myTrashCountEl.classList.toggle("hidden", myTrashTotal === 0);
             }
+            if (showTrashInlineWrapperEl && showTrashInlineTrackEl && showTrashInlineThumbEl) {
+                showTrashInlineWrapperEl.classList.toggle("hidden", myTrashTotal === 0 || state.roFilter === "trash");
+                showTrashInlineWrapperEl.setAttribute("aria-checked", String(state.showTrashInline));
+                showTrashInlineTrackEl.classList.toggle("bg-red-600", state.showTrashInline);
+                showTrashInlineTrackEl.classList.toggle("border-red-500", state.showTrashInline);
+                showTrashInlineTrackEl.classList.toggle("bg-zinc-700", !state.showTrashInline);
+                showTrashInlineTrackEl.classList.toggle("border-zinc-600/80", !state.showTrashInline);
+                showTrashInlineThumbEl.classList.toggle("translate-x-4", state.showTrashInline);
+                showTrashInlineThumbEl.classList.toggle("translate-x-0.5", !state.showTrashInline);
+            }
 
             roFiltersEl.innerHTML = RO_FILTERS_LIST.map(f => {
                 const isActive = state.roFilter === f.id;
@@ -1220,6 +1223,7 @@
 
         // Rendu des boutons de filtre par Scène (sélection multiple sans décalage)
         function renderStageFilters() {
+            if (!stageFiltersEl) return;
             const hasSelectedStages = state.selectedStages.size > 0;
 
             if (stageSelectionHintEl) {
@@ -1299,7 +1303,7 @@
                 if (isTrashView) {
                     if (!isHiddenByMe) return false;
                 } else {
-                    if (isHiddenByMe) return false;
+                    if (isHiddenByMe && !state.showTrashInline) return false;
                 }
 
                 const matchDay = state.selectedDay === "Tous" || item.day === state.selectedDay;
@@ -1331,7 +1335,8 @@
             const activeFilterCount =
                 (state.selectedDay !== "Tous" ? 1 : 0) +
                 state.selectedStages.size +
-                (state.roFilter !== "all" ? 1 : 0);
+                (state.roFilter !== "all" ? 1 : 0) +
+                (state.showTrashInline ? 1 : 0);
 
             if (mobileActiveFiltersBadge) {
                 mobileActiveFiltersBadge.textContent = activeFilterCount;
@@ -1339,7 +1344,9 @@
             }
 
             const hasActiveFilter = activeFilterCount > 0 || state.searchQuery.trim() !== "";
-            resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
+            resetFiltersBtn.classList.toggle("invisible", !hasActiveFilter);
+            resetFiltersBtn.classList.toggle("opacity-0", !hasActiveFilter);
+            resetFiltersBtn.classList.toggle("pointer-events-none", !hasActiveFilter);
             clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
 
             if (filtered.length === 0) {
@@ -1421,7 +1428,7 @@
                             : "";
 
                         const headlinerRing = isHiddenByMe
-                            ? "border-zinc-800 bg-zinc-950/80 opacity-85"
+                            ? "border-zinc-800/90 bg-zinc-950/60 opacity-45 grayscale hover:opacity-80 hover:grayscale-0 transition-all"
                             : isInMyRo
                                 ? "border-red-500/70 bg-gradient-to-br from-red-950/30 via-zinc-900 to-zinc-900 shadow-sm shadow-red-950/30"
                                 : item.headliner
@@ -1807,6 +1814,7 @@
             state.selectedDay = "Tous";
             state.selectedStages.clear();
             state.roFilter = "all";
+            state.showTrashInline = false;
             state.searchQuery = "";
             searchInputEl.value = "";
             updateUI();
@@ -1816,6 +1824,12 @@
         profileBtn.addEventListener("click", openUserModal);
         closeModalBtn.addEventListener("click", closeUserModal);
         restoreAllBtn.addEventListener("click", handleRestoreAllTrash);
+        if (showTrashInlineWrapperEl) {
+            showTrashInlineWrapperEl.addEventListener("click", () => {
+                state.showTrashInline = !state.showTrashInline;
+                updateUI();
+            });
+        }
         if (mobileFiltersToggle) mobileFiltersToggle.addEventListener("click", openMobileFilters);
         if (mobileFiltersBackdrop) mobileFiltersBackdrop.addEventListener("click", closeMobileFilters);
         if (closeMobileFiltersBtn) closeMobileFiltersBtn.addEventListener("click", closeMobileFilters);
