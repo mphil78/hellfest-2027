@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hellfest 2027 - Line-Up</title>
+    <!-- Favicon SVG autonome fidèle à l'emblème H du Hellfest -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2309090b'/%3E%3Cpath d='M13 10 L24 14 L22 29 L32 23 L42 29 L40 14 L51 10 L47 32 L51 54 L40 50 L42 35 L32 41 L22 35 L24 50 L13 54 L17 32 Z' fill='%23d4c49e' stroke='%23991b1b' stroke-width='1.5'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,20 +51,20 @@
 
     <!-- EN-TÊTE COMPACT -->
     <header class="border-b border-zinc-800/80 bg-zinc-950/95 backdrop-blur-md">
-        <div class="w-full mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
-                <div class="flex items-center gap-2.5">
-                    <h1 class="font-metal text-2xl sm:text-3xl font-black tracking-wider text-white uppercase drop-shadow leading-none">
-                        HELLFEST <span class="text-red-600">2027</span>
-                    </h1>
-                    <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-950/60 border border-red-800/50 text-red-400 text-[11px] font-bold tracking-wider uppercase">
-                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>
-                        17 — 20 Juin 2027
-                    </span>
-                </div>
+        <div class="w-full mx-auto px-2.5 sm:px-3 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-4">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <!-- Logo horizontal officiel Hellfest calé sur la largeur de la colonne de filtres -->
+                <a href="https://hellfest.fr" target="_blank" rel="noopener noreferrer" class="block w-44 sm:w-48 lg:w-[212px] xl:w-[228px] shrink-0 group" title="Site officiel Hellfest">
+                    <img 
+                        src="https://imgs.search.brave.com/ja_6lUAgnWgCDrbcQUBWYCbCSYtWbaTxbcwe9E3bN14/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oZWxs/ZmVzdC5mci9pbWFn/ZXMvbG9nb19fc21h/bGwucG5n" 
+                        alt="Hellfest" 
+                        class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.02]"
+                        onerror="if(!this.dataset.triedDirect){this.dataset.triedDirect='1';this.src='https://hellfest.fr/images/logo__small.png';}else{this.parentElement.style.display='none';}"
+                    >
+                </a>
 
-                <!-- Compte à rebours en direct -->
-                <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 py-1 text-center" title="Compte à rebours avant l'ouverture des portes">
+                <!-- Compte à rebours en direct aligné à droite du logo -->
+                <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-center shrink-0" title="Compte à rebours avant l'ouverture des portes">
                     <div class="flex flex-col items-center min-w-[28px]">
                         <span id="cd-days" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
                         <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Jours</span>
@@ -85,7 +87,23 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Recherche centrée tout en haut -->
+            <div class="relative order-3 lg:order-none w-full lg:flex-1 lg:max-w-md xl:max-w-lg mx-auto">
+                <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    id="search-input" 
+                    placeholder="Rechercher un groupe, un style, un titre..." 
+                    class="w-full bg-zinc-900/95 border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-lg pl-9 pr-8 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none transition"
+                >
+                <button id="clear-search" title="Effacer la recherche" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-0.5 cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <!-- Profil / Pseudo Multi-Utilisateurs -->
                 <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-red-500/60 text-xs font-semibold text-zinc-200 transition cursor-pointer">
                     <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse" title="Connexion temps réel"></span>
@@ -94,7 +112,7 @@
                     <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                 </button>
 
-                <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-1 text-right flex items-center gap-2.5">
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-1.5 text-right flex items-center gap-2.5">
                     <span class="text-[10px] text-zinc-400 uppercase tracking-wider font-semibold hidden sm:inline">Groupes affichés</span>
                     <div class="text-base sm:text-lg font-extrabold text-white leading-none">
                         <span id="visible-count" class="text-red-500">0</span>
@@ -159,22 +177,6 @@
                 </span>
                 <button id="reset-filters" class="hidden px-2 py-0.5 rounded bg-zinc-800 hover:bg-red-600 text-[11px] font-semibold text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 transition cursor-pointer">
                     Réinitialiser
-                </button>
-            </div>
-
-            <!-- Recherche -->
-            <div class="relative">
-                <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <input 
-                    type="text" 
-                    id="search-input" 
-                    placeholder="Groupe ou style..." 
-                    class="w-full bg-zinc-900 border border-zinc-700/80 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-lg pl-8 pr-8 py-1.5 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none transition"
-                >
-                <button id="clear-search" title="Effacer la recherche" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white p-0.5 cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
 
@@ -350,7 +352,7 @@
 
         const STAGE_ORDER = Object.keys(STAGES_CONFIG);
 
-        // Base de données exhaustive du Line-Up Hellfest 2027 (292 groupes)
+        // Base de données exhaustive du Line-Up Hellfest 2027 (308 groupes)
         // headliner: true pour les 2 premiers noms majeurs par scène
         const LINEUP_DATA = [
             // ================= JEUDI 17 JUIN =================
@@ -913,7 +915,6 @@
             };
             try {
                 const ref = doc(db, "artifacts", appId, "public", "data", "festivaliers", docId);
-                // Remplacement complet du document (sans merge: true) pour que la suppression d'une clé (restaurer, retirer note/RO) soit bien prise en compte
                 await setDoc(ref, {
                     nickname: userPayload.nickname,
                     ratings: userPayload.ratings || {},
@@ -937,7 +938,6 @@
             }
             if (!state.allUsersData[docId].ratings) state.allUsersData[docId].ratings = {};
             const currentRating = state.allUsersData[docId].ratings[bandKey] || 0;
-            // Cliquer sur la même étoile retire la note
             if (currentRating === starValue) {
                 delete state.allUsersData[docId].ratings[bandKey];
             } else {
@@ -980,10 +980,8 @@
 
             const isCurrentlyHidden = Boolean(state.allUsersData[docId].hiddenBands[bandKey]);
             if (isCurrentlyHidden) {
-                // Restaurer le groupe
                 delete state.allUsersData[docId].hiddenBands[bandKey];
             } else {
-                // Envoyer à la poubelle (et le retirer de son Running Order s'il y était)
                 state.allUsersData[docId].hiddenBands[bandKey] = true;
                 if (state.allUsersData[docId].runningOrder?.[bandKey]) {
                     delete state.allUsersData[docId].runningOrder[bandKey];
@@ -1140,7 +1138,6 @@
                     btnClasses = isActive
                         ? `${cfg.pillActive} font-semibold shadow-sm`
                         : "bg-zinc-900/90 text-zinc-300 border-zinc-800 font-semibold hover:bg-zinc-800 hover:text-white";
-                    // Pastille à largeur fixe (w-3 h-3) pour que la coche ne change jamais la largeur du bouton
                     indicatorHtml = isActive
                         ? `<span class="w-3 h-3 inline-flex items-center justify-center shrink-0"><svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg></span>`
                         : `<span class="w-3 h-3 inline-flex items-center justify-center shrink-0"><span class="w-2 h-2 rounded-full ${cfg.dot}"></span></span>`;
@@ -1182,7 +1179,6 @@
             const allUsersList = Object.values(state.allUsersData);
             const isTrashView = state.roFilter === "trash";
 
-            // Afficher/masquer le bandeau d'aide de la poubelle
             if (trashBannerEl) {
                 trashBannerEl.classList.toggle("hidden", !isTrashView);
             }
@@ -1191,7 +1187,6 @@
                 const bKey = getBandKey(item);
                 const isHiddenByMe = Boolean(myUserObj?.hiddenBands?.[bKey]);
 
-                // En mode poubelle : afficher uniquement les groupes masqués ; sinon les exclure
                 if (isTrashView) {
                     if (!isHiddenByMe) return false;
                 } else {
@@ -1221,7 +1216,6 @@
 
             visibleCountEl.textContent = filtered.length;
 
-            // Afficher ou masquer le bouton Réinitialiser
             const hasActiveFilter = state.selectedDay !== "Tous" || state.selectedStages.size > 0 || state.roFilter !== "all" || state.searchQuery.trim() !== "";
             resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
             clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
@@ -1243,7 +1237,6 @@
             emptyStateEl.classList.add("hidden");
             lineupContainerEl.classList.remove("hidden");
 
-            // Groupement hiérarchique : Jour -> Scène -> Groupes
             const daysToRender = state.selectedDay === "Tous" 
                 ? DAYS_LIST.slice(1) 
                 : [state.selectedDay];
@@ -1266,7 +1259,6 @@
                         const dzUrl = buildDeezerSearchUrl(item.band);
                         const wikiUrl = buildWikipediaSearchUrl(item.band);
 
-                        // Données multi-utilisateurs pour ce groupe
                         const myRating = myUserObj?.ratings?.[bKey] || 0;
                         const isInMyRo = Boolean(myUserObj?.runningOrder?.[bKey]);
                         const isHiddenByMe = Boolean(myUserObj?.hiddenBands?.[bKey]);
