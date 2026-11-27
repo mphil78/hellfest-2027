@@ -37,7 +37,7 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #dc2626;
         }
-        /* Masquer scrollbar horizontale sur les pilules mobiles tout en gardant le scroll */
+        /* Masquer scrollbar horizontale tout en gardant le scroll */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -45,42 +45,57 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        /* Curseur drag-to-scroll */
+        .stages-track {
+            cursor: grab;
+        }
+        .stages-track.is-dragging {
+            cursor: grabbing;
+            user-select: none;
+            scroll-behavior: auto !important;
+        }
+        .stages-track.is-dragging a,
+        .stages-track.is-dragging button {
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
 
     <!-- EN-TÊTE COMPACT -->
     <header class="border-b border-zinc-800/80 bg-zinc-950/95 backdrop-blur-md">
-        <div class="w-full mx-auto px-2.5 sm:px-3 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-4">
+        <div class="w-full mx-auto px-2.5 sm:px-3 lg:px-0 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 sm:gap-3 lg:pr-3">
             <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                <!-- Logo horizontal officiel Hellfest calé sur la largeur de la colonne de filtres -->
-                <a href="https://hellfest.fr" target="_blank" rel="noopener noreferrer" class="block w-44 sm:w-48 lg:w-[212px] xl:w-[228px] shrink-0 group" title="Site officiel Hellfest">
-                    <img 
-                        src="https://imgs.search.brave.com/ja_6lUAgnWgCDrbcQUBWYCbCSYtWbaTxbcwe9E3bN14/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oZWxs/ZmVzdC5mci9pbWFn/ZXMvbG9nb19fc21h/bGwucG5n" 
-                        alt="Hellfest" 
-                        class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.02]"
-                        onerror="if(!this.dataset.triedDirect){this.dataset.triedDirect='1';this.src='https://hellfest.fr/images/logo__small.png';}else{this.parentElement.style.display='none';}"
-                    >
-                </a>
+                <!-- Conteneur de la largeur exacte de la colonne de filtres pour centrer le logo -->
+                <div class="lg:w-56 xl:w-60 shrink-0 flex items-center justify-center lg:px-3">
+                    <a href="https://hellfest.fr" target="_blank" rel="noopener noreferrer" class="block w-36 sm:w-40 shrink-0 group" title="Site officiel Hellfest">
+                        <img 
+                            src="https://imgs.search.brave.com/ja_6lUAgnWgCDrbcQUBWYCbCSYtWbaTxbcwe9E3bN14/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9oZWxs/ZmVzdC5mci9pbWFn/ZXMvbG9nb19fc21h/bGwucG5n" 
+                            alt="Hellfest" 
+                            class="w-full h-auto object-contain transition duration-300 group-hover:scale-[1.03]"
+                            onerror="if(!this.dataset.triedDirect){this.dataset.triedDirect='1';this.src='https://hellfest.fr/images/logo__small.png';}else{this.parentElement.style.display='none';}"
+                        >
+                    </a>
+                </div>
 
-                <!-- Compte à rebours en direct aligné à droite du logo -->
-                <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 py-1.5 text-center shrink-0" title="Compte à rebours avant l'ouverture des portes">
-                    <div class="flex flex-col items-center min-w-[28px]">
+                <!-- Compte à rebours compact -->
+                <div class="flex items-center gap-1.5 sm:gap-2 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 sm:px-3 py-1.5 text-center shrink-0" title="Compte à rebours avant l'ouverture des portes">
+                    <div class="flex flex-col items-center min-w-[28px] sm:min-w-[32px]">
                         <span id="cd-days" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
                         <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Jours</span>
                     </div>
                     <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
-                    <div class="flex flex-col items-center min-w-[24px]">
+                    <div class="flex flex-col items-center min-w-[22px] sm:min-w-[26px]">
                         <span id="cd-hours" class="text-xs sm:text-sm font-black text-red-500 tabular-nums leading-none">--</span>
                         <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Hrs</span>
                     </div>
                     <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
-                    <div class="flex flex-col items-center min-w-[24px]">
+                    <div class="flex flex-col items-center min-w-[22px] sm:min-w-[26px]">
                         <span id="cd-mins" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
                         <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Min</span>
                     </div>
                     <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
-                    <div class="flex flex-col items-center min-w-[24px]">
+                    <div class="flex flex-col items-center min-w-[22px] sm:min-w-[26px]">
                         <span id="cd-secs" class="text-xs sm:text-sm font-black text-zinc-400 tabular-nums leading-none">--</span>
                         <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Sec</span>
                     </div>
@@ -216,7 +231,39 @@
         </aside>
 
         <!-- CONTENU PRINCIPAL : AFFICHE DU LINE-UP -->
-        <div class="flex-1 min-w-0 w-full">
+        <div class="flex-1 min-w-0 w-full overflow-x-clip">
+            <!-- BARRE D'ACCÈS RAPIDE AUX SCÈNES (STICKY EN HAUT, SANS RECOUVRIR LES CARTES) -->
+            <div id="stage-jump-bar" class="sticky top-0 z-30 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/90 px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+                <button 
+                    type="button" 
+                    id="jump-left-btn" 
+                    title="Décaler d'une scène vers la gauche"
+                    class="w-7 h-7 shrink-0 rounded-lg bg-zinc-900 hover:bg-red-600 disabled:opacity-30 disabled:pointer-events-none text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 flex items-center justify-center transition cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <div id="stage-jump-pills" class="flex-1 flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto no-scrollbar px-1">
+                    <!-- Pilules de saut rapide générées dynamiquement -->
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="hidden 2xl:inline-flex items-center gap-1 text-[10px] text-zinc-500" title="Tu peux aussi attraper la grille avec la souris et glisser horizontalement">
+                        <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                        Glisser
+                    </span>
+
+                    <button 
+                        type="button" 
+                        id="jump-right-btn" 
+                        title="Décaler d'une scène vers la droite"
+                        class="w-7 h-7 shrink-0 rounded-lg bg-zinc-900 hover:bg-red-600 disabled:opacity-30 disabled:pointer-events-none text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 flex items-center justify-center transition cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
             <!-- Bandeau d'information en mode Poubelle -->
             <div id="trash-banner" class="hidden mx-3 sm:mx-5 mt-3.5 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2 text-zinc-300">
@@ -782,6 +829,10 @@
         const restoreAllBtn = document.getElementById("restore-all-btn");
         const stageFiltersEl = document.getElementById("stage-filters");
         const stageSelectionHintEl = document.getElementById("stage-selection-hint");
+        const stageJumpBarEl = document.getElementById("stage-jump-bar");
+        const stageJumpPillsEl = document.getElementById("stage-jump-pills");
+        const jumpLeftBtn = document.getElementById("jump-left-btn");
+        const jumpRightBtn = document.getElementById("jump-right-btn");
         const searchInputEl = document.getElementById("search-input");
         const clearSearchBtn = document.getElementById("clear-search");
         const resetFiltersBtn = document.getElementById("reset-filters");
@@ -1223,6 +1274,7 @@
             if (filtered.length === 0) {
                 lineupContainerEl.innerHTML = "";
                 lineupContainerEl.classList.add("hidden");
+                if (stageJumpBarEl) stageJumpBarEl.classList.add("hidden");
                 emptyStateEl.classList.remove("hidden");
                 if (isTrashView) {
                     emptyTitleEl.textContent = "Ta poubelle est vide";
@@ -1236,6 +1288,7 @@
 
             emptyStateEl.classList.add("hidden");
             lineupContainerEl.classList.remove("hidden");
+            if (stageJumpBarEl) stageJumpBarEl.classList.remove("hidden");
 
             const daysToRender = state.selectedDay === "Tous" 
                 ? DAYS_LIST.slice(1) 
@@ -1408,7 +1461,7 @@
                     }).join("");
 
                     stagesHtml += `
-                        <div class="w-60 sm:w-64 shrink-0 flex flex-col rounded-xl bg-zinc-950/60 border border-zinc-800/80 p-2 space-y-2">
+                        <div data-stage-col="${escapeHtml(stageName)}" class="stage-column w-60 sm:w-64 shrink-0 flex flex-col rounded-xl bg-zinc-950/60 border border-zinc-800/80 p-2 space-y-2">
                             <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-800/80">
                                 <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-extrabold uppercase tracking-wider ${cfg.badge}">
                                     <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
@@ -1424,7 +1477,7 @@
                 });
 
                 htmlOutput += `
-                    <section class="space-y-2.5">
+                    <section class="stage-day-section space-y-2.5">
                         <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
                             <h2 class="font-metal text-lg sm:text-xl font-black uppercase tracking-wider text-white flex items-center gap-2.5">
                                 <span class="w-1 h-5 rounded-full bg-red-600 inline-block"></span>
@@ -1434,7 +1487,9 @@
                                 ${dayBands.length} groupe${dayBands.length > 1 ? "s" : ""}
                             </span>
                         </div>
-                        <div class="flex items-stretch gap-2.5 overflow-x-auto pb-2.5">
+
+                        <!-- Rail de scènes navigable via la barre sticky du haut ou Cliquer-Glisser souris -->
+                        <div class="stages-track flex items-stretch gap-2.5 overflow-x-auto no-scrollbar scroll-smooth pb-1">
                             ${stagesHtml}
                         </div>
                     </section>
@@ -1442,6 +1497,9 @@
             });
 
             lineupContainerEl.innerHTML = htmlOutput;
+
+            // Initialiser la barre d'accès rapide + Cliquer-Glisser synchronisé
+            initStageNavigation();
 
             // Attacher les événements étoiles, Running Order & Poubelle après rendu
             document.querySelectorAll(".rate-star-btn").forEach(btn => {
@@ -1462,6 +1520,187 @@
                 });
             });
         }
+
+        // Solution 1 + 2 : Barre sticky d'accès rapide aux scènes + Cliquer-Glisser souris synchronisé
+        let isSyncingTracks = false;
+
+        function syncAllTracksScroll(targetLeft, smooth = false, sourceTrack = null) {
+            const tracks = Array.from(document.querySelectorAll(".stages-track"));
+            if (tracks.length === 0) return;
+            isSyncingTracks = true;
+            tracks.forEach(t => {
+                if (t === sourceTrack) return;
+                if (smooth) {
+                    t.scrollTo({ left: targetLeft, behavior: "smooth" });
+                } else {
+                    t.scrollLeft = targetLeft;
+                }
+            });
+            setTimeout(() => {
+                isSyncingTracks = false;
+                updateJumpBarState();
+            }, smooth ? 350 : 20);
+        }
+
+        function updateJumpBarState() {
+            const tracks = Array.from(document.querySelectorAll(".stages-track"));
+            if (tracks.length === 0 || !stageJumpBarEl) return;
+
+            const refTrack = tracks[0];
+            const maxScroll = refTrack.scrollWidth - refTrack.clientWidth;
+            const hasOverflow = maxScroll > 4;
+
+            if (jumpLeftBtn) jumpLeftBtn.disabled = !hasOverflow || refTrack.scrollLeft <= 4;
+            if (jumpRightBtn) jumpRightBtn.disabled = !hasOverflow || refTrack.scrollLeft >= maxScroll - 4;
+
+            // Mettre en évidence les scènes actuellement visibles à l'écran
+            const trackRect = refTrack.getBoundingClientRect();
+            const visibleStages = new Set();
+            refTrack.querySelectorAll(".stage-column").forEach(col => {
+                const colRect = col.getBoundingClientRect();
+                const overlap = Math.min(colRect.right, trackRect.right) - Math.max(colRect.left, trackRect.left);
+                if (overlap > colRect.width * 0.35) {
+                    visibleStages.add(col.getAttribute("data-stage-col"));
+                }
+            });
+
+            stageJumpPillsEl.querySelectorAll("[data-jump-stage]").forEach(pill => {
+                const stg = pill.getAttribute("data-jump-stage");
+                const isVis = visibleStages.has(stg);
+                pill.classList.toggle("ring-1", isVis);
+                pill.classList.toggle("ring-white/60", isVis);
+                pill.classList.toggle("bg-zinc-800", isVis);
+                pill.classList.toggle("text-white", isVis);
+                pill.classList.toggle("opacity-60", !isVis);
+            });
+        }
+
+        function initStageNavigation() {
+            const tracks = Array.from(document.querySelectorAll(".stages-track"));
+            if (tracks.length === 0 || !stageJumpPillsEl) return;
+
+            // Récupérer les scènes présentes dans l'affichage actuel
+            const presentStages = STAGE_ORDER.filter(s => document.querySelector(`.stage-column[data-stage-col="${s}"]`));
+
+            stageJumpPillsEl.innerHTML = presentStages.map(stageName => {
+                const cfg = STAGES_CONFIG[stageName];
+                return `
+                    <button 
+                        type="button" 
+                        data-jump-stage="${escapeHtml(stageName)}"
+                        class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 text-[10px] font-bold uppercase tracking-wider text-zinc-300 hover:text-white transition cursor-pointer"
+                    >
+                        <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
+                        <span>${escapeHtml(stageName)}</span>
+                    </button>
+                `;
+            }).join("");
+
+            // Clic sur une pilule de scène -> fait glisser toutes les journées dessus
+            stageJumpPillsEl.querySelectorAll("[data-jump-stage]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const targetStage = btn.getAttribute("data-jump-stage");
+                    const firstTrack = tracks[0];
+                    const targetCol = firstTrack.querySelector(`.stage-column[data-stage-col="${targetStage}"]`);
+                    if (targetCol) {
+                        const targetLeft = Math.max(0, targetCol.offsetLeft - firstTrack.offsetLeft);
+                        syncAllTracksScroll(targetLeft, true);
+                    }
+                });
+            });
+
+            // Synchronisation du scroll + Cliquer-Glisser à la souris (Drag-to-scroll) sur chaque rail
+            tracks.forEach(track => {
+                track.addEventListener("scroll", () => {
+                    if (isSyncingTracks) return;
+                    syncAllTracksScroll(track.scrollLeft, false, track);
+                    updateJumpBarState();
+                }, { passive: true });
+
+                let isDown = false;
+                let startX = 0;
+                let startScrollLeft = 0;
+                let hasMoved = false;
+
+                track.addEventListener("mousedown", (e) => {
+                    if (e.button !== 0) return;
+                    if (e.target.closest("a, button, input")) return;
+                    isDown = true;
+                    hasMoved = false;
+                    startX = e.pageX;
+                    startScrollLeft = track.scrollLeft;
+                });
+
+                window.addEventListener("mousemove", (e) => {
+                    if (!isDown) return;
+                    const dx = e.pageX - startX;
+                    if (Math.abs(dx) > 4) {
+                        hasMoved = true;
+                        track.classList.add("is-dragging");
+                    }
+                    if (hasMoved) {
+                        e.preventDefault();
+                        const nextLeft = startScrollLeft - dx * 1.15;
+                        track.scrollLeft = nextLeft;
+                        syncAllTracksScroll(track.scrollLeft, false, track);
+                    }
+                });
+
+                window.addEventListener("mouseup", () => {
+                    if (!isDown) return;
+                    isDown = false;
+                    setTimeout(() => track.classList.remove("is-dragging"), 10);
+                });
+            });
+
+            requestAnimationFrame(updateJumpBarState);
+        }
+
+        // Boutons gauche/droite de la barre sticky du haut : décalage d'une colonne à la fois
+        if (jumpLeftBtn) {
+            jumpLeftBtn.addEventListener("click", () => {
+                const tracks = Array.from(document.querySelectorAll(".stages-track"));
+                if (tracks.length === 0) return;
+                const refTrack = tracks[0];
+                const cols = Array.from(refTrack.querySelectorAll(".stage-column"));
+                const currentLeft = refTrack.scrollLeft;
+
+                // Trouver la colonne précédente dont le début est strictement avant currentLeft
+                let targetLeft = 0;
+                for (let i = cols.length - 1; i >= 0; i--) {
+                    const colOffset = Math.max(0, cols[i].offsetLeft - refTrack.offsetLeft);
+                    if (colOffset < currentLeft - 10) {
+                        targetLeft = colOffset;
+                        break;
+                    }
+                }
+                syncAllTracksScroll(targetLeft, true);
+            });
+        }
+
+        if (jumpRightBtn) {
+            jumpRightBtn.addEventListener("click", () => {
+                const tracks = Array.from(document.querySelectorAll(".stages-track"));
+                if (tracks.length === 0) return;
+                const refTrack = tracks[0];
+                const cols = Array.from(refTrack.querySelectorAll(".stage-column"));
+                const currentLeft = refTrack.scrollLeft;
+                const maxScroll = refTrack.scrollWidth - refTrack.clientWidth;
+
+                // Trouver la colonne suivante dont le début est strictement après currentLeft
+                let targetLeft = maxScroll;
+                for (let i = 0; i < cols.length; i++) {
+                    const colOffset = Math.max(0, cols[i].offsetLeft - refTrack.offsetLeft);
+                    if (colOffset > currentLeft + 10) {
+                        targetLeft = Math.min(maxScroll, colOffset);
+                        break;
+                    }
+                }
+                syncAllTracksScroll(targetLeft, true);
+            });
+        }
+
+        window.addEventListener("resize", updateJumpBarState, { passive: true });
 
         // Mise à jour globale de l'interface
         function updateUI() {
