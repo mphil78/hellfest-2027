@@ -61,39 +61,87 @@
                     </span>
                 </div>
 
-                <!-- Compteur Jours / Heures / Min / Sec -->
-                <div id="countdown-box" class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 py-1">
-                    <div class="text-center min-w-[2.1rem]">
-                        <div id="cd-days" class="text-sm sm:text-base font-extrabold text-white tabular-nums leading-none">---</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400 font-semibold mt-0.5">Jours</div>
+                <!-- Compte à rebours en direct -->
+                <div class="flex items-center gap-1.5 bg-zinc-900/90 border border-zinc-800 rounded-lg px-2.5 py-1 text-center" title="Compte à rebours avant l'ouverture des portes">
+                    <div class="flex flex-col items-center min-w-[28px]">
+                        <span id="cd-days" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
+                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Jours</span>
                     </div>
-                    <span class="text-zinc-700 font-bold text-xs pb-2.5">:</span>
-                    <div class="text-center min-w-[1.8rem]">
-                        <div id="cd-hours" class="text-sm sm:text-base font-extrabold text-red-500 tabular-nums leading-none">--</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400 font-semibold mt-0.5">Heures</div>
+                    <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
+                    <div class="flex flex-col items-center min-w-[24px]">
+                        <span id="cd-hours" class="text-xs sm:text-sm font-black text-red-500 tabular-nums leading-none">--</span>
+                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Hrs</span>
                     </div>
-                    <span class="text-zinc-700 font-bold text-xs pb-2.5">:</span>
-                    <div class="text-center min-w-[1.8rem]">
-                        <div id="cd-mins" class="text-sm sm:text-base font-extrabold text-zinc-200 tabular-nums leading-none">--</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400 font-semibold mt-0.5">Min</div>
+                    <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
+                    <div class="flex flex-col items-center min-w-[24px]">
+                        <span id="cd-mins" class="text-xs sm:text-sm font-black text-white tabular-nums leading-none">--</span>
+                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Min</span>
                     </div>
-                    <span class="text-zinc-700 font-bold text-xs pb-2.5">:</span>
-                    <div class="text-center min-w-[1.8rem]">
-                        <div id="cd-secs" class="text-sm sm:text-base font-extrabold text-zinc-400 tabular-nums leading-none">--</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400 font-semibold mt-0.5">Sec</div>
+                    <span class="text-zinc-600 font-bold text-xs pb-2">:</span>
+                    <div class="flex flex-col items-center min-w-[24px]">
+                        <span id="cd-secs" class="text-xs sm:text-sm font-black text-zinc-400 tabular-nums leading-none">--</span>
+                        <span class="text-[8px] uppercase tracking-wider text-zinc-500 font-bold mt-0.5">Sec</span>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-1 text-right flex items-center gap-2.5">
-                <span class="text-[10px] text-zinc-400 uppercase tracking-wider font-semibold hidden sm:inline">Groupes affichés</span>
-                <div class="text-base sm:text-lg font-extrabold text-white leading-none">
-                    <span id="visible-count" class="text-red-500">0</span>
-                    <span class="text-zinc-600 text-xs font-normal">/ <span id="total-count">0</span></span>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Profil / Pseudo Multi-Utilisateurs -->
+                <button id="profile-btn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-red-500/60 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse" title="Connexion temps réel"></span>
+                    <span class="text-zinc-400 hidden sm:inline">Festivalier :</span>
+                    <span id="current-user-label" class="font-bold text-white">Choisir un pseudo</span>
+                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                </button>
+
+                <div class="bg-zinc-900/90 border border-zinc-800 rounded-lg px-3 py-1 text-right flex items-center gap-2.5">
+                    <span class="text-[10px] text-zinc-400 uppercase tracking-wider font-semibold hidden sm:inline">Groupes affichés</span>
+                    <div class="text-base sm:text-lg font-extrabold text-white leading-none">
+                        <span id="visible-count" class="text-red-500">0</span>
+                        <span class="text-zinc-600 text-xs font-normal">/ <span id="total-count">0</span></span>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
+
+    <!-- MODALE CHOIX DU PSEUDO (MULTI-UTILISATEUR) -->
+    <div id="user-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-2xl bg-zinc-950 border border-zinc-800 shadow-2xl p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 class="font-metal text-lg font-black text-white uppercase tracking-wide">Qui prépare son Hellfest ?</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Choisis ton prénom/pseudo pour noter les groupes et synchroniser ton Running Order avec la bande.</p>
+                </div>
+                <button id="close-modal-btn" type="button" class="text-zinc-500 hover:text-white p-1 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Liste des festivaliers déjà actifs -->
+            <div id="existing-users-section" class="hidden space-y-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Reprendre un profil existant :</div>
+                <div id="existing-users-list" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <form id="user-form" class="space-y-3">
+                <div>
+                    <label for="nickname-input" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1">Ton prénom ou pseudo</label>
+                    <input 
+                        type="text" 
+                        id="nickname-input" 
+                        maxlength="20"
+                        placeholder="Ex: Alex, Marie, Tom..." 
+                        class="w-full bg-zinc-900 border border-zinc-700 focus:border-red-500 focus:ring-1 focus:ring-red-500 rounded-lg px-3 py-2 text-sm text-white placeholder-zinc-500 outline-none"
+                        required
+                    >
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition cursor-pointer shadow-lg shadow-red-950/50">
+                    Valider mon profil
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- CONTENEUR PRINCIPAL : SIDEBAR FILTRES À GAUCHE + LINE-UP À DROITE -->
     <div class="flex-1 w-full flex flex-col lg:flex-row items-start">
@@ -134,6 +182,17 @@
             <div class="space-y-1.5 pt-2 border-t border-zinc-900">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Jours</div>
                 <div id="day-filters" class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-1 lg:pb-0" role="group" aria-label="Filtrer par jour">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Filtres Running Order & Notes -->
+            <div class="space-y-1.5 pt-2 border-t border-zinc-900">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Running Order &amp; Notes</span>
+                    <span id="my-ro-count" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-red-600/20 text-red-400 border border-red-500/30">0</span>
+                </div>
+                <div id="ro-filters" class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar pb-1 lg:pb-0">
                     <!-- Généré dynamiquement -->
                 </div>
             </div>
@@ -191,7 +250,26 @@
         </svg>
     </button>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuration Firebase du projet hellfest-2027
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA85zDSkz19A-cnT5blBphbMMcAX53cVA",
+            authDomain: "hellfest-2027.firebaseapp.com",
+            projectId: "hellfest-2027",
+            storageBucket: "hellfest-2027.firebasestorage.app",
+            messagingSenderId: "722600386739",
+            appId: "1:722600386739:web:cb6065781d1b915cb5d0c6"
+        };
+
+        const appId = "hellfest-2027";
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
         // Configuration visuelle des 10 scènes
         const STAGES_CONFIG = {
             "MAINSTAGE 1": {
@@ -659,16 +737,29 @@
 
         const DAYS_LIST = ["Tous", "Jeudi 17 juin", "Vendredi 18 juin", "Samedi 19 juin", "Dimanche 20 juin"];
         const STAGES_LIST = ["Toutes", ...STAGE_ORDER];
+        const RO_FILTERS_LIST = [
+            { id: "all", label: "Tous les groupes" },
+            { id: "my-ro", label: "★ Mon Running Order" },
+            { id: "group-ro", label: "👥 Choix de la bande" },
+            { id: "top-rated", label: "🔥 Mes notes ≥ 4★" },
+            { id: "unrated", label: "❓ Pas encore notés" }
+        ];
 
-        // État des filtres
+        // État des filtres et données multi-utilisateurs
         const state = {
             selectedDay: "Tous",
             selectedStages: new Set(), // Vide = toutes les scènes actives
-            searchQuery: ""
+            roFilter: "all",
+            searchQuery: "",
+            currentUser: null, // Pseudo actif (ex: "Alex")
+            firebaseReady: false,
+            allUsersData: {} // { "Alex": { nickname: "Alex", ratings: { bandId: 5 }, runningOrder: { bandId: true } } }
         };
 
         // Références DOM
         const dayFiltersEl = document.getElementById("day-filters");
+        const roFiltersEl = document.getElementById("ro-filters");
+        const myRoCountEl = document.getElementById("my-ro-count");
         const stageFiltersEl = document.getElementById("stage-filters");
         const stageSelectionHintEl = document.getElementById("stage-selection-hint");
         const searchInputEl = document.getElementById("search-input");
@@ -680,6 +771,15 @@
         const visibleCountEl = document.getElementById("visible-count");
         const totalCountEl = document.getElementById("total-count");
         const scrollTopBtn = document.getElementById("scroll-top-btn");
+        const profileBtn = document.getElementById("profile-btn");
+        const currentUserLabelEl = document.getElementById("current-user-label");
+        const syncDotEl = document.getElementById("sync-dot");
+        const userModalEl = document.getElementById("user-modal");
+        const closeModalBtn = document.getElementById("close-modal-btn");
+        const userFormEl = document.getElementById("user-form");
+        const nicknameInputEl = document.getElementById("nickname-input");
+        const existingUsersSectionEl = document.getElementById("existing-users-section");
+        const existingUsersListEl = document.getElementById("existing-users-list");
 
         // Utilitaires de texte et d'URL
         function escapeHtml(str) {
@@ -714,6 +814,168 @@
             return `https://fr.wikipedia.org/w/index.php?search=${query}`;
         }
 
+        function getBandKey(item) {
+            return `${item.day}__${item.stage}__${item.band}`
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "_");
+        }
+
+        function getUserDocId(nickname) {
+            return nickname
+                .trim()
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "_");
+        }
+
+        // Gestion de la modale & persistance Firestore
+        function openUserModal() {
+            renderExistingUsersInModal();
+            nicknameInputEl.value = state.currentUser || "";
+            userModalEl.classList.remove("hidden");
+            setTimeout(() => nicknameInputEl.focus(), 50);
+        }
+
+        function closeUserModal() {
+            userModalEl.classList.add("hidden");
+        }
+
+        function renderExistingUsersInModal() {
+            const users = Object.values(state.allUsersData);
+            if (users.length === 0) {
+                existingUsersSectionEl.classList.add("hidden");
+                return;
+            }
+            existingUsersSectionEl.classList.remove("hidden");
+            existingUsersListEl.innerHTML = users.map(u => {
+                const isCurrent = state.currentUser && getUserDocId(state.currentUser) === getUserDocId(u.nickname);
+                const roLen = Object.keys(u.runningOrder || {}).filter(k => u.runningOrder[k]).length;
+                return `
+                    <button type="button" data-pick-user="${escapeHtml(u.nickname)}" class="px-3 py-1.5 rounded-lg border text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${isCurrent ? "bg-red-600 text-white border-red-500" : "bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border-zinc-700"}">
+                        <span>${escapeHtml(u.nickname)}</span>
+                        <span class="text-[10px] opacity-75">(${roLen})</span>
+                    </button>
+                `;
+            }).join("");
+
+            existingUsersListEl.querySelectorAll("[data-pick-user]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectUserProfile(btn.getAttribute("data-pick-user"));
+                    closeUserModal();
+                });
+            });
+        }
+
+        async function selectUserProfile(rawNickname) {
+            const cleanName = rawNickname.trim();
+            if (!cleanName) return;
+            state.currentUser = cleanName;
+            currentUserLabelEl.textContent = cleanName;
+            const docId = getUserDocId(cleanName);
+            if (!state.allUsersData[docId]) {
+                state.allUsersData[docId] = { nickname: cleanName, ratings: {}, runningOrder: {} };
+                await saveCurrentUserData();
+            }
+            updateUI();
+        }
+
+        async function saveCurrentUserData() {
+            if (!state.currentUser || !state.firebaseReady || !auth.currentUser) return;
+            const docId = getUserDocId(state.currentUser);
+            const userPayload = state.allUsersData[docId] || {
+                nickname: state.currentUser,
+                ratings: {},
+                runningOrder: {}
+            };
+            try {
+                const ref = doc(db, "artifacts", appId, "public", "data", "festivaliers", docId);
+                await setDoc(ref, {
+                    nickname: userPayload.nickname,
+                    ratings: userPayload.ratings || {},
+                    runningOrder: userPayload.runningOrder || {},
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                console.error("Erreur sauvegarde Firestore:", err);
+            }
+        }
+
+        async function handleRateBand(bandKey, starValue) {
+            if (!state.currentUser) {
+                openUserModal();
+                return;
+            }
+            const docId = getUserDocId(state.currentUser);
+            if (!state.allUsersData[docId]) {
+                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {} };
+            }
+            const currentRating = state.allUsersData[docId].ratings?.[bandKey] || 0;
+            // Cliquer sur la même étoile retire la note
+            if (currentRating === starValue) {
+                delete state.allUsersData[docId].ratings[bandKey];
+            } else {
+                state.allUsersData[docId].ratings[bandKey] = starValue;
+            }
+            updateUI();
+            await saveCurrentUserData();
+        }
+
+        async function handleToggleRunningOrder(bandKey) {
+            if (!state.currentUser) {
+                openUserModal();
+                return;
+            }
+            const docId = getUserDocId(state.currentUser);
+            if (!state.allUsersData[docId]) {
+                state.allUsersData[docId] = { nickname: state.currentUser, ratings: {}, runningOrder: {} };
+            }
+            const currentVal = Boolean(state.allUsersData[docId].runningOrder?.[bandKey]);
+            if (currentVal) {
+                delete state.allUsersData[docId].runningOrder[bandKey];
+            } else {
+                state.allUsersData[docId].runningOrder[bandKey] = true;
+            }
+            updateUI();
+            await saveCurrentUserData();
+        }
+
+        // Initialisation Auth & Écoute temps réel Firestore
+        async function initFirebaseSync() {
+            try {
+                await signInAnonymously(auth);
+            } catch (err) {
+                console.error("Erreur Auth Anonyme:", err);
+                syncDotEl.className = "w-2 h-2 rounded-full bg-red-500";
+                return;
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (!user) return;
+                state.firebaseReady = true;
+                syncDotEl.className = "w-2 h-2 rounded-full bg-emerald-500";
+                syncDotEl.title = "Synchronisé en temps réel avec la bande";
+
+                const colRef = collection(db, "artifacts", appId, "public", "data", "festivaliers");
+                onSnapshot(colRef, (snapshot) => {
+                    const updatedMap = {};
+                    snapshot.forEach((docSnap) => {
+                        updatedMap[docSnap.id] = docSnap.data();
+                    });
+                    state.allUsersData = updatedMap;
+                    if (!userModalEl.classList.contains("hidden")) {
+                        renderExistingUsersInModal();
+                    }
+                    updateUI();
+                }, (error) => {
+                    console.error("Erreur écoute temps réel:", error);
+                    syncDotEl.className = "w-2 h-2 rounded-full bg-amber-500";
+                });
+            });
+        }
+
         // Rendu des boutons de filtre par Jour
         function renderDayFilters() {
             dayFiltersEl.innerHTML = DAYS_LIST.map(day => {
@@ -743,6 +1005,42 @@
                 });
             });
         }
+
+        // Rendu des filtres Running Order & Notes
+        function renderRoFilters() {
+            const myDocId = state.currentUser ? getUserDocId(state.currentUser) : null;
+            const myRoObj = myDocId && state.allUsersData[myDocId]?.runningOrder ? state.allUsersData[myDocId].runningOrder : {};
+            const myRoTotal = Object.keys(myRoObj).filter(k => myRoObj[k]).length;
+            if (myRoCountEl) myRoCountEl.textContent = myRoTotal;
+
+            roFiltersEl.innerHTML = RO_FILTERS_LIST.map(f => {
+                const isActive = state.roFilter === f.id;
+                const btnClasses = isActive
+                    ? "bg-red-600 text-white border-red-500 font-bold shadow-md shadow-red-950/50"
+                    : "bg-zinc-900/90 text-zinc-300 border-zinc-800 hover:bg-zinc-800 hover:text-white";
+                return `
+                    <button 
+                        type="button"
+                        data-ro-filter="${f.id}"
+                        class="ro-filter-btn shrink-0 lg:w-full text-left px-2.5 py-1.5 rounded-lg border text-[11px] font-medium transition cursor-pointer flex items-center justify-between ${btnClasses}"
+                    >
+                        <span class="truncate">${escapeHtml(f.label)}</span>
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".ro-filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const chosen = btn.getAttribute("data-ro-filter");
+                    if ((chosen === "my-ro" || chosen === "top-rated" || chosen === "unrated") && !state.currentUser) {
+                        openUserModal();
+                    }
+                    state.roFilter = chosen;
+                    updateUI();
+                });
+            });
+        }
+
         // Rendu des boutons de filtre par Scène (sélection multiple sans décalage)
         function renderStageFilters() {
             const hasSelectedStages = state.selectedStages.size > 0;
@@ -809,21 +1107,37 @@
         // Rendu principal du line-up filtré
         function renderLineup() {
             const normQuery = normalizeText(state.searchQuery.trim());
+            const myDocId = state.currentUser ? getUserDocId(state.currentUser) : null;
+            const myUserObj = myDocId ? state.allUsersData[myDocId] : null;
+            const allUsersList = Object.values(state.allUsersData);
 
             const filtered = LINEUP_DATA.filter(item => {
+                const bKey = getBandKey(item);
                 const matchDay = state.selectedDay === "Tous" || item.day === state.selectedDay;
                 const matchStage = state.selectedStages.size === 0 || state.selectedStages.has(item.stage);
                 const matchQuery = !normQuery || 
                     normalizeText(item.band).includes(normQuery) || 
                     normalizeText(item.style).includes(normQuery) ||
                     normalizeText(item.song).includes(normQuery);
-                return matchDay && matchStage && matchQuery;
+
+                let matchRo = true;
+                if (state.roFilter === "my-ro") {
+                    matchRo = Boolean(myUserObj?.runningOrder?.[bKey]);
+                } else if (state.roFilter === "group-ro") {
+                    matchRo = allUsersList.some(u => Boolean(u.runningOrder?.[bKey]));
+                } else if (state.roFilter === "top-rated") {
+                    matchRo = (myUserObj?.ratings?.[bKey] || 0) >= 4;
+                } else if (state.roFilter === "unrated") {
+                    matchRo = !(myUserObj?.ratings?.[bKey]);
+                }
+
+                return matchDay && matchStage && matchQuery && matchRo;
             });
 
             visibleCountEl.textContent = filtered.length;
 
             // Afficher ou masquer le bouton Réinitialiser
-            const hasActiveFilter = state.selectedDay !== "Tous" || state.selectedStages.size > 0 || state.searchQuery.trim() !== "";
+            const hasActiveFilter = state.selectedDay !== "Tous" || state.selectedStages.size > 0 || state.roFilter !== "all" || state.searchQuery.trim() !== "";
             resetFiltersBtn.classList.toggle("hidden", !hasActiveFilter);
             clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
 
@@ -855,12 +1169,53 @@
 
                     const cfg = STAGES_CONFIG[stageName];
                     const cardsHtml = stageBands.map(item => {
+                        const bKey = getBandKey(item);
                         const ytUrl = buildYoutubeSearchUrl(item.band);
                         const dzUrl = buildDeezerSearchUrl(item.band);
                         const wikiUrl = buildWikipediaSearchUrl(item.band);
-                        const headlinerRing = item.headliner
-                            ? "border-zinc-700/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800/70"
-                            : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
+
+                        // Données multi-utilisateurs pour ce groupe
+                        const myRating = myUserObj?.ratings?.[bKey] || 0;
+                        const isInMyRo = Boolean(myUserObj?.runningOrder?.[bKey]);
+                        const roFans = allUsersList
+                            .filter(u => Boolean(u.runningOrder?.[bKey]))
+                            .map(u => u.nickname);
+                        const ratingsValues = allUsersList
+                            .map(u => u.ratings?.[bKey])
+                            .filter(val => typeof val === "number" && val > 0);
+                        const avgRating = ratingsValues.length > 0
+                            ? (ratingsValues.reduce((a, b) => a + b, 0) / ratingsValues.length).toFixed(1)
+                            : null;
+
+                        const starsHtml = [1, 2, 3, 4, 5].map(star => {
+                            const active = star <= myRating;
+                            return `
+                                <button 
+                                    type="button" 
+                                    data-rate-key="${bKey}" 
+                                    data-rate-val="${star}"
+                                    title="Noter ${star}/5"
+                                    class="rate-star-btn p-0.5 transition transform hover:scale-110 cursor-pointer ${active ? "text-amber-400" : "text-zinc-700 hover:text-amber-300/70"}"
+                                >
+                                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </button>
+                            `;
+                        }).join("");
+
+                        const fansBadgesHtml = roFans.length > 0
+                            ? `<div class="flex flex-wrap items-center gap-1 mt-1">
+                                ${roFans.map(nick => {
+                                    const isMe = state.currentUser && getUserDocId(nick) === myDocId;
+                                    return `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold ${isMe ? "bg-red-600/25 text-red-300 border border-red-500/40" : "bg-zinc-800 text-zinc-300 border border-zinc-700"}">${escapeHtml(nick)}</span>`;
+                                }).join("")}
+                               </div>`
+                            : "";
+
+                        const headlinerRing = isInMyRo
+                            ? "border-red-500/70 bg-gradient-to-br from-red-950/30 via-zinc-900 to-zinc-900 shadow-sm shadow-red-950/30"
+                            : item.headliner
+                                ? "border-zinc-700/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800/70"
+                                : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
 
                         return `
                             <article class="group rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between gap-2 transition-colors hover:border-zinc-600">
@@ -876,7 +1231,27 @@
                                         ${escapeHtml(item.style)}
                                     </p>
                                 </div>
-                                <!-- Ligne 2 : Boutons d'action -->
+
+                                <!-- Ligne 2 : Notes 1-5★ + Sélection Running Order -->
+                                <div class="pt-1.5 border-t border-zinc-800/70 space-y-1">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <div class="flex items-center gap-0.5" title="Ta note (clique pour noter)">
+                                            ${starsHtml}
+                                            ${avgRating ? `<span class="ml-1 text-[10px] font-bold text-amber-400/90 tabular-nums" title="Moyenne de la bande (${ratingsValues.length} vote${ratingsValues.length > 1 ? "s" : ""})">${avgRating}★</span>` : ""}
+                                        </div>
+                                        <button 
+                                            type="button"
+                                            data-ro-key="${bKey}"
+                                            title="${isInMyRo ? "Retirer de mon Running Order" : "Ajouter à mon Running Order"}"
+                                            class="toggle-ro-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500 shadow-sm" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}"
+                                        >
+                                            <span>${isInMyRo ? "✓ Mon RO" : "+ RO"}</span>
+                                        </button>
+                                    </div>
+                                    ${fansBadgesHtml}
+                                </div>
+
+                                <!-- Ligne 3 : Boutons d'action -->
                                 <div class="flex items-center gap-1 pt-1.5 border-t border-zinc-800/70">
                                     <a 
                                         href="${wikiUrl}" 
@@ -957,11 +1332,25 @@
             });
 
             lineupContainerEl.innerHTML = htmlOutput;
+
+            // Attacher les événements étoiles & Running Order après rendu
+            document.querySelectorAll(".rate-star-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    handleRateBand(btn.getAttribute("data-rate-key"), Number(btn.getAttribute("data-rate-val")));
+                });
+            });
+
+            document.querySelectorAll(".toggle-ro-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    handleToggleRunningOrder(btn.getAttribute("data-ro-key"));
+                });
+            });
         }
 
         // Mise à jour globale de l'interface
         function updateUI() {
             renderDayFilters();
+            renderRoFilters();
             renderStageFilters();
             renderLineup();
         }
@@ -970,12 +1359,24 @@
         function resetAllFilters() {
             state.selectedDay = "Tous";
             state.selectedStages.clear();
+            state.roFilter = "all";
             state.searchQuery = "";
             searchInputEl.value = "";
             updateUI();
         }
 
         // Écouteurs d'événements
+        profileBtn.addEventListener("click", openUserModal);
+        closeModalBtn.addEventListener("click", closeUserModal);
+        userModalEl.addEventListener("click", (e) => {
+            if (e.target === userModalEl) closeUserModal();
+        });
+        userFormEl.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            await selectUserProfile(nicknameInputEl.value);
+            closeUserModal();
+        });
+
         searchInputEl.addEventListener("input", (e) => {
             state.searchQuery = e.target.value;
             renderLineup();
@@ -1011,6 +1412,7 @@
         const cdSecsEl = document.getElementById("cd-secs");
 
         function updateCountdown() {
+            if (!cdDaysEl || !cdHoursEl || !cdMinsEl || !cdSecsEl) return;
             const diff = HELLFEST_START - Date.now();
             if (diff <= 0) {
                 cdDaysEl.textContent = "00";
@@ -1036,6 +1438,7 @@
         // Initialisation au chargement
         totalCountEl.textContent = LINEUP_DATA.length;
         updateUI();
+        initFirebaseSync();
     </script>
 </body>
 </html>
