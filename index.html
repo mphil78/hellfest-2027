@@ -9,8 +9,8 @@
     <link rel="apple-touch-icon" href="https://cdn.brandfetch.io/hellfest.fr/w/400/h/400/theme/dark/icon.jpeg">
     <script>
         (function() {
-            // Repli SVG sculpté reproduisant le monogramme H en pierre biseautée
-            const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='st' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e7dec8'/%3E%3Cstop offset='55%25' stop-color='%23b8aa8e'/%3E%3Cstop offset='100%25' stop-color='%236e6350'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='12' fill='%23050505'/%3E%3Cpath d='M10 6 C18 14 20 22 20 27 L4 21 C8 28 8 36 4 43 L20 37 C20 42 18 50 10 58 L27 58 C24 50 24 42 26 37 L38 37 C40 42 40 50 37 58 L54 58 C46 50 44 42 44 37 L60 43 C56 36 56 28 60 21 L44 27 C44 22 46 14 54 6 L37 6 C40 14 40 22 38 27 L26 27 C24 22 24 14 27 6 Z' fill='url(%23st)' stroke='%234a4134' stroke-width='1'/%3E%3Cpath d='M20 32 L44 32 M25 27 L25 37 M39 27 L39 37' stroke='%233d352a' stroke-width='1.5'/%3E%3C/svg%3E";
+            // Repli SVG fidèle au monogramme H Hellfest jaune-vert griffé
+            const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307140d'/%3E%3Cpath d='M16 10 L27 11 L26 24 L38 24 L37 11 L48 10 L46 25 L56 23 L54 39 L46 37 L48 54 L37 53 L38 38 L26 38 L27 53 L16 54 L18 37 L10 39 L8 23 L18 25 Z' fill='%23050505' stroke='%23050505' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 12 L25 13 L24 25.5 L40 25.5 L39 13 L46 12 L44.5 26.5 L54 25 L52.5 37 L44.5 35.5 L46 52 L39 51 L40 36.5 L24 36.5 L25 51 L18 52 L19.5 35.5 L11.5 37 L10 25 L19.5 26.5 Z' fill='%23cef716'/%3E%3Cpath d='M21 15 L23 23 M42 15 L41 23 M14 31 L50 31 M21 41 L23 49 M42 41 L41 49' stroke='%230a180e' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='3 4'/%3E%3C/svg%3E";
             const candidates = [
                 "https://cdn.brandfetch.io/hellfest.fr/w/400/h/400/theme/dark/icon.jpeg",
                 "https://cdn.brandfetch.io/hellfest.fr/w/180/h/180/icon.jpeg"
@@ -56,7 +56,6 @@
         .font-metal {
             font-family: 'Cinzel', serif;
         }
-        /* Scrollbar élégante */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -71,7 +70,6 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #dc2626;
         }
-        /* Masquer scrollbar horizontale tout en gardant le scroll */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -79,7 +77,6 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Curseur drag-to-scroll */
         .stages-track {
             cursor: grab;
         }
@@ -96,12 +93,11 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-600 selection:text-white">
 
-    <!-- EN-TÊTE RESPONSIVE (OPTIMISÉ SMARTPHONE & DESKTOP) -->
+    <!-- EN-TÊTE RESPONSIVE -->
     <header class="border-b border-zinc-800/80 bg-zinc-950/95 backdrop-blur-md">
         <div class="w-full mx-auto px-2.5 sm:px-3 lg:px-0 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3 lg:pr-3">
             <!-- Bloc Gauche : Logo + Compte à rebours -->
             <div class="flex items-center justify-between sm:justify-start w-full sm:w-auto gap-2 sm:gap-4 shrink-0">
-                <!-- Conteneur de la largeur exacte de la colonne de filtres sur desktop -->
                 <div class="lg:w-56 xl:w-60 shrink-0 flex items-center justify-start lg:justify-center lg:px-3">
                     <a href="https://hellfest.fr" target="_blank" rel="noopener noreferrer" class="block w-28 sm:w-36 lg:w-40 shrink-0 group" title="Site officiel Hellfest">
                         <img 
@@ -154,7 +150,6 @@
                     </button>
                 </div>
 
-                <!-- Bouton ouverture tiroir Filtres sur mobile/tablette -->
                 <button 
                     type="button" 
                     id="mobile-filters-toggle"
@@ -171,9 +166,9 @@
 
             <!-- Bloc Droite : Profil + Compteur -->
             <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2 sm:gap-3 shrink-0">
-                <!-- Profil / Pseudo Multi-Utilisateurs -->
                 <button id="profile-btn" type="button" class="flex-1 sm:flex-initial inline-flex items-center justify-center sm:justify-start gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 hover:border-red-500/60 text-xs font-semibold text-zinc-200 transition cursor-pointer">
                     <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0" title="Connexion temps réel"></span>
+                    <span id="sync-status-label" class="text-[10px] font-bold uppercase tracking-wider text-amber-400 shrink-0">Sync</span>
                     <span class="text-zinc-400 hidden sm:inline">Festivalier :</span>
                     <span id="current-user-label" class="font-bold text-white truncate max-w-[130px] sm:max-w-none">Choisir un pseudo</span>
                     <svg class="w-3.5 h-3.5 text-zinc-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
@@ -203,7 +198,6 @@
                 </button>
             </div>
 
-            <!-- Liste des festivaliers déjà actifs -->
             <div id="existing-users-section" class="hidden space-y-2">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Reprendre un profil existant :</div>
                 <div id="existing-users-list" class="flex flex-wrap gap-1.5"></div>
@@ -228,16 +222,14 @@
         </div>
     </div>
 
-    <!-- CONTENEUR PRINCIPAL : SIDEBAR FILTRES À GAUCHE + LINE-UP À DROITE -->
+    <!-- CONTENEUR PRINCIPAL -->
     <div class="flex-1 w-full flex flex-col lg:flex-row items-start relative">
 
-        <!-- FOND ASSOMBRI MOBILE QUAND LE TIROIR DE FILTRES EST OUVERT -->
         <div id="mobile-filters-backdrop" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-xs lg:hidden"></div>
 
-        <!-- BARRE LATÉRALE DE FILTRES (TIROIR COULISSANT SUR MOBILE, COLONNE FIXE SUR DESKTOP) -->
+        <!-- BARRE LATÉRALE DE FILTRES -->
         <aside id="filters-sidebar" class="fixed inset-y-0 left-0 z-50 w-[84vw] max-w-xs -translate-x-full transition-transform duration-300 ease-out lg:translate-x-0 lg:static lg:z-20 lg:w-56 xl:w-60 shrink-0 lg:sticky lg:top-0 lg:max-h-screen overflow-y-auto bg-zinc-950 border-r border-zinc-800/90 p-3.5 lg:p-3 space-y-3.5 lg:space-y-3 shadow-2xl lg:shadow-none">
             
-            <!-- Titre, Reset & Bouton Fermer Mobile -->
             <div class="h-7 flex items-center justify-between gap-2 pb-1 lg:pb-0">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-300 lg:text-zinc-400 flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,9 +250,7 @@
             <!-- Sélecteur de Jours -->
             <div class="space-y-1.5 pt-2 border-t border-zinc-900">
                 <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Jours</div>
-                <div id="day-filters" class="flex flex-col gap-1" role="group" aria-label="Filtrer par jour">
-                    <!-- Généré dynamiquement -->
-                </div>
+                <div id="day-filters" class="flex flex-col gap-1" role="group" aria-label="Filtrer par jour"></div>
             </div>
 
             <!-- Filtres Running Order, Notes & Poubelle -->
@@ -272,10 +262,7 @@
                         <span id="my-trash-count" title="Groupes masqués dans ma poubelle" class="hidden text-[10px] font-bold px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">🗑 0</span>
                     </div>
                 </div>
-                <div id="ro-filters" class="flex flex-col gap-1">
-                    <!-- Généré dynamiquement -->
-                </div>
-                <!-- Interrupteur toujours affiché pour éviter tout saut vertical du menu Scènes -->
+                <div id="ro-filters" class="flex flex-col gap-1"></div>
                 <button type="button" id="show-trash-inline-wrapper" role="switch" aria-checked="false" class="mt-1.5 w-full flex items-center justify-between gap-2 px-2.5 py-2 lg:py-1.5 rounded-lg bg-zinc-900/80 hover:bg-zinc-900 border border-zinc-800 cursor-pointer select-none transition">
                     <span class="text-xs lg:text-[11px] font-medium text-zinc-300 leading-tight text-left">Afficher masqués (grisé)</span>
                     <span id="show-trash-inline-track" class="relative inline-flex items-center w-9 h-5 rounded-full bg-zinc-700 border border-zinc-600/80 transition-colors shrink-0">
@@ -284,18 +271,15 @@
                 </button>
             </div>
 
-            <!-- Sélecteur de Scènes (sélection multiple) -->
+            <!-- Sélecteur de Scènes -->
             <div class="space-y-1.5 pt-2 border-t border-zinc-900">
                 <div class="flex items-center justify-between gap-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Scènes</span>
                     <span id="stage-selection-hint" class="text-[11px] text-zinc-500 font-normal whitespace-nowrap">(multi)</span>
                 </div>
-                <div id="stage-filters" class="grid grid-cols-2 gap-1" role="group" aria-label="Filtrer par scène">
-                    <!-- Généré dynamiquement -->
-                </div>
+                <div id="stage-filters" class="grid grid-cols-2 gap-1" role="group" aria-label="Filtrer par scène"></div>
             </div>
 
-            <!-- Bouton de validation rapide dans le tiroir mobile -->
             <div class="pt-2 lg:hidden sticky bottom-0 bg-zinc-950 pb-1">
                 <button type="button" id="apply-mobile-filters" class="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition cursor-pointer shadow-lg shadow-red-950/50">
                     Voir les groupes
@@ -304,9 +288,9 @@
 
         </aside>
 
-        <!-- CONTENU PRINCIPAL : AFFICHE DU LINE-UP -->
+        <!-- CONTENU PRINCIPAL -->
         <div class="flex-1 min-w-0 w-full overflow-x-clip">
-            <!-- BARRE D'ACCÈS RAPIDE AUX SCÈNES (STICKY EN HAUT, SANS RECOUVRIR LES CARTES) -->
+            <!-- BARRE D'ACCÈS RAPIDE AUX SCÈNES -->
             <div id="stage-jump-bar" class="sticky top-0 z-30 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/90 px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
                 <button 
                     type="button" 
@@ -317,9 +301,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
 
-                <div id="stage-jump-pills" class="flex-1 flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto no-scrollbar px-1">
-                    <!-- Pilules de saut rapide générées dynamiquement -->
-                </div>
+                <div id="stage-jump-pills" class="flex-1 flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
 
                 <div class="flex items-center gap-2 shrink-0">
                     <span class="hidden 2xl:inline-flex items-center gap-1 text-[10px] text-zinc-500" title="Tu peux aussi attraper la grille avec la souris et glisser horizontalement">
@@ -338,7 +320,7 @@
                 </div>
             </div>
 
-            <!-- Bandeau d'information en mode Poubelle -->
+            <!-- Bandeau Poubelle -->
             <div id="trash-banner" class="hidden mx-3 sm:mx-5 mt-3.5 px-3.5 py-2.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2 text-zinc-300">
                     <span class="text-base">🗑️</span>
@@ -349,11 +331,9 @@
                 </button>
             </div>
 
-            <main id="lineup-container" class="w-full px-3 sm:px-5 py-3.5 space-y-6">
-                <!-- Généré dynamiquement par JavaScript -->
-            </main>
+            <main id="lineup-container" class="w-full px-3 sm:px-5 py-3.5 space-y-6"></main>
 
-            <!-- ÉTAT VIDE (AUCUN RÉSULTAT) -->
+            <!-- ÉTAT VIDE -->
             <div id="empty-state" class="hidden max-w-xl mx-auto px-4 py-20 text-center">
                 <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-500">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -413,143 +393,252 @@
                 badge: "bg-red-500/15 text-red-400 border-red-500/30",
                 dot: "bg-red-500",
                 borderAccent: "border-l-red-500",
-                pillActive: "bg-red-600 text-white border-red-500"
+                pillActive: "bg-red-600 text-white border-red-500",
+                headlinerHighlight: "border-red-500/90 bg-gradient-to-br from-red-600/45 via-red-900/50 to-red-950/35 hover:from-red-600/55 hover:via-red-900/60 shadow-md shadow-red-950/50"
             },
             "MAINSTAGE 2": {
                 badge: "bg-orange-500/15 text-orange-400 border-orange-500/30",
                 dot: "bg-orange-500",
                 borderAccent: "border-l-orange-500",
-                pillActive: "bg-orange-600 text-white border-orange-500"
+                pillActive: "bg-orange-600 text-white border-orange-500",
+                headlinerHighlight: "border-orange-500/90 bg-gradient-to-br from-orange-600/45 via-orange-900/50 to-orange-950/35 hover:from-orange-600/55 hover:via-orange-900/60 shadow-md shadow-orange-950/50"
             },
             "WARZONE": {
                 badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
                 dot: "bg-amber-400",
                 borderAccent: "border-l-amber-400",
-                pillActive: "bg-amber-600 text-white border-amber-500"
+                pillActive: "bg-amber-600 text-white border-amber-500",
+                headlinerHighlight: "border-amber-400/90 bg-gradient-to-br from-amber-500/45 via-amber-900/50 to-amber-950/35 hover:from-amber-500/55 hover:via-amber-900/60 shadow-md shadow-amber-950/50"
             },
             "RIOT": {
                 badge: "bg-lime-500/15 text-lime-400 border-lime-500/30",
                 dot: "bg-lime-500",
                 borderAccent: "border-l-lime-500",
-                pillActive: "bg-lime-600 text-white border-lime-500"
+                pillActive: "bg-lime-600 text-white border-lime-500",
+                headlinerHighlight: "border-lime-500/90 bg-gradient-to-br from-lime-600/45 via-lime-900/50 to-lime-950/35 hover:from-lime-600/55 hover:via-lime-900/60 shadow-md shadow-lime-950/50"
             },
             "VALLEY": {
                 badge: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
                 dot: "bg-emerald-500",
                 borderAccent: "border-l-emerald-500",
-                pillActive: "bg-emerald-600 text-white border-emerald-500"
+                pillActive: "bg-emerald-600 text-white border-emerald-500",
+                headlinerHighlight: "border-emerald-500/90 bg-gradient-to-br from-emerald-600/45 via-emerald-900/50 to-emerald-950/35 hover:from-emerald-600/55 hover:via-emerald-900/60 shadow-md shadow-emerald-950/50"
             },
             "ABYSS": {
                 badge: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
                 dot: "bg-cyan-500",
                 borderAccent: "border-l-cyan-500",
-                pillActive: "bg-cyan-600 text-white border-cyan-500"
+                pillActive: "bg-cyan-600 text-white border-cyan-500",
+                headlinerHighlight: "border-cyan-500/90 bg-gradient-to-br from-cyan-600/45 via-cyan-900/50 to-cyan-950/35 hover:from-cyan-600/55 hover:via-cyan-900/60 shadow-md shadow-cyan-950/50"
             },
             "ALTAR": {
                 badge: "bg-rose-500/15 text-rose-400 border-rose-500/30",
                 dot: "bg-rose-500",
                 borderAccent: "border-l-rose-500",
-                pillActive: "bg-rose-600 text-white border-rose-500"
+                pillActive: "bg-rose-600 text-white border-rose-500",
+                headlinerHighlight: "border-rose-500/90 bg-gradient-to-br from-rose-600/45 via-rose-900/50 to-rose-950/35 hover:from-rose-600/55 hover:via-rose-900/60 shadow-md shadow-rose-950/50"
             },
             "FORGE": {
                 badge: "bg-sky-500/15 text-sky-400 border-sky-500/30",
                 dot: "bg-sky-500",
                 borderAccent: "border-l-sky-500",
-                pillActive: "bg-sky-600 text-white border-sky-500"
+                pillActive: "bg-sky-600 text-white border-sky-500",
+                headlinerHighlight: "border-sky-500/90 bg-gradient-to-br from-sky-600/45 via-sky-900/50 to-sky-950/35 hover:from-sky-600/55 hover:via-sky-900/60 shadow-md shadow-sky-950/50"
             },
             "TEMPLE": {
                 badge: "bg-purple-500/15 text-purple-400 border-purple-500/30",
                 dot: "bg-purple-500",
                 borderAccent: "border-l-purple-500",
-                pillActive: "bg-purple-600 text-white border-purple-500"
+                pillActive: "bg-purple-600 text-white border-purple-500",
+                headlinerHighlight: "border-purple-500/90 bg-gradient-to-br from-purple-600/45 via-purple-900/50 to-purple-950/35 hover:from-purple-600/55 hover:via-purple-900/60 shadow-md shadow-purple-950/50"
             },
             "CRYPT": {
                 badge: "bg-indigo-500/15 text-indigo-400 border-indigo-500/30",
                 dot: "bg-indigo-500",
                 borderAccent: "border-l-indigo-500",
-                pillActive: "bg-indigo-600 text-white border-indigo-500"
+                pillActive: "bg-indigo-600 text-white border-indigo-500",
+                headlinerHighlight: "border-indigo-500/90 bg-gradient-to-br from-indigo-600/45 via-indigo-900/50 to-indigo-950/35 hover:from-indigo-600/55 hover:via-indigo-900/60 shadow-md shadow-indigo-950/50"
             }
         };
 
         const STAGE_ORDER = Object.keys(STAGES_CONFIG);
 
+        // Noms complets des pays pour les infobulles au survol des drapeaux
+        const COUNTRY_NAMES = {
+            us: "États-Unis",
+            gb: "Royaume-Uni",
+            fr: "France",
+            ca: "Canada",
+            se: "Suède",
+            no: "Norvège",
+            fi: "Finlande",
+            de: "Allemagne",
+            au: "Australie",
+            jp: "Japon",
+            nl: "Pays-Bas",
+            ch: "Suisse",
+            be: "Belgique",
+            at: "Autriche",
+            is: "Islande",
+            ie: "Irlande",
+            pl: "Pologne",
+            gr: "Grèce",
+            it: "Italie",
+            es: "Espagne",
+            dk: "Danemark",
+            cz: "Tchéquie",
+            ua: "Ukraine",
+            mx: "Mexique",
+            cl: "Chili",
+            nz: "Nouvelle-Zélande",
+            il: "Israël",
+            ir: "Iran",
+            re: "La Réunion",
+            ru: "Russie",
+            pt: "Portugal",
+            by: "Biélorussie",
+            int: "International"
+        };
+
+        // Pays d'origine des 308 groupes
+        const BAND_COUNTRIES = {
+            "Blink-182": "us", "Turnstile": "us", "Simple Plan": "ca", "Billy Talent": "ca", "The Interrupters": "us",
+            "Mötley Crüe": "us", "Europe": "se", "Carpenter Brut": "fr", "British Lion": "gb", "Gyasi": "us",
+            "Body Count feat. Ice-T": "us", "Speed": "au", "Showing Teeth": "fr", "Ho99o9": "us", "Frenzee": "gr",
+            "The Exploited": "gb", "The Toy Dolls": "gb", "GBH": "gb", "Discharge": "gb", "Skinhead": "us",
+            "King Gizzard & The Lizard Wizard": "au", "16 Horsepower": "us", "Dinosaur Jr.": "us", "Frankie and the Witch Fingers": "us", "Fomies": "ch",
+            "The Mars Volta": "us", "Mono": "jp", "Caspian": "us", "We Lost The Sea": "au", "Lost In Kyiv": "fr",
+            "Death To All": "us", "Benediction": "gb", "Sinister 90": "nl", "Nunslaughter": "us", "Jungle Rot": "us",
+            "Therion": "se", "Symphony X": "us", "Metal Church": "us", "Armored Saint": "us", "Vindicta": "fr",
+            "Dimmu Borgir": "no", "Cradle of Filth": "gb", "Ved Buens Ende": "no", "Sigh": "jp", "Ruïm": "no",
+            "Triptykon": "ch", "Paradise Lost": "gb", "Moonspell": "pt", "Corpus Delicti": "fr", "Zetra": "gb",
+            "Parkway Drive": "au", "Lorna Shore": "us", "Motionless In White": "us", "I Prevail": "us", "Dayseeker": "us",
+            "From Ashes To New": "us", "Static Dress": "gb", "Asava": "fr", "Marilyn Manson": "us", "Mass Hysteria": "fr",
+            "Killswitch Engage": "us", "Ghostemane": "us", "Static-X": "us", "Daughtry": "us", "Cage Fight": "gb",
+            "Cenobia": "fr", "Kanine": "fr", "Sick Of It All": "us", "Agnostic Front": "us", "Madball": "us",
+            "Warzone": "us", "Murphy's Law": "us", "Shutdown": "us", "Krimewatch": "us", "Headbussa": "fr",
+            "Bad Religion": "us", "Millencolin": "se", "Burning Heads": "fr", "Angel Du$t": "us", "H2O": "us",
+            "The Paradox": "us", "Dirty Fonzy": "fr", "Condkoi": "fr", "Merville": "fr", "Rival Sons": "us",
+            "Blue Öyster Cult": "us", "Me And That Man": "pl", "Monkeys On Mars": "nl", "Nebula": "us", "Dool": "nl",
+            "7 Weeks": "fr", "Moundrag": "fr", "Damantra": "fr", "Kylesa": "us", "Magma": "fr",
+            "YOB": "us", "Monolord": "se", "The Barbarians of California": "us", "Failure": "us", "Doodseskader": "be",
+            "Alias": "ca", "Verdun": "fr", "Napalm Death": "gb", "Brujeria": "mx", "Pig Destroyer": "us",
+            "Exhumed": "us", "Nekrogoblikon": "us", "Party Cannon": "gb", "Extermination Dismemberment": "by", "Brutal Sphincter": "be",
+            "Excrementory Grindfuckers": "de", "Coroner": "ch", "Nailbomb": "us", "Forbidden": "us", "Gwar": "us",
+            "Vio-lence": "us", "Heart Attack": "fr", "Witches": "fr", "Void": "us", "Anthares": "fr",
+            "Ensiferum": "fi", "Primordial": "ie", "dArtagnan": "de", "Finntroll": "fi", "Miracle of Sound": "ie",
+            "In The Woods…": "no", "Finsterforst": "de", "Nemuer": "cz", "Ravn": "fr", "Enslaved": "no",
+            "Sólstafir": "is", "Der Weg Einer Freiheit": "de", "Harakiri For The Sky": "at", "Múr": "is", "Ellende": "at",
+            "Enisum": "it", "Decline of the I": "fr", "Aetheria Conscientia": "fr", "Faith No More": "us", "The Prodigy": "gb",
+            "Down": "us", "Primus": "us", "Sevendust": "us", "Basement": "gb", "Gideon": "us",
+            "Violent Vira": "us", "Imparfait": "fr", "Judas Priest": "gb", "Slash": "us", "Bruce Dickinson": "gb",
+            "Tom Morello": "us", "Blue Medusa": "us", "Sanctuary": "us", "Dogma": "int", "High Power": "fr",
+            "Youth Of Today": "us", "Very Special Guest": "int", "Comeback Kid": "ca", "Terror": "us", "CIV": "us",
+            "Locked Shut": "us", "Xcomm": "fr", "Cobra": "fr", "Initiate": "us", "IDLES": "gb",
+            "Viagra Boys": "se", "High Vis": "gb", "Jehnny Beth": "fr", "Gans": "gb", "Knives": "gb",
+            "Cowboy Hunters": "gb", "Mannequin Death Squad": "au", "Supersobre": "fr", "Graveyard": "se", "Slomosa": "no",
+            "Earth": "us", "King Buffalo": "us", "Bongzilla": "us", "Sasquatch": "us", "Hippie Death Cult": "us",
+            "Komodor": "fr", "Doom! Noo Yelbek": "fr", "Neurosis": "us", "Envy": "jp", "Boris": "jp",
+            "Dälek": "us", "Gatta Morta": "fr", "Black Breath": "us", "Truck Violence": "ca", "Queen(ares)": "fr",
+            "Clegane": "fr", "Children Of Bodom": "fi", "Arch Enemy": "se", "Insomnium": "fi", "Decessus": "cl",
+            "Aephanemer": "fr", "Misanthrope": "fr", "Brymir": "fi", "Nyktophobia": "de", "Naraka": "fr",
+            "U.D.O": "de", "Michael Schenker": "de", "Crucified Barbara": "se", "Grave Digger": "de", "Insidias": "fr",
+            "The Night Eternal": "de", "Liv Sin": "se", "The Virgos": "fr", "Deadly Dust": "fr", "Emperor": "no",
+            "Venom": "gb", "Carpathian Forest": "no", "Master's Hammer": "cz", "Austere": "au", "Darvaza": "no",
+            "Svarttjern": "no", "Dépérir": "fr", "Galibot": "fr", "Perturbator": "fr", "Samael": "ch",
+            "Lord of the Lost": "de", "Combichrist": "no", "Lebanon Hanover": "gb", "Horskh": "fr", "Silver Dust": "ch",
+            "Your Inland Empire": "fr", "Divine Shade": "fr", "Gojira": "fr", "Landmvrks": "fr", "Pleymo": "fr",
+            "Rise of the Northstar": "fr", "Novelists": "fr", "Loudblast": "fr", "TSS": "fr", "Spleen": "fr",
+            "Evanescence": "us", "Bullet For My Valentine": "gb", "Staind": "us", "Grandson": "ca", "Highly Suspect": "us",
+            "Hot Milk": "gb", "DeathbyRomy": "us", "The Dark.fm": "us", "Converge": "us", "Poison The Well": "us",
+            "Walls Of Jericho": "us", "Sunami": "us", "Big Ass Truck I.E.": "us", "Fuming Mouth": "us", "Babe Haven": "us",
+            "Crowquill": "us", "Tagada Jones": "fr", "Les Wampas": "fr", "Les Sheriff": "fr", "La Ruda": "fr",
+            "Stinky Toys": "fr", "Krav Boca": "fr", "Prisonnier du Temps": "fr", "Crover": "fr", "Cops": "fr",
+            "Clutch": "us", "Fu Manchu": "us", "John Garcia": "us", "Messa": "it", "Blackwater Holylight": "us",
+            "Witchthroat Serpent": "fr", "Jack and the Bearded Fishermen": "fr", "Witchorious": "fr", "Brutus": "be", "Anna Von Hausswolff": "se",
+            "Emma Ruth Rundle": "us", "Oathbreaker": "be", "A.A. Williams": "gb", "Earth Tongue": "nz", "Sarāb": "fr",
+            "Witch Fever": "gb", "Orbit Culture": "se", "Nile": "us", "Incantation": "us", "Cryptopsy": "ca",
+            "Vitriol": "us", "Celestial Sanctuary": "gb", "Antichrist Siege Machine": "us", "Tanork": "fr", "Kreator": "de",
+            "Overkill": "us", "Destruction": "de", "Carnivore A.D.": "us", "Hellripper": "gb", "Inhuman Nature": "gb",
+            "Devastator": "gb", "Lomor": "re", "Watain": "se", "Belphegor": "at", "Melechesh": "il",
+            "Seth": "fr", "From The Vastland": "ir", "Malphas": "ch", "Baphy": "fr", "Les Bâtards du Roi": "fr",
+            "Katatonia": "se", "Dark Tranquillity": "se", "Swallow The Sun": "fi", "Plini": "au", "Novembers Doom": "us",
+            "Abyssic": "no", "Nature Morte": "fr", "Midsummer Blaze": "fr"
+        };
+
+        function getBandFlagHtml(bandName) {
+            const code = BAND_COUNTRIES[bandName] || "int";
+            const countryLabel = COUNTRY_NAMES[code] || "International";
+            if (code === "int") {
+                return `<span class="inline-flex items-center justify-center text-[11px] leading-none shrink-0" title="Pays : ${escapeHtml(countryLabel)}">🌍</span>`;
+            }
+            return `<img src="https://flagcdn.com/w20/${code}.png" srcset="https://flagcdn.com/w40/${code}.png 2x" alt="${escapeHtml(countryLabel)}" title="Pays : ${escapeHtml(countryLabel)}" class="inline-block w-3.5 h-2.5 object-cover rounded-[2px] border border-zinc-700/80 shrink-0" loading="lazy">`;
+        }
+
         // Base de données exhaustive du Line-Up Hellfest 2027 (308 groupes)
-        // headliner: true pour les 2 premiers noms majeurs par scène
         const LINEUP_DATA = [
             // ================= JEUDI 17 JUIN =================
-            // MAINSTAGE 1
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Blink-182", style: "Pop Punk / Punk Rock", song: "All the Small Things", headliner: true },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Turnstile", style: "Hardcore Punk / Alt-Rock", song: "BLACKOUT", headliner: true },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Simple Plan", style: "Pop Punk", song: "Welcome to My Life" },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "Billy Talent", style: "Punk Rock / Post-Hardcore", song: "Red Flag" },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 1", band: "The Interrupters", style: "Ska Punk", song: "She's Kerosene" },
 
-            // MAINSTAGE 2
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Mötley Crüe", style: "Glam Metal / Hard Rock", song: "Kickstart My Heart", headliner: true },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Europe", style: "Hard Rock / Glam Metal", song: "The Final Countdown", headliner: true },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Carpenter Brut", style: "Darksynth / Synthwave", song: "Turbo Killer" },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "British Lion", style: "Hard Rock / Heavy Metal", song: "The Burning" },
             { day: "Jeudi 17 juin", stage: "MAINSTAGE 2", band: "Gyasi", style: "Glam Rock / Garage Rock", song: "Cheap High" },
 
-            // WARZONE
             { day: "Jeudi 17 juin", stage: "WARZONE", band: "Body Count feat. Ice-T", style: "Crossover Thrash / Rap Metal", song: "Cop Killer", headliner: true },
             { day: "Jeudi 17 juin", stage: "WARZONE", band: "Speed", style: "Beatdown Hardcore", song: "REAL LIFE LOVE", headliner: true },
             { day: "Jeudi 17 juin", stage: "WARZONE", band: "Showing Teeth", style: "Hardcore Punk", song: "Showing Teeth" },
             { day: "Jeudi 17 juin", stage: "WARZONE", band: "Ho99o9", style: "Industrial Hip-Hop / Hardcore", song: "Bone Collector" },
             { day: "Jeudi 17 juin", stage: "WARZONE", band: "Frenzee", style: "Punk Rock / Garage Punk", song: "Pink" },
 
-            // RIOT
             { day: "Jeudi 17 juin", stage: "RIOT", band: "The Exploited", style: "Street Punk / Hardcore Punk", song: "Punk's Not Dead", headliner: true },
             { day: "Jeudi 17 juin", stage: "RIOT", band: "The Toy Dolls", style: "Punk Rock", song: "Nellie the Elephant", headliner: true },
             { day: "Jeudi 17 juin", stage: "RIOT", band: "GBH", style: "Street Punk / UK82", song: "City Baby Attacked by Rats" },
             { day: "Jeudi 17 juin", stage: "RIOT", band: "Discharge", style: "D-Beat / Hardcore Punk", song: "Hear Nothing See Nothing Say Nothing" },
             { day: "Jeudi 17 juin", stage: "RIOT", band: "Skinhead", style: "Oi! / Hardcore Punk", song: "Skinhead" },
 
-            // VALLEY
             { day: "Jeudi 17 juin", stage: "VALLEY", band: "King Gizzard & The Lizard Wizard", style: "Psychedelic Rock / Garage Metal", song: "Rattlesnake", headliner: true },
             { day: "Jeudi 17 juin", stage: "VALLEY", band: "16 Horsepower", style: "Gothic Country / Folk Rock", song: "Black Soul Choir", headliner: true },
             { day: "Jeudi 17 juin", stage: "VALLEY", band: "Dinosaur Jr.", style: "Alternative Rock / Noise Rock", song: "Feel the Pain" },
             { day: "Jeudi 17 juin", stage: "VALLEY", band: "Frankie and the Witch Fingers", style: "Psychedelic Garage Rock", song: "Dracula Drug" },
             { day: "Jeudi 17 juin", stage: "VALLEY", band: "Fomies", style: "Garage Punk / Krautrock", song: "Sudden Lag" },
 
-            // ABYSS
             { day: "Jeudi 17 juin", stage: "ABYSS", band: "The Mars Volta", style: "Progressive Rock / Post-Hardcore", song: "The Widow", headliner: true },
             { day: "Jeudi 17 juin", stage: "ABYSS", band: "Mono", style: "Post-Rock / Instrumental", song: "Ashes in the Snow", headliner: true },
             { day: "Jeudi 17 juin", stage: "ABYSS", band: "Caspian", style: "Post-Rock / Post-Metal", song: "Sycamore" },
             { day: "Jeudi 17 juin", stage: "ABYSS", band: "We Lost The Sea", style: "Post-Rock", song: "A Gallant Gentleman" },
             { day: "Jeudi 17 juin", stage: "ABYSS", band: "Lost In Kyiv", style: "Post-Rock / Post-Metal", song: "Persona" },
 
-            // ALTAR
             { day: "Jeudi 17 juin", stage: "ALTAR", band: "Death To All", style: "Technical Death Metal", song: "Crystal Mountain", headliner: true },
             { day: "Jeudi 17 juin", stage: "ALTAR", band: "Benediction", style: "Old School Death Metal", song: "Magnificat", headliner: true },
             { day: "Jeudi 17 juin", stage: "ALTAR", band: "Sinister 90", style: "Death Metal", song: "Cross the Styx" },
             { day: "Jeudi 17 juin", stage: "ALTAR", band: "Nunslaughter", style: "Death Metal", song: "Satanic Slut" },
             { day: "Jeudi 17 juin", stage: "ALTAR", band: "Jungle Rot", style: "Groove Death Metal", song: "A Burning Cinder" },
 
-            // FORGE
             { day: "Jeudi 17 juin", stage: "FORGE", band: "Therion", style: "Symphonic Metal", song: "To Mega Therion", headliner: true },
             { day: "Jeudi 17 juin", stage: "FORGE", band: "Symphony X", style: "Progressive Power Metal", song: "Sea of Lies", headliner: true },
             { day: "Jeudi 17 juin", stage: "FORGE", band: "Metal Church", style: "Heavy / Thrash Metal", song: "Badlands" },
             { day: "Jeudi 17 juin", stage: "FORGE", band: "Armored Saint", style: "Heavy Metal", song: "Can U Deliver" },
             { day: "Jeudi 17 juin", stage: "FORGE", band: "Vindicta", style: "Heavy / Speed Metal", song: "Vindicta" },
 
-            // TEMPLE
             { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Dimmu Borgir", style: "Symphonic Black Metal", song: "Progenies of the Great Apocalypse", headliner: true },
             { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Cradle of Filth", style: "Extreme Gothic / Black Metal", song: "Nymphetamine Fix", headliner: true },
             { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Ved Buens Ende", style: "Avant-Garde Black Metal", song: "I Sang for the Swans" },
             { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Sigh", style: "Avant-Garde Black Metal", song: "A Sunset Song" },
             { day: "Jeudi 17 juin", stage: "TEMPLE", band: "Ruïm", style: "Black Metal", song: "Black Royal Spiritism" },
 
-            // CRYPT
             { day: "Jeudi 17 juin", stage: "CRYPT", band: "Triptykon", style: "Doom / Gothic / Black Metal", song: "Goetia", headliner: true },
             { day: "Jeudi 17 juin", stage: "CRYPT", band: "Paradise Lost", style: "Gothic / Doom Metal", song: "As I Die", headliner: true },
             { day: "Jeudi 17 juin", stage: "CRYPT", band: "Moonspell", style: "Gothic Metal", song: "Alma Mater" },
             { day: "Jeudi 17 juin", stage: "CRYPT", band: "Corpus Delicti", style: "Gothic Rock / Post-Punk", song: "Saraband" },
             { day: "Jeudi 17 juin", stage: "CRYPT", band: "Zetra", style: "Gothic Metal / Synthgaze", song: "Starfall" },
 
-
             // ================= VENDREDI 18 JUIN =================
-            // MAINSTAGE 1
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Parkway Drive", style: "Metalcore / Melodic Metal", song: "Vice Grip", headliner: true },
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Lorna Shore", style: "Symphonic Deathcore", song: "To the Hellfire", headliner: true },
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Motionless In White", style: "Gothic Metalcore / Industrial", song: "Voices" },
@@ -559,7 +648,6 @@
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Static Dress", style: "Post-Hardcore / Screamo", song: "clean." },
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 1", band: "Asava", style: "Modern Metal / Post-Hardcore", song: "Asava" },
 
-            // MAINSTAGE 2
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Marilyn Manson", style: "Industrial Metal / Shock Rock", song: "The Beautiful People", headliner: true },
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Mass Hysteria", style: "Industrial Metal / Groove Metal", song: "Furia", headliner: true },
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Killswitch Engage", style: "Melodic Metalcore", song: "My Curse" },
@@ -570,7 +658,6 @@
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Cenobia", style: "Alternative Metal", song: "Cenobia" },
             { day: "Vendredi 18 juin", stage: "MAINSTAGE 2", band: "Kanine", style: "Slam Deathcore", song: "Gangrene" },
 
-            // WARZONE
             { day: "Vendredi 18 juin", stage: "WARZONE", band: "Sick Of It All", style: "NY Hardcore Punk", song: "Step Down", headliner: true },
             { day: "Vendredi 18 juin", stage: "WARZONE", band: "Agnostic Front", style: "NY Hardcore / Crossover", song: "Gotta Go", headliner: true },
             { day: "Vendredi 18 juin", stage: "WARZONE", band: "Madball", style: "NY Hardcore", song: "Set It Off" },
@@ -580,7 +667,6 @@
             { day: "Vendredi 18 juin", stage: "WARZONE", band: "Krimewatch", style: "Hardcore Punk", song: "Judge" },
             { day: "Vendredi 18 juin", stage: "WARZONE", band: "Headbussa", style: "Beatdown Hardcore", song: "Massacre" },
 
-            // RIOT
             { day: "Vendredi 18 juin", stage: "RIOT", band: "Bad Religion", style: "Melodic Punk Rock", song: "American Jesus", headliner: true },
             { day: "Vendredi 18 juin", stage: "RIOT", band: "Millencolin", style: "Skate Punk", song: "No Cigar", headliner: true },
             { day: "Vendredi 18 juin", stage: "RIOT", band: "Burning Heads", style: "Skate Punk / Punk Rock", song: "Hey You" },
@@ -591,7 +677,6 @@
             { day: "Vendredi 18 juin", stage: "RIOT", band: "Condkoi", style: "Punk Rock / Hardcore", song: "Condkoi" },
             { day: "Vendredi 18 juin", stage: "RIOT", band: "Merville", style: "Punk Rock", song: "Merville" },
 
-            // VALLEY
             { day: "Vendredi 18 juin", stage: "VALLEY", band: "Rival Sons", style: "Blues Rock / Hard Rock", song: "Do Your Worst", headliner: true },
             { day: "Vendredi 18 juin", stage: "VALLEY", band: "Blue Öyster Cult", style: "Hard Rock / Psychedelic Rock", song: "(Don't Fear) The Reaper", headliner: true },
             { day: "Vendredi 18 juin", stage: "VALLEY", band: "Me And That Man", style: "Dark Folk / Blues Rock", song: "My Church Is Black" },
@@ -602,7 +687,6 @@
             { day: "Vendredi 18 juin", stage: "VALLEY", band: "Moundrag", style: "Heavy Prog / Hard Rock 70s", song: "The Caveman" },
             { day: "Vendredi 18 juin", stage: "VALLEY", band: "Damantra", style: "Hard Rock / Blues Rock", song: "Damantra" },
 
-            // ABYSS
             { day: "Vendredi 18 juin", stage: "ABYSS", band: "Kylesa", style: "Sludge Metal / Psychedelic Rock", song: "Tired Climb", headliner: true },
             { day: "Vendredi 18 juin", stage: "ABYSS", band: "Magma", style: "Zeuhl / Avant-Garde Prog", song: "Mekanïk Destruktïw Kommandöh", headliner: true },
             { day: "Vendredi 18 juin", stage: "ABYSS", band: "YOB", style: "Doom / Sludge Metal", song: "Marrow" },
@@ -613,7 +697,6 @@
             { day: "Vendredi 18 juin", stage: "ABYSS", band: "Alias", style: "Post-Metal / Noise Rock", song: "Alias" },
             { day: "Vendredi 18 juin", stage: "ABYSS", band: "Verdun", style: "Sludge / Doom Metal", song: "The Eternal Drift" },
 
-            // ALTAR
             { day: "Vendredi 18 juin", stage: "ALTAR", band: "Napalm Death", style: "Grindcore / Death Metal", song: "Suffer the Children", headliner: true },
             { day: "Vendredi 18 juin", stage: "ALTAR", band: "Brujeria", style: "Deathgrind / Groove Metal", song: "Matando Güeros", headliner: true },
             { day: "Vendredi 18 juin", stage: "ALTAR", band: "Pig Destroyer", style: "Grindcore", song: "Piss Angel" },
@@ -624,7 +707,6 @@
             { day: "Vendredi 18 juin", stage: "ALTAR", band: "Brutal Sphincter", style: "Goregrind", song: "Brutal Sphincter" },
             { day: "Vendredi 18 juin", stage: "ALTAR", band: "Excrementory Grindfuckers", style: "Comedy Grindcore", song: "Isch hab Geischt" },
 
-            // FORGE
             { day: "Vendredi 18 juin", stage: "FORGE", band: "Coroner", style: "Technical Thrash Metal", song: "Masked Jackal", headliner: true },
             { day: "Vendredi 18 juin", stage: "FORGE", band: "Nailbomb", style: "Industrial Thrash / Groove Metal", song: "Wasting Away", headliner: true },
             { day: "Vendredi 18 juin", stage: "FORGE", band: "Forbidden", style: "Bay Area Thrash Metal", song: "Chalice of Blood" },
@@ -635,7 +717,6 @@
             { day: "Vendredi 18 juin", stage: "FORGE", band: "Void", style: "Speed / Thrash Metal", song: "Horrors of Reality" },
             { day: "Vendredi 18 juin", stage: "FORGE", band: "Anthares", style: "Thrash Metal", song: "Anthares" },
 
-            // TEMPLE
             { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Ensiferum", style: "Folk / Melodic Death Metal", song: "In My Sword I Trust", headliner: true },
             { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Primordial", style: "Celtic / Pagan Black Metal", song: "Empire Falls", headliner: true },
             { day: "Vendredi 18 juin", stage: "TEMPLE", band: "dArtagnan", style: "Folk Rock / Medieval Metal", song: "Was wollen wir trinken" },
@@ -646,7 +727,6 @@
             { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Nemuer", style: "Dark Ritual Folk", song: "Ur" },
             { day: "Vendredi 18 juin", stage: "TEMPLE", band: "Ravn", style: "Pagan / Folk Metal", song: "Ravn" },
 
-            // CRYPT
             { day: "Vendredi 18 juin", stage: "CRYPT", band: "Enslaved", style: "Progressive Black / Viking Metal", song: "Isa", headliner: true },
             { day: "Vendredi 18 juin", stage: "CRYPT", band: "Sólstafir", style: "Atmospheric Post-Metal / Rock", song: "Fjara", headliner: true },
             { day: "Vendredi 18 juin", stage: "CRYPT", band: "Der Weg Einer Freiheit", style: "Post-Black Metal", song: "Aufbruch" },
@@ -657,9 +737,7 @@
             { day: "Vendredi 18 juin", stage: "CRYPT", band: "Decline of the I", style: "Post-Black Metal / Avant-Garde", song: "Organism" },
             { day: "Vendredi 18 juin", stage: "CRYPT", band: "Aetheria Conscientia", style: "Progressive / Sci-Fi Black Metal", song: "The Cosmic Watcher" },
 
-
             // ================= SAMEDI 19 JUIN =================
-            // MAINSTAGE 1
             { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Faith No More", style: "Alternative Metal / Funk Metal", song: "Epic", headliner: true },
             { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "The Prodigy", style: "Big Beat / Electronic Punk", song: "Firestarter", headliner: true },
             { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Down", style: "Sludge / Southern Metal", song: "Stone the Crow" },
@@ -670,7 +748,6 @@
             { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Violent Vira", style: "Alternative Rock / Grunge", song: "I Don't Care" },
             { day: "Samedi 19 juin", stage: "MAINSTAGE 1", band: "Imparfait", style: "Alternative Rock / Metal", song: "Panache" },
 
-            // MAINSTAGE 2
             { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Judas Priest", style: "Heavy Metal", song: "Painkiller", headliner: true },
             { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Slash", style: "Hard Rock", song: "Anastasia", headliner: true },
             { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Bruce Dickinson", style: "Heavy Metal", song: "Tears of the Dragon" },
@@ -680,7 +757,6 @@
             { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "Dogma", style: "Theatrical Heavy Metal", song: "Father I Have Sinned" },
             { day: "Samedi 19 juin", stage: "MAINSTAGE 2", band: "High Power", style: "Heavy Metal", song: "High Power" },
 
-            // WARZONE
             { day: "Samedi 19 juin", stage: "WARZONE", band: "Youth Of Today", style: "Youth Crew Hardcore", song: "Break Down the Walls", headliner: true },
             { day: "Samedi 19 juin", stage: "WARZONE", band: "Very Special Guest", style: "Surprise Hardcore / Punk", song: "Live Warzone Hellfest", headliner: true },
             { day: "Samedi 19 juin", stage: "WARZONE", band: "Comeback Kid", style: "Melodic Hardcore", song: "Wake the Dead" },
@@ -691,7 +767,6 @@
             { day: "Samedi 19 juin", stage: "WARZONE", band: "Cobra", style: "Hardcore / Heavy Punk", song: "Cobra" },
             { day: "Samedi 19 juin", stage: "WARZONE", band: "Initiate", style: "Melodic Hardcore", song: "Lavender" },
 
-            // RIOT
             { day: "Samedi 19 juin", stage: "RIOT", band: "IDLES", style: "Post-Punk / Noise Rock", song: "Never Fight a Man with a Perm", headliner: true },
             { day: "Samedi 19 juin", stage: "RIOT", band: "Viagra Boys", style: "Post-Punk / Dance-Punk", song: "Sports", headliner: true },
             { day: "Samedi 19 juin", stage: "RIOT", band: "High Vis", style: "Post-Punk / Hardcore", song: "Talk For Hours" },
@@ -702,7 +777,6 @@
             { day: "Samedi 19 juin", stage: "RIOT", band: "Mannequin Death Squad", style: "Punk / Grunge Rock", song: "Supermental" },
             { day: "Samedi 19 juin", stage: "RIOT", band: "Supersobre", style: "Post-Punk / Garage", song: "Supersobre" },
 
-            // VALLEY
             { day: "Samedi 19 juin", stage: "VALLEY", band: "Graveyard", style: "Blues Rock / Hard Rock", song: "Hisingen Blues", headliner: true },
             { day: "Samedi 19 juin", stage: "VALLEY", band: "Slomosa", style: "Tundra Rock / Stoner", song: "In My Mind's Desert", headliner: true },
             { day: "Samedi 19 juin", stage: "VALLEY", band: "Earth", style: "Drone / Post-Doom Metal", song: "Ouroboros Is Broken" },
@@ -713,7 +787,6 @@
             { day: "Samedi 19 juin", stage: "VALLEY", band: "Komodor", style: "Heavy Psych / Classic Rock", song: "Nasty Habit" },
             { day: "Samedi 19 juin", stage: "VALLEY", band: "Doom! Noo Yelbek", style: "Stoner / Doom", song: "Doom! Noo Yelbek" },
 
-            // ABYSS
             { day: "Samedi 19 juin", stage: "ABYSS", band: "Neurosis", style: "Atmospheric Sludge / Post-Metal", song: "Through Silver in Blood", headliner: true },
             { day: "Samedi 19 juin", stage: "ABYSS", band: "Envy", style: "Screamo / Post-Rock", song: "A Warm Room", headliner: true },
             { day: "Samedi 19 juin", stage: "ABYSS", band: "Boris", style: "Experimental Doom / Drone / Noise", song: "Pink" },
@@ -724,7 +797,6 @@
             { day: "Samedi 19 juin", stage: "ABYSS", band: "Queen(ares)", style: "Sludge / Noise Metal", song: "Queen(ares)" },
             { day: "Samedi 19 juin", stage: "ABYSS", band: "Clegane", style: "Sludge / Doom Metal", song: "Clegane" },
 
-            // ALTAR
             { day: "Samedi 19 juin", stage: "ALTAR", band: "Children Of Bodom", style: "Melodic Death Metal", song: "Everytime I Die", headliner: true },
             { day: "Samedi 19 juin", stage: "ALTAR", band: "Arch Enemy", style: "Melodic Death Metal", song: "Nemesis", headliner: true },
             { day: "Samedi 19 juin", stage: "ALTAR", band: "Insomnium", style: "Melodic Death / Doom Metal", song: "While We Sleep" },
@@ -735,7 +807,6 @@
             { day: "Samedi 19 juin", stage: "ALTAR", band: "Nyktophobia", style: "Melodic Death Metal", song: "What Lasts Forever" },
             { day: "Samedi 19 juin", stage: "ALTAR", band: "Naraka", style: "Modern Death / Groove Metal", song: "In Tenebris" },
 
-            // FORGE
             { day: "Samedi 19 juin", stage: "FORGE", band: "U.D.O", style: "Heavy Metal", song: "Animal House", headliner: true },
             { day: "Samedi 19 juin", stage: "FORGE", band: "Michael Schenker", style: "Hard Rock / Heavy Metal", song: "Armed and Ready", headliner: true },
             { day: "Samedi 19 juin", stage: "FORGE", band: "Crucified Barbara", style: "Hard Rock / Heavy Metal", song: "In Distortion We Trust" },
@@ -746,7 +817,6 @@
             { day: "Samedi 19 juin", stage: "FORGE", band: "The Virgos", style: "Heavy / Hard Rock", song: "The Virgos" },
             { day: "Samedi 19 juin", stage: "FORGE", band: "Deadly Dust", style: "Heavy / Speed Metal", song: "Deadly Dust" },
 
-            // TEMPLE
             { day: "Samedi 19 juin", stage: "TEMPLE", band: "Emperor", style: "Symphonic Black Metal", song: "I Am the Black Wizards", headliner: true },
             { day: "Samedi 19 juin", stage: "TEMPLE", band: "Venom", style: "Black / Speed / Thrash Metal", song: "Black Metal", headliner: true },
             { day: "Samedi 19 juin", stage: "TEMPLE", band: "Carpathian Forest", style: "Black 'n' Roll / Black Metal", song: "He's Turning Blue" },
@@ -757,7 +827,6 @@
             { day: "Samedi 19 juin", stage: "TEMPLE", band: "Dépérir", style: "Black Metal", song: "Dépérir" },
             { day: "Samedi 19 juin", stage: "TEMPLE", band: "Galibot", style: "Black Metal", song: "Galibot" },
 
-            // CRYPT
             { day: "Samedi 19 juin", stage: "CRYPT", band: "Perturbator", style: "Darksynth / Cyberpunk Electro", song: "Future Club", headliner: true },
             { day: "Samedi 19 juin", stage: "CRYPT", band: "Samael", style: "Industrial Black Metal", song: "Baphomet's Throne", headliner: true },
             { day: "Samedi 19 juin", stage: "CRYPT", band: "Lord of the Lost", style: "Dark Rock / Gothic Industrial", song: "Blood & Glitter" },
@@ -768,9 +837,7 @@
             { day: "Samedi 19 juin", stage: "CRYPT", band: "Your Inland Empire", style: "Darkwave / Post-Punk", song: "Your Inland Empire" },
             { day: "Samedi 19 juin", stage: "CRYPT", band: "Divine Shade", style: "Coldwave / Industrial Rock", song: "Oublier" },
 
-
             // ================= DIMANCHE 20 JUIN =================
-            // MAINSTAGE 1
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Gojira", style: "Progressive / Groove Death Metal", song: "Stranded", headliner: true },
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Landmvrks", style: "Modern Metalcore", song: "Lost in a Wave", headliner: true },
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Pleymo", style: "Nu Metal / Rap Metal", song: "New Wave" },
@@ -780,7 +847,6 @@
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "TSS", style: "Alternative Metal / Post-Hardcore", song: "TSS" },
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 1", band: "Spleen", style: "Modern Metal", song: "Spleen" },
 
-            // MAINSTAGE 2
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Evanescence", style: "Gothic / Alternative Metal", song: "Bring Me to Life", headliner: true },
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Bullet For My Valentine", style: "Melodic Metalcore", song: "Tears Don't Fall", headliner: true },
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "Staind", style: "Post-Grunge / Alternative Metal", song: "It's Been Awhile" },
@@ -790,7 +856,6 @@
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "DeathbyRomy", style: "Dark Pop / Alt-Metal", song: "Problems" },
             { day: "Dimanche 20 juin", stage: "MAINSTAGE 2", band: "The Dark.fm", style: "Dark Alt-Rock / Electronic", song: "The Dark.fm" },
 
-            // WARZONE
             { day: "Dimanche 20 juin", stage: "WARZONE", band: "Converge", style: "Mathcore / Chaotic Hardcore", song: "Concubine", headliner: true },
             { day: "Dimanche 20 juin", stage: "WARZONE", band: "Poison The Well", style: "Metalcore / Post-Hardcore", song: "Nerdy", headliner: true },
             { day: "Dimanche 20 juin", stage: "WARZONE", band: "Walls Of Jericho", style: "Metalcore / Hardcore Punk", song: "A Trigger Full of Promises" },
@@ -800,7 +865,6 @@
             { day: "Dimanche 20 juin", stage: "WARZONE", band: "Babe Haven", style: "Nu-Hardcore / Punk", song: "Babe Haven" },
             { day: "Dimanche 20 juin", stage: "WARZONE", band: "Crowquill", style: "Metallic Hardcore", song: "Crowquill" },
 
-            // RIOT
             { day: "Dimanche 20 juin", stage: "RIOT", band: "Tagada Jones", style: "Punk Hardcore / Electro-Punk", song: "Mort aux cons", headliner: true },
             { day: "Dimanche 20 juin", stage: "RIOT", band: "Les Wampas", style: "Punk Rock / Yéyé Punk", song: "Manu Chao", headliner: true },
             { day: "Dimanche 20 juin", stage: "RIOT", band: "Les Sheriff", style: "Punk Rock", song: "Jouer avec le feu" },
@@ -811,7 +875,6 @@
             { day: "Dimanche 20 juin", stage: "RIOT", band: "Crover", style: "Punk Rock", song: "Crover" },
             { day: "Dimanche 20 juin", stage: "RIOT", band: "Cops", style: "Punk Rock", song: "Cops" },
 
-            // VALLEY
             { day: "Dimanche 20 juin", stage: "VALLEY", band: "Clutch", style: "Stoner Rock / Groove Rock", song: "Electric Worry", headliner: true },
             { day: "Dimanche 20 juin", stage: "VALLEY", band: "Fu Manchu", style: "Desert / Stoner Rock", song: "Evil Eye", headliner: true },
             { day: "Dimanche 20 juin", stage: "VALLEY", band: "John Garcia", style: "Desert Rock / Stoner (Kyuss)", song: "Green Machine" },
@@ -821,7 +884,6 @@
             { day: "Dimanche 20 juin", stage: "VALLEY", band: "Jack and the Bearded Fishermen", style: "Noise Rock / Post-Hardcore", song: "Playful Souls" },
             { day: "Dimanche 20 juin", stage: "VALLEY", band: "Witchorious", style: "Doom / Stoner Metal", song: "Why" },
 
-            // ABYSS
             { day: "Dimanche 20 juin", stage: "ABYSS", band: "Brutus", style: "Post-Hardcore / Post-Rock", song: "War", headliner: true },
             { day: "Dimanche 20 juin", stage: "ABYSS", band: "Anna Von Hausswolff", style: "Dark Folk / Drone / Post-Metal", song: "The Mysterious Vanishing of Electra", headliner: true },
             { day: "Dimanche 20 juin", stage: "ABYSS", band: "Emma Ruth Rundle", style: "Post-Rock / Dark Folk / Doomgaze", song: "Marked for Death" },
@@ -831,7 +893,6 @@
             { day: "Dimanche 20 juin", stage: "ABYSS", band: "Sarāb", style: "Oriental Fusion / Jazz Metal", song: "Arwah" },
             { day: "Dimanche 20 juin", stage: "ABYSS", band: "Witch Fever", style: "Doom Punk / Grunge", song: "Congregation" },
 
-            // ALTAR
             { day: "Dimanche 20 juin", stage: "ALTAR", band: "Orbit Culture", style: "Melodic Death / Groove Metal", song: "Vultures of North", headliner: true },
             { day: "Dimanche 20 juin", stage: "ALTAR", band: "Nile", style: "Technical / Brutal Death Metal", song: "Sacrifice Unto Sebek", headliner: true },
             { day: "Dimanche 20 juin", stage: "ALTAR", band: "Incantation", style: "Old School Death / Doom Metal", song: "Golgotha" },
@@ -841,7 +902,6 @@
             { day: "Dimanche 20 juin", stage: "ALTAR", band: "Antichrist Siege Machine", style: "War Metal / Blackened Death", song: "Filth of the World" },
             { day: "Dimanche 20 juin", stage: "ALTAR", band: "Tanork", style: "Death Metal", song: "Tanork" },
 
-            // FORGE
             { day: "Dimanche 20 juin", stage: "FORGE", band: "Kreator", style: "Teutonic Thrash Metal", song: "Violent Revolution", headliner: true },
             { day: "Dimanche 20 juin", stage: "FORGE", band: "Overkill", style: "East Coast Thrash Metal", song: "Elimination", headliner: true },
             { day: "Dimanche 20 juin", stage: "FORGE", band: "Destruction", style: "Teutonic Thrash Metal", song: "Thrash Till Death" },
@@ -851,7 +911,6 @@
             { day: "Dimanche 20 juin", stage: "FORGE", band: "Devastator", style: "Black / Thrash Metal", song: "Baptised in Blasphemy" },
             { day: "Dimanche 20 juin", stage: "FORGE", band: "Lomor", style: "Thrash Metal", song: "Perseverance" },
 
-            // TEMPLE
             { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Watain", style: "Orthodox Black Metal", song: "Malfeitor", headliner: true },
             { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Belphegor", style: "Blackened Death Metal", song: "Conjuring the Dead", headliner: true },
             { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Melechesh", style: "Mesopotamian Black / Thrash Metal", song: "Grand Gathas of Baal Sin" },
@@ -861,7 +920,6 @@
             { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Baphy", style: "Black Metal", song: "Baphy" },
             { day: "Dimanche 20 juin", stage: "TEMPLE", band: "Les Bâtards du Roi", style: "Medieval Black Metal", song: "Les Bâtards du Roi" },
 
-            // CRYPT
             { day: "Dimanche 20 juin", stage: "CRYPT", band: "Katatonia", style: "Dark Progressive Rock / Doom", song: "My Twin", headliner: true },
             { day: "Dimanche 20 juin", stage: "CRYPT", band: "Dark Tranquillity", style: "Melodic Death Metal", song: "Misery's Crown", headliner: true },
             { day: "Dimanche 20 juin", stage: "CRYPT", band: "Swallow The Sun", style: "Melodic Death / Doom Metal", song: "Falling World" },
@@ -878,7 +936,7 @@
             { id: "all", label: "Tous les groupes" },
             { id: "my-ro", label: "★ Mon Running Order" },
             { id: "group-ro", label: "👥 Choix de la bande" },
-            { id: "top-rated", label: "🔥 Mes notes ≥ 4★" },
+            { id: "top-rated", label: "🔥 Mes notes ≥ 3★" },
             { id: "unrated", label: "❓ Pas encore notés" },
             { id: "trash", label: "🗑️ Ma poubelle" }
         ];
@@ -886,13 +944,13 @@
         // État des filtres et données multi-utilisateurs
         const state = {
             selectedDay: "Tous",
-            selectedStages: new Set(), // Vide = toutes les scènes actives
+            selectedStages: new Set(),
             roFilter: "all",
-            showTrashInline: false, // Afficher les groupes de la poubelle en grisé directement dans la grille
+            showTrashInline: false,
             searchQuery: "",
-            currentUser: null, // Pseudo actif (ex: "Alex")
+            currentUser: null,
             firebaseReady: false,
-            allUsersData: {} // { "alex": { nickname: "Alex", ratings: { bandId: 5 }, runningOrder: { bandId: true }, hiddenBands: { bandId: true } } }
+            allUsersData: {}
         };
 
         // Références DOM
@@ -931,6 +989,7 @@
         const profileBtn = document.getElementById("profile-btn");
         const currentUserLabelEl = document.getElementById("current-user-label");
         const syncDotEl = document.getElementById("sync-dot");
+        const syncStatusLabelEl = document.getElementById("sync-status-label");
         const userModalEl = document.getElementById("user-modal");
         const closeModalBtn = document.getElementById("close-modal-btn");
         const userFormEl = document.getElementById("user-form");
@@ -971,6 +1030,17 @@
             return `https://fr.wikipedia.org/w/index.php?search=${query}`;
         }
 
+        function buildHellfestArtistUrl(band) {
+            const slug = String(band || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/&/g, "and")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+            return `https://hellfest.fr/artiste/${slug}`;
+        }
+
         function getBandKey(item) {
             return `${item.day}__${item.stage}__${item.band}`
                 .toLowerCase()
@@ -1000,7 +1070,6 @@
             userModalEl.classList.add("hidden");
         }
 
-        // Ouverture / Fermeture du tiroir de filtres sur smartphone
         function openMobileFilters() {
             if (!filtersSidebarEl) return;
             filtersSidebarEl.classList.remove("-translate-x-full");
@@ -1153,21 +1222,40 @@
             await saveCurrentUserData();
         }
 
+        function setSyncBadge(status, title) {
+            if (syncDotEl) {
+                syncDotEl.title = title;
+                syncDotEl.className = status === "live"
+                    ? "w-2 h-2 rounded-full bg-emerald-500 shrink-0"
+                    : status === "error"
+                        ? "w-2 h-2 rounded-full bg-red-500 shrink-0"
+                        : "w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0";
+            }
+            if (syncStatusLabelEl) {
+                syncStatusLabelEl.textContent = status === "live" ? "Live" : status === "error" ? "Local" : "Sync";
+                syncStatusLabelEl.className = status === "live"
+                    ? "text-[10px] font-bold uppercase tracking-wider text-emerald-400 shrink-0"
+                    : status === "error"
+                        ? "text-[10px] font-bold uppercase tracking-wider text-red-400 shrink-0"
+                        : "text-[10px] font-bold uppercase tracking-wider text-amber-400 shrink-0";
+            }
+        }
+
         // Initialisation Auth & Écoute temps réel Firestore
         async function initFirebaseSync() {
+            setSyncBadge("sync", "Connexion temps réel en cours...");
             try {
                 await signInAnonymously(auth);
             } catch (err) {
                 console.error("Erreur Auth Anonyme:", err);
-                syncDotEl.className = "w-2 h-2 rounded-full bg-red-500";
+                setSyncBadge("error", "Authentification Firebase impossible");
                 return;
             }
 
             onAuthStateChanged(auth, (user) => {
                 if (!user) return;
                 state.firebaseReady = true;
-                syncDotEl.className = "w-2 h-2 rounded-full bg-emerald-500";
-                syncDotEl.title = "Synchronisé en temps réel avec la bande";
+                setSyncBadge("live", "Synchronisé en temps réel avec la bande");
 
                 const colRef = collection(db, "artifacts", appId, "public", "data", "festivaliers");
                 onSnapshot(colRef, (snapshot) => {
@@ -1182,7 +1270,7 @@
                     updateUI();
                 }, (error) => {
                     console.error("Erreur écoute temps réel:", error);
-                    syncDotEl.className = "w-2 h-2 rounded-full bg-amber-500";
+                    setSyncBadge("error", "Erreur de lecture Firestore");
                 });
             });
         }
@@ -1276,7 +1364,7 @@
             });
         }
 
-        // Rendu des boutons de filtre par Scène (sélection multiple sans décalage)
+        // Rendu des boutons de filtre par Scène
         function renderStageFilters() {
             if (!stageFiltersEl) return;
             const hasSelectedStages = state.selectedStages.size > 0;
@@ -1374,7 +1462,7 @@
                 } else if (state.roFilter === "group-ro") {
                     matchRo = allUsersList.some(u => Boolean(u.runningOrder?.[bKey]));
                 } else if (state.roFilter === "top-rated") {
-                    matchRo = (myUserObj?.ratings?.[bKey] || 0) >= 4;
+                    matchRo = (myUserObj?.ratings?.[bKey] || 0) >= 3;
                 } else if (state.roFilter === "unrated") {
                     matchRo = !(myUserObj?.ratings?.[bKey]);
                 }
@@ -1441,6 +1529,7 @@
                     const cfg = STAGES_CONFIG[stageName];
                     const cardsHtml = stageBands.map(item => {
                         const bKey = getBandKey(item);
+                        const hfUrl = buildHellfestArtistUrl(item.band);
                         const ytUrl = buildYoutubeSearchUrl(item.band);
                         const dzUrl = buildDeezerSearchUrl(item.band);
                         const wikiUrl = buildWikipediaSearchUrl(item.band);
@@ -1473,21 +1562,28 @@
                             `;
                         }).join("");
 
-                        const fansBadgesHtml = roFans.length > 0
-                            ? `<div class="flex flex-wrap items-center gap-1 mt-1">
-                                ${roFans.map(nick => {
-                                    const isMe = state.currentUser && getUserDocId(nick) === myDocId;
-                                    return `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold ${isMe ? "bg-red-600/25 text-red-300 border border-red-500/40" : "bg-zinc-800 text-zinc-300 border border-zinc-700"}">${escapeHtml(nick)}</span>`;
-                                }).join("")}
+                        // Utilisateurs de la bande affichés directement sur la ligne des étoiles
+                        const fansInlineHtml = roFans.length > 0
+                            ? `<div class="relative group/fans inline-flex items-center">
+                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-zinc-800/90 border border-zinc-700/80 text-[10px] font-bold text-zinc-200" title="Dans le RO de : ${escapeHtml(roFans.join(', '))}">
+                                    <svg class="w-3 h-3 text-red-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+                                    <span>${roFans.length}</span>
+                                </span>
+                                <div class="hidden group-hover/fans:flex flex-wrap gap-1 absolute bottom-full right-0 mb-1.5 w-max max-w-[190px] p-1.5 rounded-lg bg-zinc-950 border border-zinc-700 shadow-xl z-40 pointer-events-none">
+                                    ${roFans.map(nick => {
+                                        const isMe = state.currentUser && getUserDocId(nick) === myDocId;
+                                        return `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold ${isMe ? "bg-red-600/25 text-red-300 border border-red-500/40" : "bg-zinc-800 text-zinc-300 border border-zinc-700"}">${escapeHtml(nick)}</span>`;
+                                    }).join("")}
+                                </div>
                                </div>`
                             : "";
 
                         const headlinerRing = isHiddenByMe
                             ? "border-zinc-800/90 bg-zinc-950/60 opacity-45 grayscale hover:opacity-80 hover:grayscale-0 transition-all"
-                            : isInMyRo
-                                ? "border-red-500/70 bg-gradient-to-br from-red-950/30 via-zinc-900 to-zinc-900 shadow-sm shadow-red-950/30"
-                                : item.headliner
-                                    ? "border-zinc-700/90 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800/70"
+                            : item.headliner
+                                ? `${cfg.headlinerHighlight}${isInMyRo ? " ring-1 ring-red-500" : ""}`
+                                : isInMyRo
+                                    ? "border-red-500/80 bg-gradient-to-br from-red-950/40 via-zinc-900 to-zinc-900 shadow-sm shadow-red-950/30"
                                     : "border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900";
 
                         const trashActionHtml = isHiddenByMe
@@ -1510,15 +1606,15 @@
                                </button>`;
 
                         return `
-                            <article class="group rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between gap-2 transition-colors hover:border-zinc-600">
-                                <!-- Ligne 1 : Nom du groupe complet + badge TA + Poubelle -->
+                            <article class="group h-[118px] rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between transition-colors hover:border-zinc-600">
+                                <!-- Ligne 1 : Nom du groupe (1 ligne) + Drapeau à la place de TA + Poubelle -->
                                 <div class="min-w-0">
-                                    <div class="flex items-start justify-between gap-1.5">
-                                        <h4 class="font-bold text-sm text-white leading-snug group-hover:text-red-400 transition">
+                                    <div class="flex items-center justify-between gap-1.5">
+                                        <h4 class="font-bold text-sm text-white leading-tight truncate group-hover:text-red-400 transition" title="${escapeHtml(item.band)}">
                                             ${escapeHtml(item.band)}
                                         </h4>
-                                        <div class="flex items-center gap-1 shrink-0">
-                                            ${item.headliner ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30">TA</span>` : ""}
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            ${getBandFlagHtml(item.band)}
                                             ${trashActionHtml}
                                         </div>
                                     </div>
@@ -1527,66 +1623,82 @@
                                     </p>
                                 </div>
 
-                                <!-- Ligne 2 : Notes 1-5★ + Sélection Running Order -->
-                                <div class="pt-1.5 border-t border-zinc-800/70 space-y-1">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <div class="flex items-center gap-0.5" title="Ta note (clique pour noter)">
+                                <!-- Ligne 2 : Notes 1-5★ + Utilisateurs de la bande + Sélection Running Order -->
+                                <div class="pt-1.5 border-t border-zinc-800/70">
+                                    <div class="flex items-center justify-between gap-1 h-5">
+                                        <div class="flex items-center gap-0.5 min-w-0" title="Ta note (clique pour noter)">
                                             ${starsHtml}
                                             ${avgRating ? `<span class="ml-1 text-[10px] font-bold text-amber-400/90 tabular-nums" title="Moyenne de la bande (${ratingsValues.length} vote${ratingsValues.length > 1 ? "s" : ""})">${avgRating}★</span>` : ""}
                                         </div>
-                                        ${!isHiddenByMe ? `
-                                        <button 
-                                            type="button"
-                                            data-ro-key="${bKey}"
-                                            title="${isInMyRo ? "Retirer de mon Running Order" : "Ajouter à mon Running Order"}"
-                                            class="toggle-ro-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500 shadow-sm" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}"
-                                        >
-                                            <span>${isInMyRo ? "✓ Mon RO" : "+ RO"}</span>
-                                        </button>` : ""}
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            ${fansInlineHtml}
+                                            ${!isHiddenByMe ? `
+                                            <button 
+                                                type="button"
+                                                data-ro-key="${bKey}"
+                                                title="${isInMyRo ? "Retirer de mon Running Order" : "Ajouter à mon Running Order"}"
+                                                class="toggle-ro-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500 shadow-sm" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}"
+                                            >
+                                                <span>${isInMyRo ? "✓ RO" : "+ RO"}</span>
+                                            </button>` : ""}
+                                        </div>
                                     </div>
-                                    ${fansBadgesHtml}
                                 </div>
 
-                                <!-- Ligne 3 : Boutons d'action -->
+                                <!-- Ligne 3 : Boutons d'action (icônes uniquement : Hellfest, Wiki, Deezer, Live) -->
                                 <div class="flex items-center gap-1 pt-1.5 border-t border-zinc-800/70">
+                                    <a 
+                                        href="${hfUrl}" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer"
+                                        title="Descriptif officiel Hellfest : ${escapeHtml(item.band)}"
+                                        aria-label="Descriptif officiel Hellfest : ${escapeHtml(item.band)}"
+                                        class="flex-1 min-w-0 inline-flex items-center justify-center py-1 rounded-md bg-lime-500/15 hover:bg-lime-500/30 border border-lime-400/35 hover:border-lime-300 transition"
+                                    >
+                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 64 64">
+                                            <path d="M16 10 L27 11 L26 24 L38 24 L37 11 L48 10 L46 25 L56 23 L54 39 L46 37 L48 54 L37 53 L38 38 L26 38 L27 53 L16 54 L18 37 L10 39 L8 23 L18 25 Z" fill="#050505"/>
+                                            <path d="M18 12 L25 13 L24 25.5 L40 25.5 L39 13 L46 12 L44.5 26.5 L54 25 L52.5 37 L44.5 35.5 L46 52 L39 51 L40 36.5 L24 36.5 L25 51 L18 52 L19.5 35.5 L11.5 37 L10 25 L19.5 26.5 Z" fill="#cef716"/>
+                                            <path d="M21 15 L23 23 M42 15 L41 23 M14 31 L50 31 M21 41 L23 49 M42 41 L41 49" stroke="#09150d" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="3 4"/>
+                                        </svg>
+                                    </a>
                                     <a 
                                         href="${wikiUrl}" 
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         title="Rechercher ${escapeHtml(item.band)} sur Wikipédia"
-                                        class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-1 py-1 rounded-md bg-zinc-700/30 hover:bg-zinc-200 text-zinc-300 hover:text-zinc-950 border border-zinc-600/40 hover:border-white text-[10px] font-bold transition truncate"
+                                        aria-label="Rechercher ${escapeHtml(item.band)} sur Wikipédia"
+                                        class="flex-1 min-w-0 inline-flex items-center justify-center py-1 rounded-md bg-zinc-700/30 hover:bg-zinc-200 text-zinc-300 hover:text-zinc-950 border border-zinc-600/40 hover:border-white transition"
                                     >
-                                        <svg class="w-2.5 h-2.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
                                             <circle cx="12" cy="12" r="9.5"/>
                                             <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
                                             <path d="M3 9h18M3 15h18"/>
                                             <path d="M16.5 4.2l2.2-1.2 1.8 2.2-1.5 2" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
-                                        <span class="truncate">Wiki</span>
                                     </a>
                                     <a 
                                         href="${dzUrl}" 
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         title="Rechercher ${escapeHtml(item.band)} sur Deezer"
-                                        class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-1 py-1 rounded-md bg-purple-600/15 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-500 text-[10px] font-semibold transition truncate"
+                                        aria-label="Rechercher ${escapeHtml(item.band)} sur Deezer"
+                                        class="flex-1 min-w-0 inline-flex items-center justify-center py-1 rounded-md bg-purple-600/15 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/30 hover:border-purple-500 transition"
                                     >
-                                        <svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 24 24">
+                                        <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24">
                                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                                         </svg>
-                                        <span class="truncate">Deezer</span>
                                     </a>
                                     <a 
                                         href="${ytUrl}" 
                                         target="_blank" 
                                         rel="noopener noreferrer"
                                         title="Rechercher ${escapeHtml(item.band)} live sur YouTube (Titre phare : ${escapeHtml(item.song)})"
-                                        class="flex-1 min-w-0 inline-flex items-center justify-center gap-1 px-1 py-1 rounded-md bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 text-[10px] font-semibold transition truncate"
+                                        aria-label="Rechercher ${escapeHtml(item.band)} live sur YouTube"
+                                        class="flex-1 min-w-0 inline-flex items-center justify-center py-1 rounded-md bg-red-600/15 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 hover:border-red-500 transition"
                                     >
-                                        <svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 24 24">
+                                        <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24">
                                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                                         </svg>
-                                        <span class="truncate">Live</span>
                                     </a>
                                 </div>
                             </article>
@@ -1621,7 +1733,6 @@
                             </span>
                         </div>
 
-                        <!-- Rail de scènes navigable via la barre sticky du haut, swipe tactile ou Cliquer-Glisser souris -->
                         <div class="stages-track snap-x snap-mandatory sm:snap-none flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1">
                             ${stagesHtml}
                         </div>
@@ -1630,11 +1741,8 @@
             });
 
             lineupContainerEl.innerHTML = htmlOutput;
-
-            // Initialiser la barre d'accès rapide + Cliquer-Glisser synchronisé
             initStageNavigation();
 
-            // Attacher les événements étoiles, Running Order & Poubelle après rendu
             document.querySelectorAll(".rate-star-btn").forEach(btn => {
                 btn.addEventListener("click", () => {
                     handleRateBand(btn.getAttribute("data-rate-key"), Number(btn.getAttribute("data-rate-val")));
@@ -1654,7 +1762,7 @@
             });
         }
 
-        // Solution 1 + 2 : Barre sticky d'accès rapide aux scènes + Cliquer-Glisser souris synchronisé
+        // Navigation rapide entre les scènes & Cliquer-Glisser synchronisé
         let isSyncingTracks = false;
         let activeTouchTrack = null;
         let syncUnlockTimer = null;
@@ -1691,7 +1799,6 @@
             if (jumpLeftBtn) jumpLeftBtn.disabled = !hasOverflow || refTrack.scrollLeft <= 4;
             if (jumpRightBtn) jumpRightBtn.disabled = !hasOverflow || refTrack.scrollLeft >= maxScroll - 4;
 
-            // Mettre en évidence les scènes actuellement visibles à l'écran
             const trackRect = refTrack.getBoundingClientRect();
             const visibleStages = new Set();
             refTrack.querySelectorAll(".stage-column").forEach(col => {
@@ -1717,7 +1824,6 @@
             const tracks = Array.from(document.querySelectorAll(".stages-track"));
             if (tracks.length === 0 || !stageJumpPillsEl) return;
 
-            // Récupérer les scènes présentes dans l'affichage actuel
             const presentStages = STAGE_ORDER.filter(s => document.querySelector(`.stage-column[data-stage-col="${s}"]`));
 
             stageJumpPillsEl.innerHTML = presentStages.map(stageName => {
@@ -1734,7 +1840,6 @@
                 `;
             }).join("");
 
-            // Clic sur une pilule de scène -> fait glisser toutes les journées dessus
             stageJumpPillsEl.querySelectorAll("[data-jump-stage]").forEach(btn => {
                 btn.addEventListener("click", () => {
                     const targetStage = btn.getAttribute("data-jump-stage");
@@ -1747,9 +1852,7 @@
                 });
             });
 
-            // Synchronisation du scroll + Cliquer-Glisser à la souris (Drag-to-scroll) sur chaque rail
             tracks.forEach(track => {
-                // Sur tactile : on laisse le navigateur gérer le swipe natif sans le brider
                 track.addEventListener("touchstart", () => {
                     activeTouchTrack = track;
                 }, { passive: true });
@@ -1765,7 +1868,6 @@
 
                 track.addEventListener("scroll", () => {
                     if (isSyncingTracks) return;
-                    // Si un swipe tactile est en cours sur un autre rail, on ne le perturbe pas
                     if (activeTouchTrack && activeTouchTrack !== track) return;
                     syncAllTracksScroll(track.scrollLeft, false, track);
                     updateJumpBarState();
@@ -1810,7 +1912,6 @@
             requestAnimationFrame(updateJumpBarState);
         }
 
-        // Boutons gauche/droite de la barre sticky du haut : décalage d'une colonne à la fois
         if (jumpLeftBtn) {
             jumpLeftBtn.addEventListener("click", () => {
                 const tracks = Array.from(document.querySelectorAll(".stages-track"));
@@ -1819,7 +1920,6 @@
                 const cols = Array.from(refTrack.querySelectorAll(".stage-column"));
                 const currentLeft = refTrack.scrollLeft;
 
-                // Trouver la colonne précédente dont le début est strictement avant currentLeft
                 let targetLeft = 0;
                 for (let i = cols.length - 1; i >= 0; i--) {
                     const colOffset = Math.max(0, cols[i].offsetLeft - refTrack.offsetLeft);
@@ -1841,7 +1941,6 @@
                 const currentLeft = refTrack.scrollLeft;
                 const maxScroll = refTrack.scrollWidth - refTrack.clientWidth;
 
-                // Trouver la colonne suivante dont le début est strictement après currentLeft
                 let targetLeft = maxScroll;
                 for (let i = 0; i < cols.length; i++) {
                     const colOffset = Math.max(0, cols[i].offsetLeft - refTrack.offsetLeft);
@@ -1856,7 +1955,6 @@
 
         window.addEventListener("resize", updateJumpBarState, { passive: true });
 
-        // Mise à jour globale de l'interface
         function updateUI() {
             renderDayFilters();
             renderRoFilters();
@@ -1864,7 +1962,6 @@
             renderLineup();
         }
 
-        // Réinitialisation complète des filtres
         function resetAllFilters() {
             state.selectedDay = "Tous";
             state.selectedStages.clear();
