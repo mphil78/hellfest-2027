@@ -1348,14 +1348,10 @@
 
             // Ligne interactive de filtrage par étoiles indépendantes (ex: 1 et 3 allumées => notés 1★ ou 3★)
             const hasRatingFilter = state.ratingFilters.size > 0;
-            const sortedSelectedStars = Array.from(state.ratingFilters).sort((a, b) => a - b);
-            const ratingLabelText = hasRatingFilter
-                ? `⭐ Note : ${sortedSelectedStars.map(s => `${s}★`).join(", ")}`
-                : "⭐ Étoiles";
 
             const starFilterRowHtml = `
                 <div class="w-full px-2.5 py-2 lg:py-1.5 rounded-lg border text-xs lg:text-[11px] font-medium transition flex items-center justify-between gap-1.5 ${hasRatingFilter ? "bg-amber-500/15 border-amber-500/60 text-amber-200 shadow-sm" : "bg-zinc-900/90 border-zinc-800 text-zinc-400"}">
-                    <span class="truncate font-semibold">${escapeHtml(ratingLabelText)}</span>
+                    <span class="truncate font-semibold">⭐ Notes</span>
                     <div class="flex items-center gap-0.5 shrink-0">
                         ${[1, 2, 3, 4, 5].map(star => {
                             const lit = state.ratingFilters.has(star);
@@ -1371,14 +1367,13 @@
                                 </button>
                             `;
                         }).join("")}
-                        ${hasRatingFilter ? `
-                            <button
-                                type="button"
-                                id="clear-star-filter-btn"
-                                title="Effacer le filtre par étoiles"
-                                class="ml-0.5 px-1 rounded text-[11px] font-bold text-amber-300 hover:text-white hover:bg-amber-500/30 transition cursor-pointer"
-                            >×</button>
-                        ` : ""}
+                        <button
+                            type="button"
+                            id="toggle-all-stars-btn"
+                            title="${hasRatingFilter ? "Tout décocher (afficher toutes les notes)" : "Tout sélectionner (groupes notés de 1 à 5 étoiles)"}"
+                            aria-label="${hasRatingFilter ? "Tout décocher" : "Tout sélectionner"}"
+                            class="ml-0.5 w-4 h-4 inline-flex items-center justify-center rounded text-[11px] font-bold transition cursor-pointer ${hasRatingFilter ? "text-amber-300 hover:text-white hover:bg-amber-500/30" : "text-zinc-500 hover:text-amber-300 hover:bg-zinc-800"}"
+                        >${hasRatingFilter ? "×" : "✓"}</button>
                     </div>
                 </div>
             `;
@@ -1438,11 +1433,21 @@
                 });
             });
 
-            const clearStarFilterBtn = document.getElementById("clear-star-filter-btn");
-            if (clearStarFilterBtn) {
-                clearStarFilterBtn.addEventListener("click", (e) => {
+            const toggleAllStarsBtn = document.getElementById("toggle-all-stars-btn");
+            if (toggleAllStarsBtn) {
+                toggleAllStarsBtn.addEventListener("click", (e) => {
                     e.stopPropagation();
-                    state.ratingFilters.clear();
+                    if (state.ratingFilters.size > 0) {
+                        state.ratingFilters.clear();
+                    } else {
+                        if (!state.currentUser) {
+                            openUserModal();
+                        }
+                        [1, 2, 3, 4, 5].forEach(s => state.ratingFilters.add(s));
+                        if (state.roFilter === "unrated" || state.roFilter === "trash") {
+                            state.roFilter = "all";
+                        }
+                    }
                     updateUI();
                 });
             }
