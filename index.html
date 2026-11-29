@@ -502,6 +502,15 @@
                 <div id="stage-jump-pills" class="flex-1 flex items-center justify-start md:justify-center gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
 
                 <div class="flex items-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        id="view-mode-toggle"
+                        title="Basculer entre vue condensée et vue timeline"
+                        class="w-7 h-7 shrink-0 rounded-lg bg-zinc-900 hover:bg-red-600 text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 flex items-center justify-center transition cursor-pointer text-xs font-bold"
+                    >
+                        <svg id="view-mode-icon-cards" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                        <svg id="view-mode-icon-timeline" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10h6m-6 0H3m12 0V7m0 10h6M9 7h6M9 7H3m12 0h6"></path></svg>
+                    </button>
                     <span class="hidden 2xl:inline-flex items-center gap-1 text-[10px] text-zinc-500" title="Tu peux aussi attraper la grille avec la souris et glisser horizontalement">
                         <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
                         Glisser
@@ -1147,6 +1156,10 @@
         };
         const HEART_COLORS = ["red", "pink", "gray"];
 
+        // Vue horaires : échelle verticale (2 px par minute => un set de 30 min fait 60 px)
+        const TIMELINE_PX_PER_MIN = 2;
+        const VIEW_MODE_STORAGE_KEY = "hellfest2027.viewMode";
+
         // État des filtres et données multi-utilisateurs
         const state = {
             selectedDay: "Tous",
@@ -1156,6 +1169,7 @@
             heartFilters: new Set(),  // Sélection indépendante de tampons (red, pink, gray)
             showTrashInline: false,
             searchQuery: "",
+            viewMode: "condensed", // "condensed" | "timeline"
             currentUser: null,
             firebaseReady: false,
             allUsersData: {}
@@ -1383,9 +1397,14 @@
             return `https://www.youtube.com/results?search_query=${query}`;
         }
 
+        const IS_ANDROID = /Android/i.test(navigator.userAgent);
+
         function buildDeezerSearchUrl(band) {
             const query = encodeURIComponent(band);
-            return `deezer-query://www.deezer.com/artist?query=${query}`;
+            if (IS_ANDROID) {
+                return `intent://www.deezer.com/search/${query}#Intent;scheme=https;package=deezer.android.app;end`;
+            }
+            return `https://www.deezer.com/search/${query}`;
         }
 
         function buildWikipediaSearchUrl(band) {
@@ -1401,6 +1420,9 @@
                 .replace(/&/g, "and")
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-+|-+$/g, "");
+            if (IS_ANDROID) {
+                return `intent://hellfest.fr/artiste/${slug}#Intent;scheme=https;package=com.greencopper.android.hellfest;end`;
+            }
             return `https://hellfest.fr/artiste/${slug}`;
         }
 
@@ -2166,9 +2188,29 @@
 
                 let stagesHtml = "";
 
+                // Vue horaires : plage de la journée arrondie à l'heure (après minuit = lendemain, cf. parseFestivalTimeToMinutes)
+                const isTimeline = state.viewMode === "timeline";
+                const timedDayBands = dayBands.filter(b =>
+                    parseFestivalTimeToMinutes(b.start) !== null && parseFestivalTimeToMinutes(b.end) !== null
+                );
+                const dayStartMin = timedDayBands.length
+                    ? Math.floor(Math.min(...timedDayBands.map(b => parseFestivalTimeToMinutes(b.start))) / 60) * 60
+                    : 0;
+                const dayEndMin = timedDayBands.length
+                    ? Math.ceil(Math.max(...timedDayBands.map(b => parseFestivalTimeToMinutes(b.end))) / 60) * 60
+                    : 0;
+                const timelineHeight = (dayEndMin - dayStartMin) * TIMELINE_PX_PER_MIN;
+
+                // Clashs entre groupes de MON Running Order (tout le line-up du jour, indépendamment des filtres) :
+                // c'est là que le tampon sert, pour dire quel groupe on préfère.
+                const myRoClashes = getDayConflicts(
+                    LINEUP_DATA.filter(b => b.day === dayName && myUserObj?.runningOrder?.[getBandKey(b)])
+                );
+
                 // On conserve les mêmes colonnes pour tous les jours
                 visibleStages.forEach(stageName => {
-                    const stageBands = dayBands.filter(b => b.stage === stageName);
+                    // En vue horaires, seuls les groupes ayant un horaire peuvent être placés
+                    const stageBands = dayBands.filter(b => b.stage === stageName && (!isTimeline || timedDayBands.includes(b)));
 
                     const cfg = STAGES_CONFIG[stageName];
 
@@ -2277,6 +2319,12 @@
                             >♥ ${stampRank}</button>`
                             : "";
 
+                        // Invitation discrète à tamponner : seulement si le groupe est en clash dans mon RO et pas encore tamponné
+                        const clashList = myRoClashes.get(bKey) || [];
+                        const clashHintHtml = !stampRank && clashList.length > 0
+                            ? `<button type="button" data-stamp-toggle="${bKey}" title="Clash avec ${escapeHtml(clashList.join(", "))} : tamponner pour choisir (1 Rouge / 2 Rose / 3 Gris)" class="stamp-trigger-btn shrink-0 px-0.5 text-[11px] leading-none text-red-400/70 hover:text-red-300 cursor-pointer">♡</button>`
+                            : "";
+
                         const stampPopoverHtml = `
                             <div data-stamp-menu="${bKey}" class="stamp-popover hidden absolute left-2 top-[44px] z-40 flex items-center gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-700 shadow-2xl">
                                 ${HEART_COLORS.map((color, idx) => {
@@ -2302,50 +2350,8 @@
                                 ? `${crewCommentCount} commentaire${crewCommentCount > 1 ? "s" : ""} de la bande`
                                 : "Ajouter un commentaire / souvenir après le concert";
 
-                        return `
-                            <article class="group relative h-[118px] rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between transition-colors hover:border-zinc-600">
-                                ${cornerStampHtml}
-                                ${stampPopoverHtml}
-                                <div class="min-w-0">
-                                    <div class="flex items-center justify-between gap-1.5">
-                                        <h4 class="font-bold text-sm text-white leading-tight truncate group-hover:text-red-400 transition" title="${escapeHtml(item.band)}">
-                                            ${escapeHtml(item.band)}
-                                        </h4>
-                                        <div class="flex items-center gap-1.5 shrink-0">
-                                            ${getBandFlagHtml(item.band)}
-                                            ${trashActionHtml}
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 mt-0.5 min-w-0 ${stampRank ? "pr-11" : ""}">
-                                        ${item.start && item.end ? `<button type="button" data-stamp-toggle="${bKey}" class="stamp-trigger-btn shrink-0 text-[10px] font-bold text-zinc-200 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700/70 hover:border-red-500/60 px-1.5 rounded tabular-nums cursor-pointer transition" title="Cliquer pour tamponner (Choix 1 Rouge / 2 Rose / 3 Gris)">${escapeHtml(item.start)}–${escapeHtml(item.end)}</button>` : ""}
-                                        <p class="text-[11px] text-zinc-400 truncate min-w-0" title="${escapeHtml(item.style)} • ♪ ${escapeHtml(item.song)}">
-                                            ${escapeHtml(item.style)}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div class="pt-1.5 border-t border-zinc-800/70">
-                                    <div class="flex items-center justify-between gap-1 h-5">
-                                        <div class="flex items-center gap-0.5 min-w-0" title="Ta note (clique pour noter)">
-                                            ${starsHtml}
-                                            ${avgRating ? `<span class="ml-1 text-[10px] font-bold text-amber-400/90 tabular-nums" title="Moyenne de la bande (${ratingsValues.length} vote${ratingsValues.length > 1 ? "s" : ""})">${avgRating}★</span>` : ""}
-                                        </div>
-                                        <div class="flex items-center gap-1 shrink-0">
-                                            ${fansInlineHtml}
-                                            ${!isHiddenByMe ? `
-                                            <button 
-                                                type="button"
-                                                data-ro-key="${bKey}"
-                                                title="${isInMyRo ? "Retirer du Running Order" : "Ajouter au Running Order"}"
-                                                class="toggle-ro-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500 shadow-sm" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}"
-                                            >
-                                                <span>${isInMyRo ? "✓ RO" : "+ RO"}</span>
-                                            </button>` : ""}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center gap-1 pt-1.5 border-t border-zinc-800/70">
+                        // Rangée d'actions (liens externes, vu, commentaire) partagée entre vue condensée et vue horaires
+                        const actionsRowHtml = `
                                     <a 
                                         href="${hfUrl}" 
                                         target="_blank" 
@@ -2415,13 +2421,107 @@
                                         <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                                         ${crewCommentCount > 0 ? `<span class="leading-none">${crewCommentCount}</span>` : ""}
                                     </button>
+                        `;
+
+                        if (isTimeline) {
+                            // Carte placée selon l'horaire : hauteur proportionnelle à la durée du set
+                            const sMin = parseFestivalTimeToMinutes(item.start);
+                            const eMin = parseFestivalTimeToMinutes(item.end);
+                            const top = (sMin - dayStartMin) * TIMELINE_PX_PER_MIN;
+                            const height = Math.max(36, (eMin - sMin) * TIMELINE_PX_PER_MIN - 2);
+                            // Tampon : badge en ligne (le tampon en coin ne tient pas dans une carte courte)
+                            const inlineStampHtml = stampRank
+                                ? `<button type="button" data-stamp-toggle="${bKey}" title="${escapeHtml(HEART_STAMPS[myHeart].label)} (cliquer pour changer)" class="stamp-trigger-btn shrink-0 px-1 rounded border ${stampCornerClasses} text-[9px] font-black cursor-pointer">♥${stampRank}</button>`
+                                : "";
+                            const roBtnHtml = !isHiddenByMe
+                                ? `<button type="button" data-ro-key="${bKey}" title="${isInMyRo ? "Retirer du Running Order" : "Ajouter au Running Order"}" class="toggle-ro-btn shrink-0 ml-auto px-1 rounded text-[9px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}">${isInMyRo ? "✓ RO" : "+ RO"}</button>`
+                                : "";
+                            return `
+                                <article class="group absolute inset-x-0 rounded-md border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} transition-colors hover:border-zinc-600" style="top:${top}px;height:${height}px">
+                                    ${stampPopoverHtml.replace("top-[44px]", "top-[20px]")}
+                                    <div class="h-full overflow-hidden px-1.5 py-1 flex flex-col gap-1">
+                                        <div class="flex items-center gap-1 min-w-0">
+                                            <h4 class="font-bold text-xs text-white leading-tight truncate min-w-0" title="${escapeHtml(item.band)}">${escapeHtml(item.band)}</h4>
+                                            <span class="ml-auto shrink-0 flex items-center gap-1">${getBandFlagHtml(item.band)}${trashActionHtml}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 min-w-0">
+                                            <button type="button" data-stamp-toggle="${bKey}" class="stamp-trigger-btn shrink-0 text-[9px] font-bold text-zinc-200 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700/70 hover:border-red-500/60 px-1 rounded tabular-nums cursor-pointer transition" title="Cliquer pour tamponner (Choix 1 Rouge / 2 Rose / 3 Gris)">${escapeHtml(item.start)}–${escapeHtml(item.end)}</button>
+                                            ${clashHintHtml}
+                                            ${inlineStampHtml}
+                                            ${roBtnHtml}
+                                        </div>
+                                        <div class="flex items-center gap-0 min-w-0">
+                                            ${starsHtml}
+                                            ${avgRating ? `<span class="ml-0.5 text-[9px] font-bold text-amber-400/90 tabular-nums">${avgRating}★</span>` : ""}
+                                        </div>
+                                        <div class="flex items-center gap-1">
+                                            ${actionsRowHtml}
+                                        </div>
+                                    </div>
+                                </article>
+                            `;
+                        }
+
+                        return `
+                            <article class="group relative h-[118px] rounded-lg border ${headlinerRing} border-l-[3px] ${cfg.borderAccent} px-3 py-2 flex flex-col justify-between transition-colors hover:border-zinc-600">
+                                ${cornerStampHtml}
+                                ${stampPopoverHtml}
+                                <div class="min-w-0">
+                                    <div class="flex items-center justify-between gap-1.5">
+                                        <h4 class="font-bold text-sm text-white leading-tight truncate group-hover:text-red-400 transition" title="${escapeHtml(item.band)}">
+                                            ${escapeHtml(item.band)}
+                                        </h4>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            ${getBandFlagHtml(item.band)}
+                                            ${trashActionHtml}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 mt-0.5 min-w-0 ${stampRank ? "pr-11" : ""}">
+                                        ${item.start && item.end ? `<button type="button" data-stamp-toggle="${bKey}" class="stamp-trigger-btn shrink-0 text-[10px] font-bold text-zinc-200 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-700/70 hover:border-red-500/60 px-1.5 rounded tabular-nums cursor-pointer transition" title="Cliquer pour tamponner (Choix 1 Rouge / 2 Rose / 3 Gris)">${escapeHtml(item.start)}–${escapeHtml(item.end)}</button>` : ""}
+                                        ${clashHintHtml}
+                                        <p class="text-[11px] text-zinc-400 truncate min-w-0" title="${escapeHtml(item.style)} • ♪ ${escapeHtml(item.song)}">
+                                            ${escapeHtml(item.style)}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="pt-1.5 border-t border-zinc-800/70">
+                                    <div class="flex items-center justify-between gap-1 h-5">
+                                        <div class="flex items-center gap-0.5 min-w-0" title="Ta note (clique pour noter)">
+                                            ${starsHtml}
+                                            ${avgRating ? `<span class="ml-1 text-[10px] font-bold text-amber-400/90 tabular-nums" title="Moyenne de la bande (${ratingsValues.length} vote${ratingsValues.length > 1 ? "s" : ""})">${avgRating}★</span>` : ""}
+                                        </div>
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            ${fansInlineHtml}
+                                            ${!isHiddenByMe ? `
+                                            <button 
+                                                type="button"
+                                                data-ro-key="${bKey}"
+                                                title="${isInMyRo ? "Retirer du Running Order" : "Ajouter au Running Order"}"
+                                                class="toggle-ro-btn inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border transition cursor-pointer ${isInMyRo ? "bg-red-600 text-white border-red-500 shadow-sm" : "bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 border-zinc-700"}"
+                                            >
+                                                <span>${isInMyRo ? "✓ RO" : "+ RO"}</span>
+                                            </button>` : ""}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-1 pt-1.5 border-t border-zinc-800/70">
+                                    ${actionsRowHtml}
                                 </div>
                             </article>
                         `;
                     }).join("");
 
+                    // Corps de colonne : liste en vue condensée, axe horaire (lignes toutes les heures) en vue horaires
+                    const columnBodyHtml = isTimeline
+                        ? `<div class="timeline-stage-body relative" style="height:${timelineHeight}px;background-image:repeating-linear-gradient(to bottom, rgba(63,63,70,0.55) 0, rgba(63,63,70,0.55) 1px, transparent 1px, transparent ${60 * TIMELINE_PX_PER_MIN}px)">${cardsHtml}</div>`
+                        : `<div class="flex flex-col gap-1.5">${cardsHtml}</div>`;
+                    // Vue horaires : colonnes plus étroites pour voir 2 scènes côte à côte sur mobile
+                    const columnWidthClass = isTimeline ? "w-[40vw] sm:w-52" : "w-[82vw] sm:w-64";
+
                     stagesHtml += `
-                        <div data-stage-col="${escapeHtml(stageName)}" class="stage-column snap-start w-[82vw] sm:w-64 shrink-0 flex flex-col rounded-xl bg-zinc-950/60 border border-zinc-800/80 p-2 space-y-2">
+                        <div data-stage-col="${escapeHtml(stageName)}" class="stage-column snap-start ${columnWidthClass} shrink-0 flex flex-col rounded-xl bg-zinc-950/60 border border-zinc-800/80 p-2 space-y-2">
                             <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-800/80">
                                 <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-extrabold uppercase tracking-wider ${cfg.badge}">
                                     <span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span>
@@ -2429,12 +2529,22 @@
                                 </div>
                                 <span class="text-[11px] text-zinc-500 font-medium">${stageBands.length} gr.</span>
                             </div>
-                            <div class="flex flex-col gap-1.5">
-                                ${cardsHtml}
-                            </div>
+                            ${columnBodyHtml}
                         </div>
                     `;
                 });
+
+                // Vue horaires : règle des heures, collée à gauche pendant le défilement horizontal.
+                // Son en-tête vide a la même hauteur que l'en-tête des colonnes pour aligner les heures.
+                const rulerHtml = isTimeline ? `
+                    <div class="timeline-ruler sticky left-0 z-30 w-9 shrink-0 flex flex-col p-2 pl-0 pr-1 space-y-2 bg-zinc-950/95 rounded-r-lg">
+                        <div class="h-[27px]"></div>
+                        <div class="relative" style="height:${timelineHeight}px">
+                            ${Array.from({ length: (dayEndMin - dayStartMin) / 60 + 1 }, (_, i) => `
+                                <span class="absolute right-0 -translate-y-1/2 text-[9px] font-bold text-zinc-500 tabular-nums" style="top:${i * 60 * TIMELINE_PX_PER_MIN}px">${formatMinutesLabel(dayStartMin + i * 60)}</span>
+                            `).join("")}
+                        </div>
+                    </div>` : "";
 
                 htmlOutput += `
                     <section class="stage-day-section space-y-2.5">
@@ -2448,7 +2558,8 @@
                             </span>
                         </div>
 
-                        <div class="stages-track snap-x snap-mandatory sm:snap-none flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1">
+                        <div class="stages-track snap-x snap-mandatory sm:snap-none flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1 ${isTimeline ? "scroll-pl-11" : ""}">
+                            ${rulerHtml}
                             ${stagesHtml}
                         </div>
                     </section>
@@ -2543,6 +2654,13 @@
             }, smooth ? 360 : 40);
         }
 
+        // Position de défilement qui amène une colonne en tête, en laissant la place à la règle des heures (vue horaires)
+        function getColumnScrollLeft(track, col) {
+            const ruler = track.querySelector(".timeline-ruler");
+            const rulerSpace = ruler ? ruler.offsetWidth + 4 : 0;
+            return Math.max(0, col.offsetLeft - track.offsetLeft - rulerSpace);
+        }
+
         function updateJumpBarState() {
             const tracks = Array.from(document.querySelectorAll(".stages-track"));
             if (tracks.length === 0 || !stageJumpBarEl) return;
@@ -2601,7 +2719,7 @@
                     const firstTrack = tracks[0];
                     const targetCol = firstTrack.querySelector(`.stage-column[data-stage-col="${targetStage}"]`);
                     if (targetCol) {
-                        const targetLeft = Math.max(0, targetCol.offsetLeft - firstTrack.offsetLeft);
+                        const targetLeft = getColumnScrollLeft(firstTrack, targetCol);
                         syncAllTracksScroll(targetLeft, true);
                     }
                 });
@@ -2677,7 +2795,7 @@
 
                 let targetLeft = 0;
                 for (let i = cols.length - 1; i >= 0; i--) {
-                    const colOffset = Math.max(0, cols[i].offsetLeft - refTrack.offsetLeft);
+                    const colOffset = getColumnScrollLeft(refTrack, cols[i]);
                     if (colOffset < currentLeft - 10) {
                         targetLeft = colOffset;
                         break;
@@ -2698,7 +2816,7 @@
 
                 let targetLeft = maxScroll;
                 for (let i = 0; i < cols.length; i++) {
-                    const colOffset = Math.max(0, cols[i].offsetLeft - refTrack.offsetLeft);
+                    const colOffset = getColumnScrollLeft(refTrack, cols[i]);
                     if (colOffset > currentLeft + 10) {
                         targetLeft = Math.min(maxScroll, colOffset);
                         break;
@@ -3322,6 +3440,32 @@
 
         // Initialisation au chargement
         totalCountEl.textContent = LINEUP_DATA.length;
+        // Bascule vue condensée / vue horaires (choix mémorisé sur cet appareil uniquement)
+        const viewModeToggleBtn = document.getElementById("view-mode-toggle");
+        function applyViewModeButton() {
+            if (!viewModeToggleBtn) return;
+            const isTimeline = state.viewMode === "timeline";
+            // L'icône montre la vue vers laquelle on bascule
+            document.getElementById("view-mode-icon-cards")?.classList.toggle("hidden", !isTimeline);
+            document.getElementById("view-mode-icon-timeline")?.classList.toggle("hidden", isTimeline);
+            viewModeToggleBtn.title = isTimeline ? "Passer en vue condensée" : "Passer en vue horaires";
+            viewModeToggleBtn.classList.toggle("bg-red-600", isTimeline);
+            viewModeToggleBtn.classList.toggle("border-red-500", isTimeline);
+        }
+        try {
+            const savedMode = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
+            if (savedMode === "timeline" || savedMode === "condensed") state.viewMode = savedMode;
+        } catch (e) { /* stockage indisponible : on garde la vue condensée */ }
+        if (viewModeToggleBtn) {
+            viewModeToggleBtn.addEventListener("click", () => {
+                state.viewMode = state.viewMode === "timeline" ? "condensed" : "timeline";
+                try { localStorage.setItem(VIEW_MODE_STORAGE_KEY, state.viewMode); } catch (e) { /* ignoré */ }
+                applyViewModeButton();
+                renderLineup();
+            });
+        }
+        applyViewModeButton();
+
         updateUI();
         initFirebaseSync();
     </script>
